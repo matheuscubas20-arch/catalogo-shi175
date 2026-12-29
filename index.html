@@ -121,42 +121,36 @@
   </header>
 
   <!-- HERO BANNER (INSPIRED BY REFERENCE IMAGE 424595.JPG) -->
-  <section class="relative overflow-hidden border-b border-borderdark">
-    <!-- Decorative Trail Red + Dark Gradient + Custom SVG Trail Silhouette -->
-    <div class="absolute inset-0 bg-gradient-to-br from-rose-950/60 via-darkbg to-darkbg pointer-events-none"></div>
-    <div class="absolute -right-16 -top-10 w-80 h-80 sm:w-[460px] sm:h-[460px] rounded-full bg-trailred/15 blur-3xl pointer-events-none"></div>
-    <div class="absolute right-4 bottom-0 opacity-20 sm:opacity-30 pointer-events-none select-none">
-      <!-- Stylized Trail Bike SVG -->
-      <svg class="w-64 sm:w-96 h-auto text-trailred" viewBox="0 0 400 240" fill="none" stroke="currentColor" stroke-width="4">
-        <circle cx="85" cy="175" r="45" />
-        <circle cx="85" cy="175" r="32" stroke-dasharray="6 6" />
-        <circle cx="315" cy="175" r="45" />
-        <circle cx="315" cy="175" r="32" stroke-dasharray="6 6" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M85 175 L155 110 L235 110 L315 175" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M155 110 L130 65 L170 65 L205 90 L265 75 L295 45" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M265 75 L315 175" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M140 135 L220 135 L200 175 L155 175 Z" fill="currentColor" fill-opacity="0.2" />
-        <path stroke-linecap="round" stroke-linejoin="round" d="M250 68 L315 85 L285 95 Z" fill="currentColor" />
-      </svg>
-    </div>
+  <section class="relative overflow-hidden border-b border-borderdark bg-darkbg">
+    <!-- Full-Bleed Responsive Hero Image (banner-shi175.jpg) -->
+    <img
+      src="banner-shi175.jpg"
+      alt="Shineray SHI 175 EFI — Catálogo Oficial de Peças"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover object-[center_45%] sm:object-right opacity-45 sm:opacity-55 scale-100 transition-transform duration-700 pointer-events-none select-none"
+    />
+    <!-- Multi-Layer Dark Gradient Overlay for Crisp Readability -->
+    <div class="absolute inset-0 bg-gradient-to-r from-darkbg via-darkbg/90 to-darkbg/45 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-darkbg/60 pointer-events-none"></div>
+    <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-trailred/20 blur-3xl pointer-events-none"></div>
 
-    <div class="relative max-w-6xl mx-auto px-4 py-8 sm:py-12">
+    <div class="relative max-w-6xl mx-auto px-4 py-9 sm:py-14">
       <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-trailgold/10 border border-trailgold/30 mb-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-darkbg/80 backdrop-blur-sm border border-trailgold/40 mb-3 shadow-md">
           <span class="w-2 h-2 rounded-full bg-trailgold animate-pulse"></span>
           <span class="text-trailgold font-bold text-xs tracking-widest uppercase">Catálogo Oficial de Peças Testadas</span>
         </div>
 
-        <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white leading-[0.95] mb-3">
+        <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight text-white leading-[0.95] mb-3 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
           SHINERAY <span class="text-transparent bg-clip-text bg-gradient-to-r from-trailred via-rose-500 to-trailgold">SHI 175ss / EFI</span>
         </h1>
 
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-5">
+        <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
           Chega de perder tempo procurando peça em lista! Tudo o que você precisa para manter sua SHI 175 rodando sem dor de cabeça: peças originais, compatíveis testadas na prática, upgrades, freios, elétrica, motor e muito mais.
         </p>
 
         <!-- Matheus Callout Banner -->
-        <div class="p-3.5 rounded-2xl bg-cardbg/90 border border-borderdark flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-3.5 rounded-2xl bg-cardbg/90 backdrop-blur-md border border-borderdark/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xl">
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-full bg-trailred/20 border border-trailred/40 flex items-center justify-center text-trailred font-bold text-sm shrink-0 mt-0.5">
               M
@@ -166,7 +160,7 @@
               <p class="text-slate-400 mt-0.5">Achou algum link sem estoque ou precisa de uma peça específica? Fale direto comigo na Comunidade WhatsApp!</p>
             </div>
           </div>
-          <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
+          <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
             Entrar no Grupo
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
           </a>
