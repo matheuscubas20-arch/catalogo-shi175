@@ -6,51 +6,53 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Loja Oficial de Peças SHI 175ss / EFI — Curadoria @cubas.shi175</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Catálogo Oficial SHI 175ss / EFI — Peças & Acessórios</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f4f5f7;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
+      --border: #e2e8f0;
       --text: #0f172a;
       --text-muted: #475569;
-      --border: #e2e8f0;
-      --primary: #dc2626;
-      --primary-dark: #b91c1c;
-      --primary-soft: #fef2f2;
+      --brand: #dc2626;
+      --brand-dark: #b91c1c;
+      --brand-light: #fef2f2;
       --ml-bg: #ffe600;
+      --ml-hover: #f5dc00;
       --ml-text: #1e293b;
       --shopee-bg: #ee4d2d;
+      --shopee-hover: #d73d1f;
       --shopee-text: #ffffff;
-      --whatsapp: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
       --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Bar estilo E-commerce */
+    /* Top Header */
     .topbar {
-      background: #111827;
-      color: #fff;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
+      background: #111827;
+      color: #fff;
       box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -59,738 +61,1262 @@
       gap: 12px;
       justify-content: space-between;
     }
-    .brand {
+    .logo-area {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: #fff;
     }
-    .brand-logo {
-      background: var(--primary);
+    .logo-badge {
+      background: var(--brand);
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
-      padding: 7px 11px;
-      border-radius: 10px;
-      letter-spacing: -0.02em;
+      font-size: 13px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
     }
-    .brand-info h1 {
+    .logo-title {
       font-size: 16px;
-      font-weight: 800;
-      line-height: 1.15;
+      font-weight: 700;
+      line-height: 1.2;
     }
-    .brand-info span {
-      font-size: 12px;
+    .logo-sub {
+      font-size: 11.5px;
       color: #9ca3af;
-      display: block;
     }
-
-    /* Barra de Busca Principal */
     .search-box {
       flex: 1 1 320px;
-      max-width: 520px;
+      max-width: 540px;
       position: relative;
-      order: 3;
-    }
-    @media (min-width: 768px) {
-      .search-box { order: 2; }
     }
     .search-box input {
       width: 100%;
-      padding: 11px 40px 11px 16px;
+      padding: 10px 38px 10px 14px;
       border-radius: 10px;
-      border: 2px solid transparent;
-      background: #ffffff;
-      color: var(--text);
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: #fff;
       font-size: 14px;
-      font-weight: 500;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color .2s, background .2s;
     }
+    .search-box input::placeholder { color: #9ca3af; }
     .search-box input:focus {
-      border-color: var(--primary);
+      border-color: var(--brand);
+      background: #111827;
     }
     .search-clear {
       position: absolute;
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      background: #e2e8f0;
+      background: none;
       border: none;
-      color: #475569;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      font-size: 13px;
+      color: #9ca3af;
+      font-size: 16px;
       cursor: pointer;
       display: none;
-      align-items: center;
-      justify-content: center;
     }
-    .search-clear.visible { display: flex; }
-
-    .header-actions {
+    .social-links {
       display: flex;
-      align-items: center;
       gap: 8px;
-      order: 2;
-    }
-    @media (min-width: 768px) {
-      .header-actions { order: 3; }
-    }
-    .btn-wpp {
-      background: var(--whatsapp);
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
+    }
+    .social-btn {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: #1f2937;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      transition: background .2s;
       white-space: nowrap;
-      transition: opacity 0.2s;
     }
-    .btn-wpp:hover { opacity: 0.92; }
-
-    /* Container Principal */
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 16px;
+    .social-btn.wa {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
     }
+    .social-btn:hover { opacity: 0.9; }
 
-    /* Banner Vitrine Limpo */
-    .hero-store {
+    /* Hero Banner */
+    .hero-section {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+    .hero-card {
       background: var(--surface);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
       display: grid;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 860px) {
-      .hero-store {
-        grid-template-columns: 1.25fr 1fr;
-      }
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
     }
     .hero-photo-wrap {
-      background: #1e293b;
       position: relative;
-      min-height: 200px;
-      max-height: 310px;
-      overflow: hidden;
+      background: #0f172a;
+      min-height: 280px;
+      max-height: 410px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
     .hero-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 62%;
       display: block;
+      image-rendering: -webkit-optimize-contrast;
     }
-    .hero-fallback {
+    .hero-photo-fallback {
       color: #cbd5e1;
       text-align: center;
-      padding: 32px 16px;
+      padding: 32px;
       font-size: 14px;
     }
-    .hero-content {
-      padding: 20px;
+    .hero-info {
+      padding: 26px 28px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
     .hero-tag {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .hero-content h2 {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.25;
-    }
-    .hero-content p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-    .hero-socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .social-pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      text-decoration: none;
-    }
-    .social-pill:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* Navegação por Departamentos (Categorias) */
-    .dept-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-      scrollbar-width: thin;
-    }
-    .dept-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
-      box-shadow: var(--shadow-sm);
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      width: fit-content;
     }
-    .dept-btn:hover {
-      border-color: var(--primary);
+    .hero-info h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
     }
-    .dept-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .hero-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stat-pill span {
+      color: var(--brand);
+      font-weight: 800;
     }
 
-    /* Filtros Rápidos + Contador */
-    .toolbar {
+    /* Department Nav */
+    .dept-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      margin-top: 18px;
+      position: sticky;
+      top: 62px;
+      z-index: 90;
+    }
+    .dept-scroll {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dept-scroll::-webkit-scrollbar { display: none; }
+    .dept-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .dept-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+    .dept-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    /* Quick Filters */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 18px;
     }
-    .filter-pills {
+    .quick-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
-    .filter-pill {
-      background: var(--surface);
+    .q-pill {
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all .15s;
     }
-    .filter-pill.active {
-      background: #1e293b;
+    .q-pill.active {
+      background: #111827;
+      border-color: #111827;
       color: #fff;
-      border-color: #1e293b;
     }
-    .results-count {
+    .result-count {
       font-size: 13px;
+      color: var(--text-muted);
       font-weight: 600;
-      color: var(--text-muted);
     }
 
-    /* Seção de Categoria */
-    .category-section {
-      margin-bottom: 32px;
-    }
-    .category-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
-    }
-    .category-title {
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .category-badge {
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    /* Caixa de Dica Técnica (Exibida SOMENTE nas seções específicas) */
-    .tech-guide {
+    /* Category Guide Box (Only shown when specific category is selected) */
+    .guide-box {
+      display: none;
       background: #fffbeb;
       border: 1px solid #fde68a;
-      border-left: 4px solid #f59e0b;
+      border-left: 5px solid #f59e0b;
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      font-size: 13.5px;
-      color: #78350f;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
     }
-    .tech-guide-title {
+    .guide-box.visible { display: block; }
+    .guide-box h3 {
+      font-size: 15px;
       font-weight: 800;
-      font-size: 14px;
-      margin-bottom: 6px;
       color: #92400e;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
+    .guide-box p {
+      font-size: 13.5px;
+      color: #78350f;
+      line-height: 1.55;
+    }
 
-    /* Grid de Produtos estilo Loja Online */
-    .products-grid {
+    /* Product Grid */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(1, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
     }
-    @media (min-width: 580px) {
-      .products-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .products-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    /* Card de Produto */
-    .product-card {
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s, box-shadow 0.15s;
+      transition: transform .15s, box-shadow .15s;
     }
-    .product-card:hover {
+    .card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
-    .product-card.is-highlight {
-      border-color: #fca5a5;
-    }
-
-    /* Área da Foto do Produto */
-    .product-media {
+    .card-img-box {
       position: relative;
+      width: 100%;
       height: 185px;
-      background: #ffffff;
+      background: #f8fafc;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
-    .product-media img {
+    .card-img-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       padding: 10px;
-      display: block;
+      background: #ffffff;
     }
-    .media-placeholder {
+    .card-placeholder {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      color: #94a3b8;
       text-align: center;
       padding: 16px;
-      color: #94a3b8;
-      width: 100%;
-      height: 100%;
-      background: #f8fafc;
     }
-    .media-placeholder .ph-icon {
-      font-size: 34px;
-      margin-bottom: 6px;
+    .card-placeholder .icon {
+      font-size: 36px;
       opacity: 0.85;
     }
-    .media-placeholder .ph-text {
-      font-size: 12px;
-      font-weight: 600;
+    .card-placeholder .cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       color: #64748b;
     }
-
-    /* Selo no canto da foto */
-    .card-badge {
+    .badges-top {
       position: absolute;
       top: 10px;
       left: 10px;
+      right: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
-      background: #1e293b;
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
-    .card-badge.badge-plug { background: #15803d; }
-    .card-badge.badge-upgrade { background: #7c3aed; }
-    .card-badge.badge-destaque { background: var(--primary); }
-    .card-badge.badge-adapt { background: #d97706; }
+    .badge.plug { background: var(--green-bg); color: var(--green-text); }
+    .badge.adapt { background: var(--amber-bg); color: var(--amber-text); }
+    .badge.star { background: #dc2626; color: #fff; }
 
-    /* Corpo do Card */
-    .product-body {
+    .card-body {
       padding: 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
+      gap: 10px;
     }
-    .product-title {
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .card-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.35;
-      margin-bottom: 4px;
     }
-    .product-subtitle {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-    .product-desc {
+    .card-desc {
       font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      line-height: 1.45;
       flex: 1;
     }
-
-    /* Botões de Compra */
-    .buy-buttons {
+    .card-desc.clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .read-more-btn {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      width: fit-content;
+    }
+    .buy-group {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      margin-top: auto;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
     .buy-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       padding: 10px 12px;
       border-radius: 9px;
-      transition: filter 0.15s, transform 0.1s;
+      transition: background .15s, transform .1s;
+      text-align: center;
     }
     .buy-btn:active { transform: scale(0.99); }
-    .buy-btn:hover { filter: brightness(0.96); }
     .buy-btn.ml {
       background: var(--ml-bg);
       color: var(--ml-text);
-      border: 1px solid #eab308;
     }
+    .buy-btn.ml:hover { background: var(--ml-hover); }
     .buy-btn.shopee {
       background: var(--shopee-bg);
       color: var(--shopee-text);
     }
+    .buy-btn.shopee:hover { background: var(--shopee-hover); }
 
-    /* Estado Vazio */
-    .empty-state {
+    /* Footer */
+    footer {
+      background: #111827;
+      color: #9ca3af;
       text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 20px;
-      display: none;
-    }
-    .empty-state h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-    .empty-state p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    /* Rodapé */
-    .footer {
-      text-align: center;
-      padding: 28px 16px 40px;
-      color: var(--text-muted);
+      padding: 28px 16px;
       font-size: 13px;
-      border-top: 1px solid var(--border);
-      margin-top: 24px;
     }
-    .footer a {
-      color: var(--primary);
-      font-weight: 700;
+    footer strong { color: #fff; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .footer-links a {
+      color: #f3f4f6;
       text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo-wrap {
+        min-height: 230px;
+        max-height: 290px;
+      }
+      .hero-photo-wrap img {
+        object-position: center 65%;
+      }
+      .hero-info {
+        padding: 18px 16px;
+      }
+      .hero-info h1 {
+        font-size: 20px;
+      }
+      .dept-bar {
+        top: 104px;
+      }
+    }
+    @media (max-width: 520px) {
+      .dept-bar { top: 106px; }
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Cabeçalho Fixo Estilo Loja -->
+  <!-- TOPBAR -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="brand" onclick="resetAll(); return false;">
-        <div class="brand-logo">SHI 175</div>
-        <div class="brand-info">
-          <h1>Peças & Acessórios</h1>
-          <span>Curadoria @cubas.shi175</span>
+      <div class="logo-area">
+        <div class="logo-badge">SHI 175</div>
+        <div>
+          <div class="logo-title">Catálogo Oficial de Peças</div>
+          <div class="logo-sub">Shineray SHI 175ss / EFI • Curadoria @cubas.shi175</div>
         </div>
-      </a>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Buscar peça, Bros 160, PCX, farol, óleo..." oninput="handleSearch()" />
-        <button class="search-clear" id="clearSearchBtn" onclick="clearSearch()" title="Limpar busca">✕</button>
       </div>
 
-      <div class="header-actions">
-        <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener" class="btn-wpp">
-          💬 Grupo WhatsApp
-        </a>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar peça ou moto compatível (ex: Bros 160, PCX, óleo, farol)..." />
+        <button class="search-clear" id="clearSearch" title="Limpar busca">✕</button>
+      </div>
+
+      <div class="social-links">
+        <a class="social-btn" href="https://instagram.com/cubas.shi175" target="_blank" rel="noopener">Instagram</a>
+        <a class="social-btn" href="https://tiktok.com/@cubas.shi.175" target="_blank" rel="noopener">TikTok</a>
+        <a class="social-btn wa" href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener">Grupo WhatsApp</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Vitrine Principal -->
-    <section class="hero-store">
+  <!-- HERO BANNER -->
+  <section class="hero-section">
+    <div class="hero-card">
       <div class="hero-photo-wrap">
-        <img id="heroBannerImg" src="banner-shi175.jpg" alt="Shineray SHI 175ss / EFI" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';" />
-        <div id="heroFallback" class="hero-fallback" style="display:none;">
-          🏍️ <strong>Shineray SHI 175ss / EFI</strong><br>Catálogo Oficial de Peças Testadas
+        <img id="heroBannerImg" alt="Shineray SHI 175 EFI" onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='block';" />
+        <div id="heroFallback" class="hero-photo-fallback" style="display:none;">
+          🏍️ <strong>Shineray SHI 175ss / EFI</strong><br/>Catálogo Oficial de Peças Testadas
         </div>
       </div>
-      <div class="hero-content">
-        <span class="hero-tag">✓ Peças Testadas na Prática</span>
-        <h2>Encontre a peça certa para sua Shineray SHI 175ss / EFI</h2>
-        <p>Escolha a categoria abaixo ou digite o nome da peça na busca para comprar direto pelo Mercado Livre ou Shopee sem dor de cabeça.</p>
-        <div class="hero-socials">
-          <a href="https://instagram.com/cubas.shi175" target="_blank" rel="noopener" class="social-pill">📸 @cubas.shi175</a>
-          <a href="https://tiktok.com/@cubas.shi.175" target="_blank" rel="noopener" class="social-pill">🎵 @cubas.shi.175</a>
-          <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener" class="social-pill">📲 Pedir peça no grupo</a>
+      <div class="hero-info">
+        <div class="hero-tag">✅ Peças Testadas na Prática</div>
+        <h1>Encontre peças compatíveis e acessórios para sua SHI 175ss / EFI</h1>
+        <p>Eu sou o Matheus (@cubas.shi175). Reuni aqui todas as peças originais, compatíveis de outras motos (Bros 160, PCX 150, XRE 300, CB 300R, Fazer 250) e upgrades testados para você comprar sem erro.</p>
+        <div class="hero-stats">
+          <div class="stat-pill"><span id="totalPartsCount">0</span> peças catalogadas</div>
+          <div class="stat-pill"><span>11</span> departamentos</div>
+          <div class="stat-pill">Links diretos <span>ML & Shopee</span></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Menu de Departamentos -->
-    <nav class="dept-bar" id="deptBar"></nav>
+  <!-- DEPARTMENT TABS -->
+  <nav class="dept-bar">
+    <div class="dept-scroll" id="deptTabs"></div>
+  </nav>
 
-    <!-- Barra de Filtros Rápidos -->
-    <div class="toolbar">
-      <div class="filter-pills">
-        <button class="filter-pill active" data-filter="all" onclick="setQuickFilter('all', this)">Todos os itens</button>
-        <button class="filter-pill" data-filter="highlight" onclick="setQuickFilter('highlight', this)">⭐ Mais Recomendados</button>
-        <button class="filter-pill" data-filter="plug" onclick="setQuickFilter('plug', this)">✅ Encaixe Direto</button>
-        <button class="filter-pill" data-filter="ml" onclick="setQuickFilter('ml', this)">🟡 Mercado Livre</button>
-        <button class="filter-pill" data-filter="shopee" onclick="setQuickFilter('shopee', this)">🟠 Shopee</button>
+  <!-- MAIN CATALOG -->
+  <main class="container">
+    <div class="filter-row">
+      <div class="quick-pills" id="quickFilters">
+        <button class="q-pill active" data-filter="all">Todas as peças</button>
+        <button class="q-pill" data-filter="star">⭐ Destaques & Upgrades</button>
+        <button class="q-pill" data-filter="plug">✅ Encaixe Direto (Plug & Play)</button>
+        <button class="q-pill" data-filter="adapt">🔧 Adaptação Simples</button>
+        <button class="q-pill" data-filter="ml">🟡 Mercado Livre</button>
+        <button class="q-pill" data-filter="shopee">🟠 Shopee</button>
       </div>
-      <div class="results-count" id="resultsCount">Carregando peças...</div>
+      <div class="result-count" id="resultCount">Carregando peças...</div>
     </div>
 
-    <!-- Lista de Departamentos e Produtos -->
-    <div id="catalogContainer"></div>
-
-    <!-- Aviso quando não achar busca -->
-    <div class="empty-state" id="emptyState">
-      <h3>Nenhuma peça encontrada com esse termo</h3>
-      <p>Tente buscar por outra palavra ou peça ajuda diretamente no nosso grupo do WhatsApp.</p>
-      <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener" class="btn-wpp">💬 Perguntar no Grupo WhatsApp</a>
+    <!-- TECHNICAL GUIDE BOX (ONLY SHOWN IN SPECIFIC DEPARTMENTS) -->
+    <div class="guide-box" id="guideBox">
+      <h3 id="guideTitle"></h3>
+      <p id="guideText"></p>
     </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="grid" id="productGrid"></div>
   </main>
 
-  <footer class="footer">
-    <p><strong>Catálogo Oficial Shineray SHI 175ss / EFI</strong> • Curadoria por Matheus (<a href="https://instagram.com/cubas.shi175" target="_blank" rel="noopener">@cubas.shi175</a>)</p>
-    <p style="margin-top:4px;">Link sem estoque ou precisa de outra peça? <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener">Avise na Comunidade WhatsApp</a>.</p>
+  <!-- FOOTER -->
+  <footer>
+    <strong>Catálogo Oficial de Peças e Acessórios — Shineray SHI 175ss / EFI</strong>
+    <div class="footer-links">
+      <a href="https://instagram.com/cubas.shi175" target="_blank" rel="noopener">Instagram: @cubas.shi175</a>
+      <span>•</span>
+      <a href="https://tiktok.com/@cubas.shi.175" target="_blank" rel="noopener">TikTok: @cubas.shi.175</a>
+      <span>•</span>
+      <a href="https://chat.whatsapp.com/Kg3sWyboNZKAkDnrnlFbRR" target="_blank" rel="noopener">Comunidade WhatsApp SHI 175ss</a>
+    </div>
+    <p>Se algum link estiver sem estoque ou precisar de uma peça específica, chame o administrador Matheus no grupo do WhatsApp.</p>
   </footer>
 
   <script>
-    const ASSET_VERSION = '202612292145';
-    const heroImgEl = document.getElementById('heroBannerImg');
-    if (heroImgEl) heroImgEl.src = `banner-shi175.jpg?v=${ASSET_VERSION}`;
+    // Versão automática para evitar cache antigo de imagens
+    const ASSET_VER = "202612292200";
+    document.getElementById("heroBannerImg").src = "banner-shi175.jpg?v=" + ASSET_VER;
 
-    const CATALOG_DATA = [{"id": "tracao", "name": "Kit Tração, Corrente e Pinhão", "shortName": "Tração & Corrente", "icon": "⚙️", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-tracao-1.jpg", "title": "Kit Relação Padrão Original (16/50 — Passo 428H) COM Retentor", "subtitle": "Inclui opção original e marca GSW (Ref. GSW118R)", "badge": "Plug & Play", "highlight": true, "desc": "Medida original de fábrica (pinhão 16 dentes / coroa 50 dentes) para uso urbano e força na saída. Corrente com retentor (O-ring): dura mais, faz menos barulho e exige menos ajustes.", "links": [{"store": "ml", "label": "Mercado Livre (Padrão)", "url": "https://meli.la/1JD6yYL"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/9AQxgwZGZ0"}, {"store": "ml", "label": "Mercado Livre (Marca GSW)", "url": "https://meli.la/2eyHgP7"}]}, {"img": "foto-tracao-2.jpg", "title": "Kit Relação Padrão Original (16/50 — Passo 428H) SEM Retentor — GSW", "subtitle": "Marca GSW • Encaixe direto", "badge": "Plug & Play", "highlight": false, "desc": "Kit relação padrão original (pinhão 16 / coroa 50 — passo 428H) sem retentor da marca GSW. Ótima durabilidade no uso diário com encaixe direto sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2Jfqp17"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/W9MKRPFpP"}]}, {"img": "foto-tracao-3.jpg", "title": "Kit Relação Padrão Original (16/50 — Passo 428H) SEM Retentor — Max Moto", "subtitle": "Opção econômica custo-benefício", "badge": "Plug & Play", "highlight": false, "desc": "Opção econômica da marca Max Moto no padrão original de fábrica (16/50 — passo 428H, sem retentor) para gastar menos na reposição mantendo encaixe direto.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/7pvx3n0ucG"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1dK6V8m"}]}, {"img": "foto-tracao-4.jpg", "title": "Pinhão 17 Dentes (17Z) — Passo 428H (Marca Allen)", "subtitle": "Upgrade para alongar marcha e velocidade final", "badge": "Upgrade", "highlight": true, "desc": "Alonga a relação mantendo a coroa original de 50 dentes: motor trabalha mais solto na estrada, vibra menos, economiza combustível e ganha final (perda bem sutil na arrancada).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2rc17D6"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/2qWu9RpLCc"}]}, {"img": "foto-tracao-5.jpg", "title": "Corrente de Transmissão Avulsa 428H x 132L — COM Retentor", "subtitle": "Compatível XRE 190 / Bros 160", "badge": "Compatível", "highlight": false, "desc": "Para trocar apenas a corrente sem mexer em coroa e pinhão. Modelo reforçado com retentor (basta ajustar/cortar os elos excedentes na montagem).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1oWiRGY"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/8fUh6HmRVj"}]}, {"img": "foto-tracao-6.jpg", "title": "Corrente de Transmissão Avulsa 428H x 130L — SEM Retentor", "subtitle": "Marcas KMC / Allen • Compatível Bros 150 / 160", "badge": "Compatível", "highlight": false, "desc": "Opção econômica para trocar apenas a corrente avulsa (sem coroa e pinhão). Compatível com a SHI 175ss.", "links": [{"store": "ml", "label": "Mercado Livre (KMC)", "url": "https://meli.la/1cpxEy8"}, {"store": "shopee", "label": "Shopee (Allen)", "url": "https://s.shopee.com.br/1Li6Mxwz4c"}]}, {"img": "foto-tracao-7.jpg", "title": "Kit Relação COM Retentor + Buchas de Ferro e Prisioneiros da Coroa", "subtitle": "Kit completo para acabar com folga na coroa", "badge": "Destaque", "highlight": true, "desc": "Além do kit relação completo COM retentor, já vem com prisioneiros novos e buchas de ferro para fixar a coroa no cubo original com muito mais firmeza.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/gSWchKPof"}]}, {"img": "foto-tracao-8.jpg", "title": "Kit Buchas da Coroa (Cubo Original 4 Furos)", "subtitle": "Reposição para cubo original SHI 175ss / EFI", "badge": "Plug & Play", "highlight": false, "desc": "Kit de reposição das buchas da coroa. Na montagem, use porcas travantes (parlock) no lugar das comuns para evitar que soltem com a vibração.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/2LariN4aXK"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2x9q31q"}]}, {"img": "foto-tracao-9.jpg", "title": "Esticador de Corrente Completo (Yamaha Lander / Fazer / Ténéré 250)", "subtitle": "Upgrade estrutural com tubo interno no eixo", "badge": "Adaptação Simples", "highlight": true, "desc": "Possui tubo interno por onde passa o eixo, impedindo que a balança entorte ao apertar a roda. Basta desbastar/serrar um pouco das pontas para encaixar na balança.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1q4VdHa"}]}, {"img": "foto-tracao-10.jpg", "title": "Guia / Saboneteira Deslizante da Corrente (2024+)", "subtitle": "Proteção da balança traseira", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto na balança sem adaptação. Protege a balança contra o atrito direto da corrente e mantém o alinhamento.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2vnAYDh"}]}, {"img": "foto-tracao-11.jpg", "title": "Guia de Corrente Traseiro Inferior (Marca M.motos)", "subtitle": "Fixado na parte inferior da balança próximo à coroa", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto sem adaptação. Mantém a corrente alinhada na entrada da coroa e evita que escape ou bata em buracos e lombadas.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1afE7J3"}]}]}, {"id": "cubo", "name": "Kit Adaptação Cubo Bros 160 (6 Prisioneiros)", "shortName": "Cubo Bros 160", "icon": "🔩", "tipTitle": "Guia Completo: Como funciona a Adaptação do Cubo da Bros 160", "tipBody": "<strong>Por que fazer?</strong> Resolve definitivamente o problema crônico do cubo original de 4 furos estourar buchas e quebrar prisioneiros. Com o cubo da Bros 160 (freio a disco), a coroa passa a usar 6 prisioneiros diretos.<br><strong>Segredo do Alinhamento:</strong> Use os <strong>dois espaçadores originais da SHI juntos no LADO ESQUERDO</strong> (lado da coroa) e o <strong>espaçador da Bros 160 no LADO DIREITO</strong> (lado do disco).<br><strong>Aro:</strong> Você reaproveita a própria folha do aro 17 original da SHI (ou pode fazer upgrade para os aros Mônaco GS sem câmara listados abaixo).", "items": [{"img": "foto-cubo-1.jpg", "title": "Cubo de Roda Traseiro Honda NXR Bros 160 (Freio a Disco — 6 Furos)", "subtitle": "Peça principal da adaptação • Preto ou Cinza", "badge": "Destaque", "highlight": true, "desc": "Cubo traseiro da Bros 160 (versão freio a disco) com 6 prisioneiros para fixação direta da coroa, eliminando as buchas frágeis do cubo original.", "links": [{"store": "shopee", "label": "Shopee (Preto / Cinza)", "url": "https://s.shopee.com.br/907keACFdO"}, {"store": "ml", "label": "Mercado Livre (Preto)", "url": "https://meli.la/2ugvQ4t"}, {"store": "ml", "label": "Mercado Livre (Cinza)", "url": "https://meli.la/1rzrXyW"}]}, {"img": "foto-cubo-2.jpg", "title": "Jogo de Raios Traseiros Cromados — Bros 160 (Aro 17 / Disco)", "subtitle": "Medida exata para cubo Bros 160 no aro 17 da SHI", "badge": "Adaptação", "highlight": false, "desc": "Jogo de raios traseiros cromados específico para enraiar o cubo da Bros 160 (freio a disco) no aro 17 original da SHI 175ss.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/5VXsULWdWk"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1RGumYf"}]}, {"img": "foto-cubo-3.jpg", "title": "Rolamento de Roda B15-86D (Comprar 2 Unidades — 15x47x14mm)", "subtitle": "Item obrigatório para casar no eixo traseiro da SHI", "badge": "Obrigatório", "highlight": true, "desc": "Como o eixo da SHI é mais fino que o da Bros 160, é obrigatório substituir os rolamentos do cubo da Bros por 2 unidades do B15-86D (furo interno 15mm).", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/9Kkb3UkUE1"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/12eckHF"}]}, {"img": "foto-cubo-4.jpg", "title": "Disco de Freio Traseiro — Honda NXR Bros 160 (Freio a Disco)", "subtitle": "Substitui o disco original no cubo adaptado", "badge": "Adaptação", "highlight": false, "desc": "Disco compatível com a furação do cubo da Bros 160. Após apertar o eixo, confira o alinhamento na pinça (se precisar, use arruela de calço no suporte).", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/5Av25zn1qJ"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2V4N5ri"}]}, {"img": "foto-cubo-5.jpg", "title": "Par de Retentores da Roda Traseira — Honda NXR Bros 160", "subtitle": "Vedação guarda-pó lateral do cubo", "badge": "Adaptação", "highlight": false, "desc": "Protege os rolamentos B15-86D contra água, poeira e lama no uso diário.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1xjM2g2"}]}, {"img": "foto-cubo-6.jpg", "title": "Bucha Espaçadora Interna do Cubo Traseiro — Bros 160", "subtitle": "Vai entre os dois rolamentos dentro do cubo", "badge": "Adaptação", "highlight": false, "desc": "Evita o esmagamento dos rolamentos ao dar o aperto final no eixo traseiro.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2R1eBNy"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/115T93xue1"}]}, {"img": "foto-cubo-7.jpg", "title": "Espaçador Externo Lado Direito — Bros 160 (2018 a 2025)", "subtitle": "Peça-chave para o alinhamento da roda na balança", "badge": "Obrigatório", "highlight": true, "desc": "Vai no LADO DIREITO (lado do disco), enquanto os 2 espaçadores originais da SHI vão juntos no LADO ESQUERDO (coroa) para alinhar a roda.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2m9x7sY"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/gSckZwIEz"}]}, {"img": "foto-cubo-8.jpg", "title": "Kit Parafusos do Disco de Freio Traseiro — Bros 160 / XRE 190", "subtitle": "Fixação do disco no cubo da Bros 160", "badge": "Adaptação", "highlight": false, "desc": "Necessário pois os parafusos originais da SHI têm medida diferente do cubo da Bros 160.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1pFP1te"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/7pvnIoqP2W"}]}, {"img": "foto-cubo-9.jpg", "title": "Kit 6 Prisioneiros + Porcas da Coroa — Bros 160 / XRE 190", "subtitle": "Fixação reforçada da coroa de 6 furos", "badge": "Adaptação", "highlight": false, "desc": "Jogo completo com 6 prisioneiros e porcas para prender a coroa no cubo adaptado da Bros 160.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/4B2UxUQPnF"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1fk5x3t"}]}, {"img": "foto-cubo-10.jpg", "title": "Kit Relação Bros 160 / XRE 190 (48D / 16D — 428H) COM Retentor", "subtitle": "Coroa 6 furos para o cubo adaptado", "badge": "Adaptação", "highlight": false, "desc": "Casa perfeitamente no cubo da Bros 160 (6 furos) e ainda alonga levemente a relação final (48 dentes), deixando o motor mais solto na estrada.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1pLGVA6"}, {"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/5Av29R2Wc3"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/8poKWD0xSH"}]}, {"img": "foto-cubo-11.jpg", "title": "Kit Relação Bros 160 / XRE 190 (48D / 16D — 428H) SEM Retentor", "subtitle": "Opção econômica para cubo adaptado", "badge": "Adaptação", "highlight": false, "desc": "Versão econômica sem retentor com coroa de 6 furos (48 dentes) compatível com o cubo adaptado da Bros 160.", "links": [{"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/6q3G8dWgS4"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/W9Cb3Si96"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/22zLRQY"}]}, {"img": "foto-cubo-12.jpg", "title": "Par de Aros de Alumínio Mônaco GS (19 Dianteiro / 17 Traseiro)", "subtitle": "Upgrade opcional para usar pneus SEM CÂMARA", "badge": "Upgrade", "highlight": true, "desc": "Medidas originais da SHI 175ss. Permite montar pneus sem câmara e deixa a moto com visual mais robusto.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2rdzWor"}]}, {"img": "foto-cubo-13.jpg", "title": "Roda Traseira Completa Já Montada (Aro 17 + Raios + Cubo Bros 160)", "subtitle": "Atalho pronto • Atenção: trocar rolamentos pelos B15-86D", "badge": "Destaque", "highlight": true, "desc": "Pula a etapa de enraiação (já vem montada de fábrica). Obrigatório substituir os rolamentos que vêm nela pelos 2 rolamentos B15-86D (furo 15mm).", "links": [{"store": "ml", "label": "Mercado Livre (Padrão)", "url": "https://meli.la/1aNLLDL"}, {"store": "ml", "label": "Mercado Livre (Preta)", "url": "https://meli.la/1JFJcmV"}]}]}, {"id": "freios", "name": "Freios, Pneus e Rodas", "shortName": "Freios & Pneus", "icon": "🛞", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-freios-1.jpg", "title": "Kit Pastilhas de Freio (Dianteira + Traseira) — SHI 175ss / EFI", "subtitle": "Inclui Diafrag Top de Linha e opção antirruído", "badge": "Plug & Play", "highlight": true, "desc": "Kit completo dianteiro e traseiro com encaixe direto sem adaptação. Destaque para a marca Diafrag e para o composto que reduz chiados no disco.", "links": [{"store": "ml", "label": "ML (Diafrag Top)", "url": "https://meli.la/1g4yFJr"}, {"store": "ml", "label": "ML (Menos Barulho)", "url": "https://meli.la/1awmZwM"}, {"store": "shopee", "label": "Shopee (Diafrag)", "url": "https://s.shopee.com.br/7VIjjthyyY"}, {"store": "shopee", "label": "Shopee (Econômica)", "url": "https://s.shopee.com.br/8AYQXBHlGv"}]}, {"img": "foto-freios-2.jpg", "title": "Pastilha de Freio Traseira Compatível (Honda CB 300R sem ABS) — Diafrag", "subtitle": "Serve somente na roda TRASEIRA da SHI 175ss", "badge": "Compatível", "highlight": false, "desc": "Encaixe direto apenas na pinça traseira da SHI 175ss / EFI (a dianteira da CB 300R não serve). Marca Diafrag de alta durabilidade.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/1Li4jcrwrz"}]}, {"img": "foto-freios-3.jpg", "title": "Pneus Ira Bunker (Dianteiro 90/90-19 e Traseiro 110/90-17)", "subtitle": "Medidas originais • Par promocional ou avulso", "badge": "Plug & Play", "highlight": true, "desc": "Pneus modelo Ira Bunker nas medidas originais da SHI 175ss / EFI, encaixe direto. Disponível o par completo com desconto ou avulso.", "links": [{"store": "shopee", "label": "Shopee (Par Completo)", "url": "https://s.shopee.com.br/8VBKaI6Ma2"}, {"store": "shopee", "label": "Shopee (Traseiro 110/90-17)", "url": "https://s.shopee.com.br/3B9oFy2heU"}, {"store": "shopee", "label": "Shopee (Dianteiro 90/90-19)", "url": "https://s.shopee.com.br/9pgiCYUqE6"}]}, {"img": "foto-freios-4.jpg", "title": "Disco de Freio Traseiro Compatível (Dianteiro Honda PCX 150 2014–2018)", "subtitle": "Achado testado • Metade do preço do original", "badge": "Destaque", "highlight": true, "desc": "O disco DIANTEIRO da Honda PCX 150 (2014 a 2018) serve perfeitamente na roda TRASEIRA da SHI 175ss / EFI sem adaptação (100% plug & play).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2UFeMsK"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/907YA2kEkr"}]}, {"img": "foto-freios-5.jpg", "title": "Disco de Freio Dianteiro Padrão — SHI 175ss / EFI", "subtitle": "Reposição direta para roda dianteira", "badge": "Plug & Play", "highlight": false, "desc": "Disco de freio dianteiro padrão de reposição para SHI 175ss / EFI, encaixe direto sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1S3qmyP"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/1CjQEJTYk"}]}, {"img": "foto-freios-6.jpg", "title": "Disco de Freio Traseiro Padrão — SHI 175ss / EFI", "subtitle": "Medida original para cubo de 4 furos", "badge": "Plug & Play", "highlight": false, "desc": "Disco de freio traseiro padrão original para SHI 175ss / EFI (cubo original), encaixe direto.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1VUYw7W"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/6VQDAGNAKt"}]}, {"img": "foto-freios-7.jpg", "title": "Pinça de Freio Dianteira Original — Shineray SHI 175ss / EFI", "subtitle": "Reposição avulsa da pinça dianteira", "badge": "Plug & Play", "highlight": false, "desc": "Pinça de freio dianteira original de fábrica com encaixe direto sem precisar comprar o conjunto inteiro.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2ERtpY9"}]}, {"img": "foto-freios-8.jpg", "title": "Conjunto de Freio Dianteiro Completo Original", "subtitle": "Burrinho / Cilindro Mestre + Flexível + Pinça", "badge": "Plug & Play", "highlight": false, "desc": "Sistema completo original já montado para reposição direta na SHI 175ss / EFI.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2Xq8PAw"}]}, {"img": "foto-freios-9.jpg", "title": "Burrinho / Cilindro Mestre com Manete de Freio Dianteiro", "subtitle": "Conjunto superior do guidão • Encaixe direto", "badge": "Plug & Play", "highlight": false, "desc": "Cilindro mestre com manete dianteiro completo para reposição direta no guidão sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1XtBuwM"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/AUwYXhhfbD"}]}, {"img": "foto-freios-10.jpg", "title": "Eixo da Roda Traseira Original — Shineray SHI 175ss / EFI", "subtitle": "Peça original de fábrica", "badge": "Plug & Play", "highlight": false, "desc": "Eixo traseiro original para reposição em caso de empenamento ou desgaste da rosca.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2VoPZpG"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/3LTJHF2kVN"}]}, {"img": "foto-freios-11.jpg", "title": "Rolamento da Roda Dianteira (Medida 6301) — SHI 175ss / EFI", "subtitle": "Cubo dianteiro original", "badge": "Plug & Play", "highlight": false, "desc": "Rolamento padrão medida 6301 para reposição na roda dianteira, encaixe direto.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/4LLw5wQGiQ"}]}, {"img": "foto-freios-12.jpg", "title": "Rolamento da Roda Traseira (Medida 6302) — Cubo Original", "subtitle": "Para cubo traseiro original de 4 furos", "badge": "Plug & Play", "highlight": false, "desc": "Rolamento padrão 6302 para o cubo traseiro original (se usar cubo da Bros 160, use o B15-86D).", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/2Lariq1fm1"}]}, {"img": "foto-freios-13.jpg", "title": "Jogo de Raios Traseiros INOX 4mm (Dianteiro Honda Biz 125)", "subtitle": "Upgrade reforçado em aço inox • Não enferruja", "badge": "Upgrade", "highlight": true, "desc": "O jogo de raios DIANTEIRO da Biz 125 (4mm) em aço inox serve perfeitamente na roda TRASEIRA original da SHI 175ss (2023–2025) sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre (Opção 1)", "url": "https://meli.la/1RhaLUi"}, {"store": "ml", "label": "Mercado Livre (Opção 2)", "url": "https://meli.la/1xkNs3r"}, {"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/7fcO5JHbUn"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/4fymVi4e7a"}]}, {"img": "foto-freios-14.jpg", "title": "Jogo de Raios Dianteiros INOX 3,5mm (Dianteiro Bros 160 Disco)", "subtitle": "Raios dianteiros reforçados em aço inox", "badge": "Upgrade", "highlight": false, "desc": "Compatível com a roda dianteira da SHI 175ss / EFI (2023–2025), oferecendo maior resistência e zero ferrugem.", "links": [{"store": "ml", "label": "Mercado Livre (3,5mm)", "url": "https://meli.la/2WTy4s1"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/3B9yjB4lp4"}]}, {"img": "foto-freios-15.jpg", "title": "Jogo de Raios Dianteiro e Traseiro Cromados (4mm) — SHI 175ss", "subtitle": "Kit completo ou avulso dianteiro/traseiro", "badge": "Plug & Play", "highlight": false, "desc": "Jogos de raios cromados padrão para reposição direta sem adaptação.", "links": [{"store": "ml", "label": "ML (Kit Completo)", "url": "https://meli.la/2WdXHYT"}, {"store": "ml", "label": "ML (Traseiro 4mm)", "url": "https://meli.la/1xJqc7b"}, {"store": "shopee", "label": "Shopee (Dianteiro)", "url": "https://s.shopee.com.br/3qPfWVmH4A"}, {"store": "shopee", "label": "Shopee (Traseiro 4mm)", "url": "https://s.shopee.com.br/2gDi8PP2L1"}]}, {"img": "foto-freios-16.jpg", "title": "Kit Manicoto + Manetes de Embreagem e Freio Polidos (Fazer 250)", "subtitle": "Upgrade visual e ergonômico no guidão", "badge": "Upgrade", "highlight": false, "desc": "Kit completo com suportes e manetes polidos padrão Yamaha Fazer 250, compatível com a SHI 175ss / EFI.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/7pvoHASLfo"}]}, {"img": "foto-freios-17.jpg", "title": "Vacina de Pneu Xtire — Selante Preventivo Antifuro", "subtitle": "Específico para pneus com câmara", "badge": "Acessório", "highlight": false, "desc": "Sela furos pequenos na hora sem deixar você na mão na rua ou na estrada.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1a8szmA"}]}, {"img": "foto-freios-18.jpg", "title": "Reparo de Borracha da Pinça de Freio — SHI 175ss / EFI", "subtitle": "Guarda-pós e anéis de vedação da pinça", "badge": "Plug & Play", "highlight": false, "desc": "Essencial na revisão dos freios para evitar travamento dos pinos/pistões e vazamentos.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2sjS36z"}]}, {"img": "foto-freios-19.jpg", "title": "Flexível / Mangueira do Freio Traseiro — SHI 175ss / EFI", "subtitle": "Mangueira hidráulica traseira • Encaixe direto", "badge": "Plug & Play", "highlight": false, "desc": "Substituição direta entre o cilindro mestre traseiro e a pinça sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1cqt7FD"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/3qPnqG0Q7g"}]}]}, {"id": "motor", "name": "Motor, Embreagem e Manutenção", "shortName": "Motor & Embreagem", "icon": "🔧", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-motor-1.jpg", "title": "Filtro de Ar Original Wuyang — Shineray SHI 175ss / EFI", "subtitle": "Elemento filtrante original", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe exato na caixa de ar original para proteger o motor e manter o consumo equilibrado.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1Bwf4Vf"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/30qPl7fgig"}]}, {"img": "foto-motor-2.jpg", "title": "Vela de Ignição NGK DR8EA — SHI 175ss / EFI", "subtitle": "Especificação original NGK", "badge": "Plug & Play", "highlight": false, "desc": "Vela padrão recomendada para manutenção preventiva ou falhas de ignição.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2TNLASu"}]}, {"img": "foto-motor-3.jpg", "title": "Cabo de Embreagem (Padrão, Reforçado e Compatíveis Bros 160 / CG 125)", "subtitle": "Várias opções para reposição rápida ou emergência", "badge": "Compatível", "highlight": true, "desc": "Além dos cabos específicos para SHI 175, servem também o da Honda Bros 160 (2015–2024) e CG Titan/Fan 125 (2006–2008).", "links": [{"store": "ml", "label": "ML (Padrão SHI 175)", "url": "https://meli.la/1EB7zhQ"}, {"store": "shopee", "label": "Shopee (Padrão SHI 175)", "url": "https://s.shopee.com.br/3LTEZ0VXah"}, {"store": "ml", "label": "ML (Reforçado SHI 175)", "url": "https://meli.la/1DxFqG3"}, {"store": "ml", "label": "ML (Bros 160)", "url": "https://meli.la/1G5gLjg"}, {"store": "ml", "label": "ML (CG 125 06-08)", "url": "https://meli.la/1xd2ivk"}]}, {"img": "foto-motor-4.jpg", "title": "Kit Manete + Manicoto de Embreagem Completo — SHI 175ss / EFI", "subtitle": "Conjunto esquerdo completo no guidão", "badge": "Plug & Play", "highlight": false, "desc": "Manete e suporte esquerdo com encaixe direto sem adaptação.", "links": [{"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/AAJi9GsAwg"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/2qX7PrVXTP"}]}, {"img": "foto-motor-5.jpg", "title": "Cabo de Acelerador (Específico Wuyang e Compatíveis XRE 300 / Bros 150)", "subtitle": "Compatível XRE 300 (Cabo A) e Bros 150 2009–2014", "badge": "Compatível", "highlight": true, "desc": "Opções sob medida Wuyang e compatíveis fáceis de achar (XRE 300 2016+ Cabo A e Bros 150 2009–2014 marca Scud).", "links": [{"store": "ml", "label": "ML (Wuyang SHI 175)", "url": "https://meli.la/1FXFZLi"}, {"store": "shopee", "label": "Shopee (Wuyang SHI 175)", "url": "https://s.shopee.com.br/6VQUDMqlBl"}, {"store": "ml", "label": "ML (XRE 300 Cabo A)", "url": "https://meli.la/1Zamq9d"}, {"store": "ml", "label": "ML (Bros 150 Scud)", "url": "https://meli.la/2cuxE7Z"}]}, {"img": "foto-motor-6.jpg", "title": "Embreagem Completa Original Kasinski CRZ 150 (Upgrade 6 Molas)", "subtitle": "Substitui a original de 5 molas por 6 molas", "badge": "Upgrade", "highlight": true, "desc": "Upgrade testado na prática: traz resposta mais firme, menos patinação e maior durabilidade.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1TCVmMd"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/8Krqija70r"}]}, {"img": "foto-motor-7.jpg", "title": "Conjunto Embreagem Completo Padrão Original (5 Molas — Smartfox)", "subtitle": "Reposição padrão de fábrica • Encaixe direto", "badge": "Plug & Play", "highlight": false, "desc": "Opção custo-benefício da marca Smartfox no padrão original de 5 molas sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1ERbhqU"}]}, {"img": "foto-motor-8.jpg", "title": "Junta da Tampa Lateral da Embreagem — SHI 175ss / EFI", "subtitle": "Obrigatória ao abrir a tampa da embreagem", "badge": "Plug & Play", "highlight": false, "desc": "Garante vedação perfeita na troca de discos ou embreagem completa, evitando vazamentos de óleo.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1mWbMSX"}]}, {"img": "foto-motor-9.jpg", "title": "Bobina de Ignição Compatível SHI 175 EFI (Honda CB 300R — Magnetron)", "subtitle": "Para versão INJETADA (EFI) • Marca Magnetron", "badge": "Compatível", "highlight": false, "desc": "Compatível com a SHI 175ss EFI (injetada), padrão Honda CB 300R (2009–2015).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1xk8XeM"}]}, {"img": "foto-motor-10.jpg", "title": "Bobina de Ignição Compatível SHI 175 Carburada (CG 150 Mix — Magnetron)", "subtitle": "Para versão CARBURADA • Marca Magnetron", "badge": "Compatível", "highlight": false, "desc": "Compatível com a SHI 175ss carburada (padrão CG Titan/Fan 150 Mix 2009–2013).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1vhsswz"}]}, {"img": "foto-motor-11.jpg", "title": "Relé de Partida Compatível (Suzuki Yes 125 — Marca Magnetron)", "subtitle": "Requer ligação fio por fio na instalação", "badge": "Adaptação Simples", "highlight": false, "desc": "Relé de partida Magnetron de alta confiabilidade (necessário conectar fio por fio no chicote).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1EKYwRt"}]}, {"img": "foto-motor-12.jpg", "title": "Bomba de Óleo Original Wuyang — Shineray SHI 175ss / EFI", "subtitle": "Peça original de fábrica Wuyang", "badge": "Plug & Play", "highlight": false, "desc": "Bomba de óleo original com encaixe direto para revisões internas do motor.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/20xuE8YDJ9"}, {"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1Swikbe"}]}, {"img": "foto-motor-13.jpg", "title": "Pistão / Kit Pistão Original Wuyang (Medida STD) — SHI 175ss EFI", "subtitle": "Peça original padrão STD", "badge": "Plug & Play", "highlight": false, "desc": "Pistão original Wuyang medida padrão STD para reposição na parte superior do motor.", "links": [{"store": "ml", "label": "ML (Pistão Original)", "url": "https://meli.la/2SCP4uz"}, {"store": "ml", "label": "ML (Kit Pistão)", "url": "https://meli.la/11shHQB"}]}, {"img": "foto-motor-14.jpg", "title": "Kit Pistão + Anéis de Segmento (Medida 0,75) — SHI 175ss / EFI", "subtitle": "Sobremedida 0,75 para retífica de cilindro", "badge": "Plug & Play", "highlight": false, "desc": "Indicado para retífica de cilindro na SHI 175ss / EFI (modelos 2023 a 2027).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/17qVTF5"}]}, {"img": "foto-motor-15.jpg", "title": "Eixo Primário do Câmbio (6 Marchas) — Shineray SHI 175ss / EFI", "subtitle": "Reposição interna da caixa de câmbio", "badge": "Plug & Play", "highlight": false, "desc": "Eixo primário para versão de 6 marchas da SHI 175ss / EFI.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2bW2WR5"}]}, {"img": "foto-motor-16.jpg", "title": "Kit de Retentores do Motor (Pinhão, Câmbio e Embreagem — CBX/XR 200)", "subtitle": "Elimina vazamentos externos no motor", "badge": "Compatível", "highlight": false, "desc": "Mesma medida dos motores Honda CBX 200 Strada / XR 200 para pinhão, eixo do câmbio e embreagem.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1GSjyeE"}]}, {"img": "foto-motor-17.jpg", "title": "Bico Injetor de Combustível — Shineray SHI 175ss EFI (2023–2026)", "subtitle": "Exclusivo para versão INJETADA (EFI)", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto no corpo de injeção para resolver entupimento, engasgos ou excesso de consumo.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2bPTc37"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/4fyofeBieb"}]}, {"img": "foto-motor-18.jpg", "title": "Corrente de Comando (Original Shineray ou DID 409SV-102L CB 250F)", "subtitle": "Original genuína ou DID primeira linha", "badge": "Compatível", "highlight": false, "desc": "Disponível original Shineray ou DID 102 elos (compatível Honda CB 250F Twister) com encaixe direto.", "links": [{"store": "ml", "label": "ML (Original Shineray)", "url": "https://meli.la/2wxJLo4"}, {"store": "shopee", "label": "Shopee (Original)", "url": "https://s.shopee.com.br/9KkfzXnoHC"}, {"store": "ml", "label": "ML (DID Twister 102L)", "url": "https://meli.la/33X5gbn"}, {"store": "shopee", "label": "Shopee (DID 102L)", "url": "https://s.shopee.com.br/60UE1flElQ"}]}, {"img": "foto-motor-19.jpg", "title": "Tensor / Acionador da Corrente de Comando (WGK + Junta — CBX 250)", "subtitle": "Já acompanha junta de vedação", "badge": "Compatível", "highlight": false, "desc": "Acionador automático WGK compatível sem adaptação para eliminar barulho de corrente de comando.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2jdaxnw"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/AUwdNnpgTD"}]}, {"img": "foto-motor-20.jpg", "title": "Trava do Eixo do Balancim — SHI 175ss / EFI / SHI 250 / JEF 150s", "subtitle": "Chapa de fixação do cabeçote", "badge": "Plug & Play", "highlight": false, "desc": "Mantém os eixos dos balancins travados sem folga axial em revisões de cabeçote.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1zgG65A"}]}, {"img": "foto-motor-21.jpg", "title": "Trava do Pino do Pistão — Shineray SHI 175ss EFI", "subtitle": "Anel de retenção do pino do pistão", "badge": "Plug & Play", "highlight": false, "desc": "Item indispensável na montagem ou retífica da parte superior do motor.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2DovD6Z"}]}, {"img": "foto-motor-22.jpg", "title": "Jogo de Travas de Válvulas — Shineray SHI 175ss EFI", "subtitle": "Chavetas das válvulas do cabeçote", "badge": "Plug & Play", "highlight": false, "desc": "Peça fundamental na montagem e revisão de válvulas e molas do cabeçote.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1i6GS2X"}]}, {"img": "foto-motor-23.jpg", "title": "Tampa Preta do Pinhão (Cobertura Lateral) — SHI 175ss / EFI (2025/2026)", "subtitle": "Protege pinhão, corrente e chicote do estator", "badge": "Plug & Play", "highlight": false, "desc": "Tampa protetora na cor preta com encaixe direto no motor sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2yWtTCv"}]}]}, {"id": "oleos", "name": "Óleos Lubrificantes (SAE 20W50)", "shortName": "Óleos 20W50", "icon": "🛢️", "tipTitle": "Especificação Oficial do Manual — Óleo SHI 175ss EFI", "tipBody": "<strong>Viscosidade e Norma:</strong> SAE 20W50 (API SL ou superior / JASO MA ou MA2).<br><strong>Volume por troca:</strong> 1.200 ml (1,2 Litros) — lembre-se de comprar 2 litros na primeira troca para completar os 200 ml extras.<br><strong>Intervalo de troca:</strong> O manual recomenda a cada 1.000 km; na prática, óleos minerais rodam 1.500–2.000 km, semissintéticos 2.000–2.500 km e 100% sintéticos 2.500–3.000 km (sempre confira o nível na vareta a cada 1.000 km).", "items": [{"img": "foto-oleo-1.jpg", "title": "Óleo Mobil Super Moto 4T 20W50 (Mineral)", "subtitle": "O que eu uso no dia a dia • Excelente custo-benefício", "badge": "Recomendado", "highlight": true, "desc": "Lubrificante mineral consagrado (API SL / JASO MA2) na viscosidade 20W50 recomendada. Baixíssima formação de borra e ótima proteção de câmbio e embreagem.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/33dKfW3"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/6VQT7Kn6ja"}]}, {"img": "foto-oleo-2.jpg", "title": "Óleo Motul 7100 4T 20W50 (100% Sintético)", "subtitle": "Topo de linha • Máxima proteção térmica", "badge": "Upgrade", "highlight": true, "desc": "100% sintético (API SN / JASO MA2) 20W50. Mantém estabilidade térmica superior e engates de câmbio mais macios no uso intenso.", "links": [{"store": "ml", "label": "Mercado Livre (1L a 12L)", "url": "https://meli.la/1EJz3aa"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/6q3JKdecmA"}]}, {"img": "foto-oleo-3.jpg", "title": "Óleo Motul 5000+ 4T 20W50 (Semissintético)", "subtitle": "Equilíbrio entre resistência térmica e preço", "badge": "Plug & Play", "highlight": false, "desc": "Semissintético HC-TECH (API SL / JASO MA2) 20W50 ideal para quem roda bastante no dia a dia.", "links": [{"store": "ml", "label": "Mercado Livre (1 Litro)", "url": "https://meli.la/192BHyR"}, {"store": "ml", "label": "Mercado Livre (Kits)", "url": "https://meli.la/1SY5NSV"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/3VmrO4RoNA"}]}, {"img": "foto-oleo-4.jpg", "title": "Óleo Shell Advance AX5 4T 20W50 (Mineral Premium)", "subtitle": "Tecnologia Active Cleansing • Limpeza interna", "badge": "Plug & Play", "highlight": false, "desc": "Mineral premium (API SL / JASO MA) 20W50 que ajuda a manter o motor limpo e reduz ruídos de engrenagens.", "links": [{"store": "ml", "label": "Mercado Livre (1 Litro)", "url": "https://meli.la/1QeZW4o"}, {"store": "ml", "label": "ML (Promoção 2 Litros)", "url": "https://meli.la/24ANj57"}, {"store": "shopee", "label": "Shopee (1 Litro)", "url": "https://s.shopee.com.br/8VBXUVS6DQ"}]}, {"img": "foto-oleo-5.jpg", "title": "Óleo Motul 3000+ 4T 20W50 (Mineral)", "subtitle": "Mineral reforçado para uso severo diário", "badge": "Plug & Play", "highlight": false, "desc": "Óleo mineral de alta confiabilidade (API SL / JASO MA2) 20W50 com ótima proteção para embreagem e câmbio.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1dCWbWK"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/70MjhwOUeQ"}]}]}, {"id": "farolh4", "name": "Kit Conversão Farol H4 (Adaptação)", "shortName": "Conversão Farol H4", "icon": "💡", "tipTitle": "Guia Completo: Conversão para Farol Padrão H4 (SHI até 24/25)", "tipBody": "<strong>Por que converter?</strong> O bloco original das SHI 175ss até 24/25 costuma queimar o farol baixo e é caro para reparar. Com essa conversão, você passa a usar lâmpadas padrão H4 (comuns ou LED) baratas e fáceis de achar em qualquer moto peças.<br><strong>O que você precisa:</strong> 1 Bloco Óptico da Bros 150 2015 + 1 Soquete H4 + 1 Capa Guarda-Pó + 1 Lâmpada H4.<br><strong>Instalação:</strong> Leve a um autoelétrico de confiança para remover o conector original do chicote e ligar o soquete H4.", "items": [{"img": "foto-h4-1.jpg", "title": "1º Item: Bloco Óptico Compatível (Honda NXR Bros 150 2015 — Encaixe H4)", "subtitle": "Peça principal da conversão • Aceita lâmpadas H4", "badge": "Obrigatório", "highlight": true, "desc": "Substitui o bloco original da SHI 175ss (até 24/25) permitindo usar qualquer lâmpada padrão H4.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1bbXv7Q"}]}, {"img": "foto-h4-2.jpg", "title": "2º Item: Soquete Conector Padrão H4", "subtitle": "Ligação elétrica no chicote da moto", "badge": "Obrigatório", "highlight": true, "desc": "Substitui o conector original do chicote para encaixar na lâmpada H4.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/341bJeV"}]}, {"img": "foto-h4-3.jpg", "title": "3º Item: Capa de Borracha Protetora (Guarda-Pó H4)", "subtitle": "Vedação traseira contra água e poeira", "badge": "Obrigatório", "highlight": false, "desc": "Essencial para vedar a traseira do bloco óptico da Bros 150 contra umidade e poeira.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1UDAJyk"}]}, {"img": "foto-h4-4.jpg", "title": "4º Item (Opção 1): Lâmpada de LED Philips H4", "subtitle": "Custo-benefício • Linha de corte limpa", "badge": "Plug & Play", "highlight": true, "desc": "Excelente iluminação noturna e confiabilidade Philips para usar no bloco convertido H4.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/27SGd9i"}]}, {"img": "foto-h4-5.jpg", "title": "4º Item (Opção 2): Canhão de LED H4 / Mini Projetor", "subtitle": "Upgrade Premium • Foco forte sem ofuscar", "badge": "Upgrade", "highlight": true, "desc": "Entrega foco muito mais forte com linha de corte definida (não ofusca quem vem no sentido contrário).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1GkmbMm"}]}]}, {"id": "suspensao", "name": "Suspensão, Direção e Guidão", "shortName": "Suspensão & Guidão", "icon": "🏍️", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-susp-1.jpg", "title": "Par de Retentores da Bengala — Shineray SHI 175ss / EFI", "subtitle": "Vedação das bengalas dianteiras", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto sem adaptação para eliminar vazamentos de óleo na suspensão dianteira.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/23S1Ahe"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/7pvh9cPzdM"}]}, {"img": "foto-susp-2.jpg", "title": "Sanfona da Bengala Esportiva Trail (Par) — SHI 175ss / EFI", "subtitle": "Proteção contra sujeira e pedras", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto nas bengalas dianteiras para proteger os retentores e hastes.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2AnTd1a"}]}, {"img": "foto-susp-3.jpg", "title": "Kit Manopla com Roldana + Sanfona da Bengala — SHI 175ss / EFI", "subtitle": "Combo econômico de estética e proteção", "badge": "Plug & Play", "highlight": false, "desc": "Par de manoplas (com roldana do acelerador) + par de sanfonas da bengala dianteira.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2JHHJPp"}]}, {"img": "foto-susp-4.jpg", "title": "Caixa de Direção Cônica Compatível (Honda NXR Bros 150)", "subtitle": "Modelo rolamentado • Muito mais durável", "badge": "Upgrade", "highlight": true, "desc": "Por ser cônica (rolamentada), aguenta muito mais buracos e deixa a direção mais firme que a original de esferas.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2bsx9ru"}, {"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/3B9lArsZGK"}, {"store": "shopee", "label": "Shopee (AuthoMix)", "url": "https://s.shopee.com.br/LpZnikcYr"}]}, {"img": "foto-susp-5.jpg", "title": "Amortecedor Traseiro Reforçado Alongado Regulável (Far Rafaela — Bros)", "subtitle": "Deixa a moto mais alta, firme e evita corrente cair", "badge": "Upgrade", "highlight": true, "desc": "Mola mais grossa e regulável. Basta passar a bucha da base do amortecedor original da SHI para este na instalação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2kuCQwB"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/907XVjqZDS"}]}, {"img": "foto-susp-6.jpg", "title": "Mesa Superior Compatível (Honda NXR 150 Bros 2006 a 2008)", "subtitle": "Economia gigante frente à original (~R$ 400)", "badge": "Adaptação Simples", "highlight": false, "desc": "Testada na prática! Requer apenas um pequeno ajuste na chapinha dos piscas (o painel fica levemente mais baixo).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1q7L1eL"}]}, {"img": "foto-susp-7.jpg", "title": "Mesa Superior do Guidão Original — Shineray SHI 175ss / EFI", "subtitle": "Peça original de fábrica sem ajustes", "badge": "Plug & Play", "highlight": false, "desc": "Reposição 100% original mantendo a altura exata do painel e encaixe dos piscas.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/4LLnM9DGq3"}]}, {"img": "foto-susp-8.jpg", "title": "Mesa Inferior Compatível (Bros 125 até 2005 / Bros 150 03–08 — Fabreck)", "subtitle": "Alternativa custo-benefício marca Fabreck", "badge": "Compatível", "highlight": false, "desc": "Mesma linha de encaixe da mesa superior da Bros 2006–2008, compatível com a SHI 175ss.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1yqJPxq"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/AAJVVxzrTB"}]}, {"img": "foto-susp-9.jpg", "title": "Balança Traseira / Quadro Elástico Original — SHI 175ss / EFI (2023–2026)", "subtitle": "Peça original de reposição", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto no chassi e eixo traseiro sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre (Opção 1)", "url": "https://meli.la/2rGyjz4"}, {"store": "ml", "label": "Mercado Livre (Opção 2)", "url": "https://meli.la/1pCGhAY"}, {"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/3LTJMrBQE8"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/1gL5NqCdWb"}]}, {"img": "foto-susp-10.jpg", "title": "Bucha da Balança Traseira Reforçada — SHI 175ss / EFI", "subtitle": "Elimina folgas laterais na balança", "badge": "Upgrade", "highlight": false, "desc": "Mais resistente que a bucha original, aumentando a durabilidade da suspensão traseira.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/70MhH802we"}]}, {"img": "foto-susp-11.jpg", "title": "Amortecedor Traseiro Original — Shineray SHI 175ss / EFI", "subtitle": "Mantém altura e conforto originais de fábrica", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto sem necessidade de adaptação.", "links": [{"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/1gLAvSqNua"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/AUwZRl3ny3"}]}, {"img": "foto-susp-12.jpg", "title": "Caixa de Direção Padrão — Shineray SHI 175ss / EFI", "subtitle": "Reposição padrão específica", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto sem adaptação (para maior durabilidade, veja a cônica da Bros 150 acima).", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/8AYefcUhsR"}]}, {"img": "foto-susp-13.jpg", "title": "Peso de Guidão (Unitário) — SHI 175ss / EFI (2023 a 2026)", "subtitle": "Reduz vibração nas mãos", "badge": "Plug & Play", "highlight": false, "desc": "Contrapeso original (1 unidade) com encaixe direto na ponta do guidão.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1QMjeHH"}]}, {"img": "foto-susp-14.jpg", "title": "Guidão Original Padrão de Fábrica (Preto) — SHI 175ss / EFI", "subtitle": "Postura e furação originais", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto nos suportes e punhos originais sem adaptação.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/W9MPJvjYd"}]}, {"img": "foto-susp-15.jpg", "title": "Guidão Compatível Modelo Original (Honda XRE 300 2010 a 2019)", "subtitle": "Diâmetro 22mm • Ergonomia trail confortável", "badge": "Compatível", "highlight": false, "desc": "Excelente alternativa paralela fácil de achar e com ótima ergonomia para cidade e estrada.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1cCZctT"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/8fV48S5fyg"}]}]}, {"id": "retrovisores", "name": "Retrovisores Compatíveis (Rosca Honda M10)", "shortName": "Retrovisores", "icon": "🪞", "tipTitle": "Padrão de Rosca da SHI 175ss / EFI", "tipBody": "<strong>Encaixe Direto:</strong> A Shineray SHI 175ss / EFI utiliza padrão <strong>Rosca Honda (M10)</strong> nos dois lados. Todos os retrovisores listados abaixo encaixam diretamente nos manicotos originais sem precisar de adaptadores (ao comprar opções com escolha de rosca, selecione sempre <strong>Honda M10</strong>).", "items": [{"img": "foto-retro-1.jpg", "title": "Retrovisor Modelo Tiger Triumph 1200 (Haste Longa — Lente Azul)", "subtitle": "Rosca Honda M10 • Elimina ponto cego dos ombros", "badge": "Plug & Play", "highlight": true, "desc": "Haste longa ideal para motos altas como a SHI 175ss, com lente azul antirreflexo e encaixe direto.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1oKKhDn"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/8fUxMCSwVL"}]}, {"img": "foto-retro-2.jpg", "title": "Retrovisor Modelo Kawasaki Z400 (Haste Longa, Curta, Giro 360° ou Mini)", "subtitle": "Rosca Honda M10 • 4 variações de tamanho", "badge": "Plug & Play", "highlight": false, "desc": "Visual esportivo com encaixe direto Rosca Honda M10. Escolha entre haste longa 100° rebaixado, giro 360° (longa ou curta) ou mini.", "links": [{"store": "shopee", "label": "Shopee (Haste Longa 100°)", "url": "https://s.shopee.com.br/LppPYevSO"}, {"store": "ml", "label": "ML (Giro 360° Longa)", "url": "https://meli.la/1oVyqV6"}, {"store": "ml", "label": "ML (Giro 360° Curta)", "url": "https://meli.la/233MZhA"}, {"store": "shopee", "label": "Shopee (Mini Z400)", "url": "https://s.shopee.com.br/9fNUXBtCre"}]}, {"img": "foto-retro-3.jpg", "title": "Retrovisor Modelo BMW GS 650 / F800 (Lente Convexa)", "subtitle": "Selecionar opção Rosca Honda M10 na compra", "badge": "Plug & Play", "highlight": false, "desc": "Estilo big trail com lente convexa que amplia a visão lateral. Selecione obrigatoriamente Rosca Honda (M10).", "links": [{"store": "ml", "label": "Mercado Livre (Curta/Média)", "url": "https://meli.la/1MmmuK2"}]}, {"img": "foto-retro-4.jpg", "title": "Par de Retrovisores Originais — Shineray SHI 175ss / EFI (2023–2026)", "subtitle": "Reposição original de fábrica", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto Rosca Honda M10 mantendo a estética original de fábrica.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1XNk1Lg"}]}]}, {"id": "protecao", "name": "Proteção e Acessórios", "shortName": "Proteção & Acessórios", "icon": "🛡️", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-protecao-1.jpg", "title": "Protetor de Carenagem com Pedaleira Retrátil + Afastador de Alforge", "subtitle": "Protege tanque e carenagens • Encaixe direto", "badge": "Destaque", "highlight": true, "desc": "Protege as abas laterais contra quedas e já vem com pedaleiras retráteis de descanso e afastador de alforges.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1Qg8H5h"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/3qPRLjVtOv"}]}, {"img": "foto-protecao-2.jpg", "title": "Extensor / Suporte de Baú — SHI 175ss / EFI", "subtitle": "Recua o baú dando mais espaço para o garupa", "badge": "Acessório", "highlight": false, "desc": "Deixa o baú mais recuado na SHI 175ss, garantindo muito mais conforto para o garupa ou mochila.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2JXDfEY"}, {"store": "shopee", "label": "Shopee (Sparta)", "url": "https://s.shopee.com.br/7KzK99EZ78"}]}, {"img": "foto-protecao-3.jpg", "title": "Protetor de Cárter Exclusivo (Cromado, Preto ou Cinza)", "subtitle": "Feito sob medida para SHI 175ss / EFI", "badge": "Plug & Play", "highlight": true, "desc": "Protege a parte inferior do motor contra pedras, buracos e lombadas sem nenhuma adaptação.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/1Li6NXMVnE"}, {"store": "ml", "label": "ML (Cromado)", "url": "https://meli.la/21VEe3B"}, {"store": "ml", "label": "ML (Preto)", "url": "https://meli.la/1ScW6hP"}, {"store": "ml", "label": "ML (Cinza)", "url": "https://meli.la/14Tt1db"}]}, {"img": "foto-protecao-4.jpg", "title": "Capa de Banco Confort — Shineray SHI 175ss / EFI", "subtitle": "Mais conforto térmico e aderência", "badge": "Acessório", "highlight": false, "desc": "Sob medida para a SHI 175ss: melhora o conforto em viagens e reduz o aquecimento do banco no sol.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/2BHH9pDZlL"}]}, {"img": "foto-protecao-5.jpg", "title": "Baú Bauleto 45 Litros Alumínio com Encosto e Base Universal", "subtitle": "Estilo Big Trail • À prova d'água com forro interno", "badge": "Acessório", "highlight": false, "desc": "Baú em liga de alumínio 45L com base de engate rápido, dupla trava e encosto para garupa.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1tPXHgd"}]}, {"img": "foto-protecao-6.jpg", "title": "Pedaleira Esportiva Universal (Somente Traseira / Garupa)", "subtitle": "Uso exclusivo na pedaleira traseira (garupa)", "badge": "Acessório", "highlight": false, "desc": "Alumínio antiderrapante para uso exclusivo no garupa (não serve na dianteira do piloto).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2cA8ed5"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/6AnkCPvQVV"}]}, {"img": "foto-protecao-7.jpg", "title": "Par de Pedaleira Esportiva Dianteira Compatível (Honda NXR 160 Bros)", "subtitle": "Para o piloto • Reaproveitar pino e mola originais", "badge": "Adaptação Simples", "highlight": false, "desc": "Visual off-road/esportivo com maior aderência. Na instalação, reaproveite o pino e a mola originais da SHI.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1dKp78t"}]}]}, {"id": "carenagens", "name": "Carenagens, Tanque e Acabamento", "shortName": "Carenagens & Tanque", "icon": "🎨", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-caren-1.jpg", "title": "Tanque de Combustível Original (Vermelho, Preto, Cinza e Azul)", "subtitle": "Original de fábrica • Modelos 2023 a 2026", "badge": "Plug & Play", "highlight": false, "desc": "Tanque original disponível nas 4 cores de fábrica com encaixe perfeito no chassi e abas laterais.", "links": [{"store": "shopee", "label": "Vermelho (Shopee)", "url": "https://s.shopee.com.br/2qWzZ7d30d"}, {"store": "ml", "label": "Vermelho (ML)", "url": "https://meli.la/2uf3Kz2"}, {"store": "ml", "label": "Preto (ML)", "url": "https://meli.la/1Ssc1tW"}, {"store": "shopee", "label": "Preto (Shopee)", "url": "https://s.shopee.com.br/qm5ZVfCGx"}, {"store": "shopee", "label": "Cinza (Shopee)", "url": "https://s.shopee.com.br/8poN6F9vy2"}, {"store": "ml", "label": "Azul (ML)", "url": "https://meli.la/2sfpBm3"}, {"store": "shopee", "label": "Azul (Shopee)", "url": "https://s.shopee.com.br/8AYgJ6fO6u"}]}, {"img": "foto-caren-2.jpg", "title": "Paralama Dianteiro Inferior (XRE 190 com Adaptador Bros)", "subtitle": "Protege motor e escapamento contra lama e pedras", "badge": "Adaptação Simples", "highlight": true, "desc": "Acompanha suporte adaptador padrão Bros, deixando a frente com visual mais encorpado estilo Big Trail.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2AB4bWo"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/6AnfaWWekq"}]}, {"img": "foto-caren-3.jpg", "title": "Paralama Traseiro Universal / Apara-Barro de Roda", "subtitle": "Reduz respingos de água e lama nas costas", "badge": "Acessório", "highlight": false, "desc": "Fixado próximo à roda/balança traseira para proteger piloto, garupa e amortecedor na chuva.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1A8SyUY"}]}, {"img": "foto-caren-4.jpg", "title": "Suporte do Pisca / Seta Dianteiro (Lado Direito e Esquerdo)", "subtitle": "Coxim de fixação específico SHI 175ss / EFI", "badge": "Plug & Play", "highlight": false, "desc": "Reposição direta em caso de quebra ou ressecamento dos suportes das setas dianteiras.", "links": [{"store": "ml", "label": "Lado Direito (ML)", "url": "https://meli.la/17Xis47"}, {"store": "shopee", "label": "Lado Direito (Shopee)", "url": "https://s.shopee.com.br/7VJ6CKgxJB"}, {"store": "ml", "label": "Lado Esquerdo (ML)", "url": "https://meli.la/2XWuZdE"}, {"store": "shopee", "label": "Lado Esquerdo (Shopee)", "url": "https://s.shopee.com.br/7pvwazRCti"}]}, {"img": "foto-caren-5.jpg", "title": "Refletor Olho de Gato do Paralama Traseiro — SHI 175ss / EFI", "subtitle": "Reposição original do suporte de placa", "badge": "Plug & Play", "highlight": false, "desc": "Mantém a sinalização passiva noturna e originalidade da traseira da moto.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2o4UUmH"}]}, {"img": "foto-caren-6.jpg", "title": "Suporte da Carenagem Interna (Aranha) — SHI 175ss / EFI", "subtitle": "Fixação firme das carenagens sem folgas", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto para manter o alinhamento das carenagens dianteiras e laterais.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2M5gEaN"}]}]}, {"id": "eletrica", "name": "Iluminação, Elétrica e Injeção", "shortName": "Elétrica & Faróis", "icon": "⚡", "tipTitle": null, "tipBody": null, "items": [{"img": "foto-elet-1.jpg", "title": "Bloco Óptico Completo Full LED (Marca Smartfox — 2024 a 2026+)", "subtitle": "Plug & Play • Menos da metade do preço do original (~R$ 332)", "badge": "Destaque", "highlight": true, "desc": "Farol Full LED do modelo mais novo que serve 100% plug & play também nas 2024 e 2025, sem adaptação!", "links": [{"store": "shopee", "label": "Shopee (~R$ 332)", "url": "https://s.shopee.com.br/7Afx7Q5xY1"}, {"store": "ml", "label": "Mercado Livre (~R$ 369)", "url": "https://meli.la/1rVc8rA"}]}, {"img": "foto-elet-2.jpg", "title": "Bloco Óptico / Farol Completo Original — Shineray SHI 175ss / EFI", "subtitle": "Peça original de fábrica plug & play", "badge": "Plug & Play", "highlight": false, "desc": "Reposição 100% original de fábrica sem adaptações.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/8AYVuQrP11"}]}, {"img": "foto-elet-3.jpg", "title": "Painel Digital Completo (Marca Smartfox) — SHI 175ss / EFI (2025/2026)", "subtitle": "Sob medida • Encaixe direto plug & play", "badge": "Plug & Play", "highlight": true, "desc": "Excelente opção custo-benefício da Smartfox para reposição direta do painel digital original.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1bdVKhb"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/1CrVTI3G1"}]}, {"img": "foto-elet-4.jpg", "title": "Punho de Luz Compatível (Honda NC 750) com Pisca Alerta", "subtitle": "Upgrade com função pisca-alerta no guidão", "badge": "Adaptação Simples", "highlight": true, "desc": "Adiciona função de pisca-alerta e visual premium (requer ligação dos fios em autoelétrico).", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/6L6n1Y4Wl4"}]}, {"img": "foto-elet-5.jpg", "title": "Chave de Luz / Punho Esquerdo Original Wuyang — SHI 175ss / EFI", "subtitle": "Seta, buzina e farol alto/baixo • Plug & Play", "badge": "Plug & Play", "highlight": false, "desc": "Punho esquerdo original Wuyang com encaixe direto no chicote.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2oXEf5f"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/2VuCGADu0H"}]}, {"img": "foto-elet-6.jpg", "title": "Bateria Moura 6Ah 12V Compatível (Lead 110 / Lander 250 / Tornado)", "subtitle": "Primeira linha selada • Partida rápida", "badge": "Compatível", "highlight": false, "desc": "Serve perfeitamente na caixa de bateria da SHI 175ss / EFI com alta durabilidade.", "links": [{"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/60U9QQSijE"}]}, {"img": "foto-elet-7.jpg", "title": "Regulador Retificador de Voltagem Original — SHI 175ss / EFI", "subtitle": "Mantém a carga correta da bateria", "badge": "Plug & Play", "highlight": false, "desc": "Encaixe direto no chicote original protegendo bateria e sistema de injeção.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1U3rYCc"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/30qPlEPf3k"}]}, {"img": "foto-elet-8.jpg", "title": "Estator Completo com Bobina de Pulso (Smart Fox e Original)", "subtitle": "Exclusivo versão INJETADA (EFI) • Conector 5 fios", "badge": "Plug & Play", "highlight": false, "desc": "12 bobinas específico para motor Wuyang EFI (não serve na carburada).", "links": [{"store": "shopee", "label": "Shopee (Smart Fox)", "url": "https://s.shopee.com.br/1LiLPZStNd"}, {"store": "ml", "label": "ML (Paralelo 1)", "url": "https://meli.la/2zeVKbW"}, {"store": "ml", "label": "ML (Paralelo 2)", "url": "https://meli.la/1St7FXA"}, {"store": "ml", "label": "ML (Original Shineray)", "url": "https://meli.la/2nqYcGb"}]}, {"img": "foto-elet-9.jpg", "title": "Chicote Elétrico Principal Original — SHI 175ss EFI (Modelo 2023)", "subtitle": "Chicote completo de fábrica", "badge": "Plug & Play", "highlight": false, "desc": "Reposição completa para a versão injetada EFI 2023 sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1TZtFG1"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/4VfMHwbdko"}]}, {"img": "foto-elet-10.jpg", "title": "Interruptor / Cebolinha de Freio Compatível (CG Titan 150 / Fan)", "subtitle": "Sensor de acionamento da luz de freio", "badge": "Compatível", "highlight": false, "desc": "Peça barata e fácil de encontrar para resolver falha no acendimento da luz de freio.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1HHDteV"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/50bcuA7Psy"}]}, {"img": "foto-elet-11.jpg", "title": "Sensor de Velocidade (Cabo / Leitor do Velocímetro) — SHI 175ss EFI", "subtitle": "Para versão injetada EFI • Plug & Play", "badge": "Plug & Play", "highlight": false, "desc": "Resolve velocímetro parado ou oscilando no painel digital.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2SutKAP"}]}, {"img": "foto-elet-12.jpg", "title": "Lanterna Traseira com Luz de Placa Original — SHI 175ss (2024–2026)", "subtitle": "Completa • Encaixe direto na rabeta", "badge": "Plug & Play", "highlight": false, "desc": "Substituição direta em caso de quebra de lente ou queima dos LEDs.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2bf1dB7"}]}, {"img": "foto-elet-13.jpg", "title": "Volante do Magneto / Rotor Original — Shineray SHI 175ss EFI", "subtitle": "Exclusivo versão INJETADA (EFI)", "badge": "Plug & Play", "highlight": false, "desc": "Volante magnético original Wuyang com encaixe direto.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1nUWSya"}]}, {"img": "foto-elet-14.jpg", "title": "Sensor Atuador de Marcha Lenta (IACV) — SHI 175ss EFI (2023+)", "subtitle": "Corrige oscilação de marcha lenta ou moto morrendo", "badge": "Plug & Play", "highlight": false, "desc": "Exclusivo para versão injetada EFI, encaixe direto no corpo de injeção.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2t6SJ94"}]}, {"img": "foto-elet-15.jpg", "title": "Sensor MAP (Marca Embus) — Shineray SHI 175ss EFI (2025 a 2027)", "subtitle": "Mede pressão do ar na injeção eletrônica", "badge": "Plug & Play", "highlight": false, "desc": "Corrige falhas de aceleração, perda de força ou luz de injeção acesa (versão EFI).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/1ck3AHc"}]}, {"img": "foto-elet-16.jpg", "title": "Refil da Bomba de Combustível Compatível (CG 150 14–15 / XRE 190)", "subtitle": "Pressão ~3 bar • Exclusivo versão EFI", "badge": "Compatível", "highlight": false, "desc": "Solução econômica sem precisar trocar a bomba inteira (reaproveite o pré-filtro original se necessário).", "links": [{"store": "ml", "label": "Mercado Livre (Opção 1)", "url": "https://meli.la/2SrMZEZ"}, {"store": "ml", "label": "Mercado Livre (Opção 2)", "url": "https://meli.la/1NwUdjB"}, {"store": "shopee", "label": "Shopee (Opção 1)", "url": "https://s.shopee.com.br/7pvwf44LCb"}, {"store": "shopee", "label": "Shopee (Opção 2)", "url": "https://s.shopee.com.br/LpvjJRY51"}]}, {"img": "foto-elet-17.jpg", "title": "Sonda Lambda / Sensor de Oxigênio (Yamaha Fazer 250 2016–2021)", "subtitle": "Compatível SHI 175ss EFI • Mesma rosca e leitura", "badge": "Compatível", "highlight": false, "desc": "Corrige consumo alto, engasgos e luz de injeção acesa (exclusivo versão EFI).", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2AEBVeK"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/80FMrZ7esG"}]}, {"img": "foto-elet-18.jpg", "title": "Motor de Partida / Arranque Compatível (CBX 200 / XR 200 / CRF 230)", "subtitle": "Mesma flange de 2 parafusos e engrenagem • Encaixe direto", "badge": "Compatível", "highlight": false, "desc": "Arranque completo com encaixe direto no motor sem adaptação.", "links": [{"store": "ml", "label": "Mercado Livre", "url": "https://meli.la/2RzJgfg"}, {"store": "shopee", "label": "Shopee", "url": "https://s.shopee.com.br/9V4AeQuaE6"}]}]}];
+    const DEPARTMENTS = [
+      { id: "all", name: "🏠 Todos", icon: "🏍️" },
+      { id: "tracao", name: "⚙️ Kit Tração", icon: "⚙️" },
+      { id: "cubo", name: "🛞 Cubo Bros 160", icon: "🛞" },
+      { id: "freios", name: "🛑 Freios & Pneus", icon: "🛑" },
+      { id: "motor", name: "🔧 Motor & Embreagem", icon: "🔧" },
+      { id: "oleos", name: "🛢️ Óleos 20W50", icon: "🛢️" },
+      { id: "farol", name: "💡 Farol H4", icon: "💡" },
+      { id: "suspensao", name: "🔩 Suspensão & Guidão", icon: "🔩" },
+      { id: "retrovisores", name: "🪞 Retrovisores", icon: "🪞" },
+      { id: "protecao", name: "🛡️ Proteção & Acessórios", icon: "🛡️" },
+      { id: "carenagens", name: "🏍️ Carenagens & Tanque", icon: "🏍️" },
+      { id: "eletrica", name: "⚡ Iluminação & Elétrica", icon: "⚡" }
+    ];
 
-    let activeDept = 'all';
-    let activeFilter = 'all';
-    let searchQuery = '';
-
-    function normalizeText(str) {
-      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function getBadgeClass(badge) {
-      const b = normalizeText(badge);
-      if (b.includes('plug') || b.includes('recomendado')) return 'badge-plug';
-      if (b.includes('upgrade')) return 'badge-upgrade';
-      if (b.includes('destaque') || b.includes('obrigatorio')) return 'badge-destaque';
-      if (b.includes('adaptacao')) return 'badge-adapt';
-      return '';
-    }
-
-    function renderDeptBar() {
-      const bar = document.getElementById('deptBar');
-      let html = `<button class="dept-btn ${activeDept === 'all' ? 'active' : ''}" onclick="selectDept('all')">🏪 Todas as Categorias</button>`;
-      CATALOG_DATA.forEach(cat => {
-        html += `<button class="dept-btn ${activeDept === cat.id ? 'active' : ''}" onclick="selectDept('${cat.id}')">${cat.icon} ${cat.shortName}</button>`;
-      });
-      bar.innerHTML = html;
-    }
-
-    function selectDept(deptId) {
-      activeDept = deptId;
-      renderDeptBar();
-      renderCatalog();
-    }
-
-    function setQuickFilter(filter, btnEl) {
-      activeFilter = filter;
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      renderCatalog();
-    }
-
-    function handleSearch() {
-      const input = document.getElementById('searchInput');
-      searchQuery = input.value.trim();
-      const clearBtn = document.getElementById('clearSearchBtn');
-      if (searchQuery.length > 0) {
-        clearBtn.classList.add('visible');
-      } else {
-        clearBtn.classList.remove('visible');
+    const GUIDES = {
+      cubo: {
+        title: "📘 Guia Técnico: Adaptação do Cubo da Honda Bros 160 (6 Prisioneiros)",
+        text: "Solução definitiva para o problema crônico do cubo original da SHI 175ss / EFI (4 furos), onde as buchas estouram e quebram os prisioneiros. Ao adaptar o cubo traseiro da Bros 160 (freio a disco), a coroa passa a ser fixada por 6 prisioneiros diretos no cubo. • Aro: você pode reaproveitar a folha do aro 17 original da SHI. • Rolamentos obrigatórios: use 2 unidades do B15-86D (15x47x14mm) para casar no eixo da SHI. • Segredo do alinhamento: use os DOIS espaçadores originais da SHI juntos no LADO ESQUERDO (coroa) e o espaçador da Bros 160 no LADO DIREITO (disco)."
+      },
+      oleos: {
+        title: "📘 Especificação Oficial de Óleo — Shineray SHI 175ss EFI",
+        text: "Conforme o manual do proprietário da Shineray SHI 175ss EFI (Injetada): utilize óleo SAE 20W50 (API SL ou superior / JASO MA ou MA2), volume de 1.200 ml (1,2 L) por troca. O manual recomenda troca a cada 1.000 km rodados (na prática, óleos minerais rodam 1.500–2.000 km, semissintéticos 2.000–2.500 km e 100% sintéticos 2.500–3.000 km — sempre confira o nível na vareta a cada 1.000 km)."
+      },
+      farol: {
+        title: "📘 Guia Técnico: Conversão para Farol Padrão H4 (Modelos até 24/25)",
+        text: "Solução definitiva para o farol baixo original queimando na SHI 175ss (até 24/25). Com o bloco óptico da NXR Bros 150 2015 + soquete H4 + guarda-pó, você passa a usar lâmpadas H4 comuns ou de LED fáceis de achar e baratas. ⚠️ Instalação: leve a um autoelétrico ou mecânico de confiança, pois é necessário remover o conector original da moto e instalar o soquete padrão H4."
+      },
+      retrovisores: {
+        title: "📘 Padrão de Rosca dos Retrovisores — SHI 175ss / EFI",
+        text: "Todos os retrovisores da Shineray SHI 175ss / EFI seguem o padrão Rosca Honda M10 (encaixe direto nos manicotos originais, sem necessidade de adaptadores)."
       }
-      renderCatalog();
+    };
+
+    const PRODUCTS = [
+      // TRAÇÃO
+      { cat: "tracao", img: "foto-tracao-1.jpg", title: "Kit Relação Padrão Original SHI 175ss (16/50) — COM Retentor", desc: "Medida original de fábrica (pinhão 16 / coroa 50 — passo 428H). Corrente com retentor (O-ring): maior durabilidade, menos barulho e menos ajustes. Inclui opção GSW118R.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1JD6yYL", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/9AQxgwZGZ0", store: "shopee" },
+        { label: "Mercado Livre (Marca GSW)", url: "https://meli.la/2eyHgP7", store: "ml" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-2.jpg", title: "Kit Relação Padrão Original (16/50) — SEM Retentor (Marca GSW)", desc: "Padrão original de fábrica (pinhão 16D / coroa 50D — passo 428H) na versão SEM retentor da marca GSW. Encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2Jfqp17", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/W9MKRPFpP", store: "shopee" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-3.jpg", title: "Kit Relação Padrão Original (16/50) — SEM Retentor (Max Moto)", desc: "Opção econômica de ótimo custo-benefício (marca Max Moto) no padrão original 16/50 passo 428H. Encaixe direto sem adaptação.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/7pvx3n0ucG", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/1dK6V8m", store: "ml" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-4.jpg", title: "Pinhão 17 Dentes (17Z) — Passo 428H (Marca Allen)", desc: "Upgrade para alongar a relação mantendo a coroa original de 50 dentes: maior velocidade final, motor mais solto em cruzeiro e melhor economia.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2rc17D6", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/2qWu9RpLCc", store: "shopee" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-5.jpg", title: "Corrente Avulsa 428H x 132L — COM Retentor (XRE 190 / Bros 160)", desc: "Somente a corrente avulsa reforçada com retentor. Compatível com a SHI 175ss (basta ajustar/cortar os elos excedentes na instalação, se necessário).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1oWiRGY", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/8fUh6HmRVj", store: "shopee" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-6.jpg", title: "Corrente Avulsa KMC / Allen 428H x 130L — SEM Retentor", desc: "Opção econômica para trocar apenas a corrente avulsa (compatível Bros 150 / Bros 160). Excelente custo-benefício.", links: [
+        { label: "Mercado Livre (KMC)", url: "https://meli.la/1cpxEy8", store: "ml" },
+        { label: "Shopee (Allen)", url: "https://s.shopee.com.br/1Li6Mxwz4c", store: "shopee" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-7.jpg", title: "Kit Relação (COM Retentor) + Buchas de Ferro e Prisioneiros", desc: "Kit completo para trocar a relação e eliminar folga na coroa de uma vez! Acompanha kit relação com retentor, prisioneiros novos e buchas de ferro.", links: [
+        { label: "Shopee (Kit Completo)", url: "https://s.shopee.com.br/gSWchKPof", store: "shopee" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-8.jpg", title: "Kit Buchas da Coroa — Shineray SHI 175ss / EFI", desc: "Reposição das buchas da coroa para o cubo original de 4 furos. Dica: utilize porcas travantes (parlock) no lugar das comuns para não soltar.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/2LariN4aXK", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/2x9q31q", store: "ml" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-9.jpg", title: "Esticador de Corrente Completo (Lander / Fazer / Ténéré 250)", desc: "Upgrade estrutural com tubo interno por onde passa o eixo, impedindo que a balança entorte no aperto. Adaptação simples: basta desbastar um pouco as pontas.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1q4VdHa", store: "ml" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-10.jpg", title: "Guia / Saboneteira da Corrente de Transmissão (2024+)", desc: "Guia deslizante da corrente na balança para SHI 175ss / EFI (2024 em diante), encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2vnAYDh", store: "ml" }
+      ]},
+      { cat: "tracao", img: "foto-tracao-11.jpg", title: "Guia de Corrente Traseiro Inferior da Coroa (Marca M.motos)", desc: "Guia inferior fixado próximo à coroa para manter a corrente alinhada e evitar que escape ou bata na balança. Encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1afE7J3", store: "ml" }
+      ]},
+
+      // CUBO BROS 160
+      { cat: "cubo", img: "foto-cubo-1.jpg", title: "Cubo de Roda Traseiro Honda NXR Bros 160 (Freio a Disco — 6 Furos)", desc: "Peça principal da adaptação: cubo traseiro da Bros 160 a disco com 6 prisioneiros, eliminando de vez o problema de estourar buchas da coroa.", links: [
+        { label: "Shopee (Preto e Cinza)", url: "https://s.shopee.com.br/907keACFdO", store: "shopee" },
+        { label: "Mercado Livre (Preto)", url: "https://meli.la/2ugvQ4t", store: "ml" },
+        { label: "Mercado Livre (Cinza)", url: "https://meli.la/1rzrXyW", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-2.jpg", title: "Jogo de Raios Traseiros Cromados — Bros 160 (Aro 17 / Disco)", desc: "Jogo de raios específico para montar o cubo da Bros 160 (freio a disco) no aro 17 original da SHI 175ss / EFI.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/5VXsULWdWk", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/1RGumYf", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-3.jpg", title: "Rolamento de Roda B15-86D (Comprar 2 Unidades — 15x47x14mm)", desc: "Item obrigatório na adaptação do cubo Bros 160: furo interno de 15mm para casar perfeitamente no eixo traseiro original da SHI 175ss.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/9Kkb3UkUE1", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/12eckHF", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-4.jpg", title: "Disco de Freio Traseiro — Honda NXR Bros 160 (Freio a Disco)", desc: "Disco padrão da Bros 160 compatível com a furação do cubo adaptado (substitui o disco original da SHI na montagem).", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/5Av25zn1qJ", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/2V4N5ri", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-5.jpg", title: "Par de Retentores da Roda Traseira — Honda NXR Bros 160", desc: "Retentores guarda-pó para vedação lateral do cubo traseiro da Bros 160, protegendo os rolamentos B15-86D contra água e poeira.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1xjM2g2", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-6.jpg", title: "Bucha Espaçadora Interna do Cubo Traseiro — Bros 160", desc: "Bucha interna que vai entre os dois rolamentos dentro do cubo da Bros 160 para evitar esmagamento ao apertar o eixo.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2R1eBNy", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/115T93xue1", store: "shopee" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-7.jpg", title: "Espaçador Externo Roda Traseira Lado Direito — Bros 160", desc: "Use este espaçador da Bros 160 no LADO DIREITO (disco) e os dois espaçadores originais da SHI juntos no LADO ESQUERDO (coroa) para alinhamento perfeito.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2m9x7sY", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/gSckZwIEz", store: "shopee" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-8.jpg", title: "Kit Parafusos do Disco de Freio Traseiro — Bros 160 / XRE 190", desc: "Parafusos específicos para fixar o disco de freio traseiro da Bros 160 no cubo adaptado.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1pFP1te", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/7pvnIoqP2W", store: "shopee" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-9.jpg", title: "Kit 6 Prisioneiros + Porcas da Coroa — Bros 160 / XRE 190", desc: "Jogo completo com 6 prisioneiros e porcas para fixação reforçada da coroa no cubo adaptado da Bros 160.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/4B2UxUQPnF", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/1fk5x3t", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-10.jpg", title: "Kit Relação Bros 160 / XRE 190 (48D/16D — 428H) — COM Retentor", desc: "Kit relação padrão Bros 160 (coroa 6 furos de 48 dentes) com corrente com retentor. Casa perfeitamente no cubo adaptado e alonga levemente a final.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1pLGVA6", store: "ml" },
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/5Av29R2Wc3", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/8poKWD0xSH", store: "shopee" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-11.jpg", title: "Kit Relação Bros 160 / XRE 190 (48D/16D — 428H) — SEM Retentor", desc: "Opção econômica do kit relação da Bros 160 (coroa 6 furos de 48 dentes, sem retentor) para uso no cubo adaptado.", links: [
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/6q3G8dWgS4", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/W9Cb3Si96", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/22zLRQY", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-12.jpg", title: "Par de Aros de Alumínio Mônaco GS (19 Diant. / 17 Tras.) — Sem Câmara", desc: "Upgrade opcional top de linha: aproveite a montagem do cubo para migrar para pneus sem câmara e deixar a moto muito mais robusta.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2rdzWor", store: "ml" }
+      ]},
+      { cat: "cubo", img: "foto-cubo-13.jpg", title: "Roda Traseira Completa Já Montada (Aro 17 + Raios + Cubo Bros 160)", desc: "Atalho prático: roda já vem enraiada de fábrica. ATENÇÃO: substitua os rolamentos que vêm nela pelos 2 rolamentos B15-86D (furo 15mm) para servir no eixo da SHI.", links: [
+        { label: "Mercado Livre (Padrão)", url: "https://meli.la/1aNLLDL", store: "ml" },
+        { label: "Mercado Livre (Cor Preta)", url: "https://meli.la/1JFJcmV", store: "ml" }
+      ]},
+
+      // FREIOS E PNEUS
+      { cat: "freios", img: "foto-freios-1.jpg", title: "Kit Pastilhas de Freio (Dianteira + Traseira) — SHI 175ss / EFI", desc: "Kit completo dianteiro e traseiro com encaixe direto sem adaptação. Destaque para a marca Diafrag e opção que reduz ruídos no disco.", links: [
+        { label: "Mercado Livre (Diafrag)", url: "https://meli.la/1g4yFJr", store: "ml" },
+        { label: "Mercado Livre (Anti-ruído)", url: "https://meli.la/1awmZwM", store: "ml" },
+        { label: "Shopee (Diafrag)", url: "https://s.shopee.com.br/7VIjjthyyY", store: "shopee" },
+        { label: "Shopee (Custo-Benefício)", url: "https://s.shopee.com.br/8AYQXBHlGv", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-2.jpg", title: "Pastilha de Freio Traseira Compatível (Honda CB 300R sem ABS)", desc: "Compatível apenas na roda TRASEIRA da SHI 175ss / EFI (a dianteira da CB 300R não serve). Marca Diafrag, encaixe direto.", links: [
+        { label: "Shopee (Diafrag)", url: "https://s.shopee.com.br/1Li4jcrwrz", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-3.jpg", title: "Pneus Ira Bunker (Dianteiro 90/90-19 e Traseiro 110/90-17)", desc: "Pneus modelo Ira Bunker nas medidas originais de fábrica da SHI 175ss / EFI, encaixe direto. Disponível em par promocional ou avulso.", links: [
+        { label: "Shopee (Par Completo Promo)", url: "https://s.shopee.com.br/8VBKaI6Ma2", store: "shopee" },
+        { label: "Shopee (Traseiro 110/90-17)", url: "https://s.shopee.com.br/3B9oFy2heU", store: "shopee" },
+        { label: "Shopee (Dianteiro 90/90-19)", url: "https://s.shopee.com.br/9pgiCYUqE6", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-4.jpg", title: "Disco de Freio Traseiro Compatível (Dianteiro Honda PCX 150 14-18)", desc: "Achado testado na prática! O disco DIANTEIRO da Honda PCX 150 (2014 a 2018) serve perfeitamente na roda TRASEIRA da SHI 175ss sem adaptação e custa metade do preço.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2UFeMsK", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/907YA2kEkr", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-5.jpg", title: "Disco de Freio Dianteiro — SHI 175ss / EFI", desc: "Disco de freio dianteiro padrão original para reposição direta na SHI 175ss / EFI, sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1S3qmyP", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/1CjQEJTYk", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-6.jpg", title: "Disco de Freio Traseiro Padrão — SHI 175ss / EFI", desc: "Disco de freio traseiro padrão original para reposição direta na SHI 175ss / EFI, sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1VUYw7W", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/6VQDAGNAKt", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-7.jpg", title: "Pinça de Freio Dianteira Original — Shineray SHI 175ss / EFI", desc: "Pinça de freio dianteira original de fábrica para reposição avulsa (sem precisar comprar o sistema inteiro). Encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2ERtpY9", store: "ml" }
+      ]},
+      { cat: "freios", img: "foto-freios-8.jpg", title: "Conjunto de Freio Dianteiro Completo Original (Burrinho + Flexível + Pinça)", desc: "Sistema completo original de reposição do freio dianteiro da SHI 175ss / EFI, encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2Xq8PAw", store: "ml" }
+      ]},
+      { cat: "freios", img: "foto-freios-9.jpg", title: "Burrinho / Cilindro Mestre com Manete de Freio Dianteiro", desc: "Conjunto superior do freio dianteiro (burrinho + manete) para reposição direta no guidão da SHI 175ss / EFI.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1XtBuwM", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/AUwYXhhfbD", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-10.jpg", title: "Eixo da Roda Traseira Original — Shineray SHI 175ss / EFI", desc: "Eixo da roda traseira original de fábrica para reposição direta sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2VoPZpG", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/3LTJHF2kVN", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-11.jpg", title: "Rolamento da Roda Dianteira (Medida 6301) — SHI 175ss / EFI", desc: "Rolamento padrão (código 6301) para o cubo da roda dianteira da SHI 175ss / EFI, encaixe direto.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/4LLw5wQGiQ", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-12.jpg", title: "Rolamento da Roda Traseira Original (Medida 6302) — SHI 175ss / EFI", desc: "Rolamento padrão (código 6302) para o cubo original da roda traseira (se adaptou cubo Bros 160, use o B15-86D).", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/2Lariq1fm1", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-13.jpg", title: "Jogo de Raios Traseiros INOX 4mm (Dianteiro Honda Biz 125)", desc: "Upgrade testado! O jogo de raios dianteiro da Biz 125 (4mm) em AÇO INOX serve perfeitamente na roda TRASEIRA original da SHI 175ss sem adaptação e não enferruja.", links: [
+        { label: "Mercado Livre (Opção 1)", url: "https://meli.la/1RhaLUi", store: "ml" },
+        { label: "Mercado Livre (Opção 2)", url: "https://meli.la/1xkNs3r", store: "ml" },
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/7fcO5JHbUn", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/4fymVi4e7a", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-14.jpg", title: "Jogo de Raios Dianteiros INOX 3,5mm (Dianteiro Bros 160 Disco)", desc: "Upgrade em AÇO INOX reforçado (3,5mm): jogo dianteiro da Bros 160 a disco compatível com a roda DIANTEIRA da SHI 175ss / EFI.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2WTy4s1", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/3B9yjB4lp4", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-15.jpg", title: "Jogo de Raios Dianteiro e Traseiro Cromados (4mm) — SHI 175ss", desc: "Jogos de raios cromados padrão para reposição direta (kit completo ou avulso dianteiro/traseiro 4mm).", links: [
+        { label: "Mercado Livre (Completo)", url: "https://meli.la/2WdXHYT", store: "ml" },
+        { label: "Mercado Livre (Traseiro 4mm)", url: "https://meli.la/1xJqc7b", store: "ml" },
+        { label: "Shopee (Dianteiro)", url: "https://s.shopee.com.br/3qPfWVmH4A", store: "shopee" },
+        { label: "Shopee (Traseiro 4mm)", url: "https://s.shopee.com.br/2gDi8PP2L1", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-16.jpg", title: "Kit Manicoto + Manetes de Embreagem e Freio Polidos (Fazer 250)", desc: "Kit completo com manicotos e par de manetes polidos compatível com a SHI 175ss / EFI (padrão Yamaha Fazer 250).", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/7pvoHASLfo", store: "shopee" }
+      ]},
+      { cat: "freios", img: "foto-freios-17.jpg", title: "Vacina de Pneu Xtire — Selante Preventivo Antifuro (Com Câmara)", desc: "Selante preventivo antifuro Xtire para pneus com câmara (como os originais da SHI 175ss), veda pequenos furos na hora.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1a8szmA", store: "ml" }
+      ]},
+      { cat: "freios", img: "foto-freios-18.jpg", title: "Reparo de Borracha da Pinça de Freio — Shineray SHI 175ss / EFI", desc: "Kit de guarda-pós e anéis de vedação da pinça de freio, encaixe direto para revisão e eliminação de vazamentos.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2sjS36z", store: "ml" }
+      ]},
+      { cat: "freios", img: "foto-freios-19.jpg", title: "Flexível / Mangueira do Freio Traseiro — Shineray SHI 175ss / EFI", desc: "Mangueira hidráulica do freio traseiro para reposição direta sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1cqt7FD", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/3qPnqG0Q7g", store: "shopee" }
+      ]},
+
+      // MOTOR E EMBREAGEM
+      { cat: "motor", img: "foto-motor-1.jpg", title: "Filtro de Ar Original Wuyang — Shineray SHI 175ss / EFI", desc: "Elemento filtrante de ar original Wuyang com encaixe exato na caixa de ar da SHI 175ss / EFI.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1Bwf4Vf", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/30qPl7fgig", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-2.jpg", title: "Vela de Ignição NGK DR8EA — SHI 175ss / EFI", desc: "Especificação correta de reposição para a SHI 175ss / EFI, ideal para manutenção preventiva.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2TNLASu", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-3.jpg", title: "Cabo de Embreagem (Padrão, Reforçado e Compatíveis Bros 160 / Titan 125)", desc: "Opções específicas padrão/reforçada para SHI 175 e também compatíveis Bros 160 (2015–2024) e CG Titan/Fan 125 (2006–2008).", links: [
+        { label: "ML (Padrão SHI 175)", url: "https://meli.la/1EB7zhQ", store: "ml" },
+        { label: "Shopee (Padrão SHI 175)", url: "https://s.shopee.com.br/3LTEZ0VXah", store: "shopee" },
+        { label: "ML (Reforçado SHI 175)", url: "https://meli.la/1DxFqG3", store: "ml" },
+        { label: "ML (Compatível Bros 160)", url: "https://meli.la/1G5gLjg", store: "ml" },
+        { label: "ML (Compatível Titan 125)", url: "https://meli.la/1xd2ivk", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-4.jpg", title: "Kit Manete + Manicoto de Embreagem Completo — SHI 175ss / EFI", desc: "Conjunto completo esquerdo (manete + suporte manicoto) para reposição direta no guidão sem adaptação.", links: [
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/AAJi9GsAwg", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/2qX7PrVXTP", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-5.jpg", title: "Cabo de Acelerador (Específico Wuyang e Compatíveis XRE 300 / Bros 150)", desc: "Disponível na versão específica SHI 175 Wuyang e compatíveis Honda XRE 300 (2016+ Cabo A) e NXR Bros 150 (2009–2014).", links: [
+        { label: "ML (Específico SHI 175)", url: "https://meli.la/1FXFZLi", store: "ml" },
+        { label: "Shopee (Específico SHI 175)", url: "https://s.shopee.com.br/6VQUDMqlBl", store: "shopee" },
+        { label: "ML (Compatível XRE 300)", url: "https://meli.la/1Zamq9d", store: "ml" },
+        { label: "Shopee (Compatível Bros 150)", url: "https://s.shopee.com.br/8AYUOhTIIK", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-6.jpg", title: "Embreagem Completa Original Kasinski CRZ 150 (Upgrade 6 Molas)", desc: "Upgrade testado na prática: substitui a original de 5 molas por sistema de 6 molas, trazendo resposta mais firme e maior durabilidade.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1TCVmMd", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/8Krqija70r", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-7.jpg", title: "Conjunto Embreagem Completo Padrão Original (5 Molas — Smartfox)", desc: "Embreagem completa no padrão original de 5 molas da marca Smartfox para reposição direta sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1ERbhqU", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-8.jpg", title: "Junta da Tampa Lateral da Embreagem — SHI 175ss / EFI", desc: "Item indispensável ao trocar discos ou kit completo de embreagem para evitar vazamentos de óleo.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1mWbMSX", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-9.jpg", title: "Bobina de Ignição Compatível — SHI 175ss EFI (CB 300R — Magnetron)", desc: "Melhor opção para a versão injetada (SHI 175ss EFI). Marca Magnetron (referência em qualidade elétrica).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1xk8XeM", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-10.jpg", title: "Bobina de Ignição Compatível — SHI 175ss Carburada (Titan/Fan 150)", desc: "Compatível com a versão carburada da SHI 175ss (padrão CG Titan / Fan 150 Mix 2009–2013). Marca Magnetron.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1vhsswz", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-11.jpg", title: "Relé de Partida Compatível (Suzuki Yes 125 — Marca Magnetron)", desc: "Compatível com a SHI 175ss. Adaptação simples necessária: conectar fio por fio na instalação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1EKYwRt", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-12.jpg", title: "Bomba de Óleo Original Wuyang — Shineray SHI 175ss / EFI", desc: "Bomba de óleo original de fábrica Wuyang para reposição direta sem adaptação.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/20xuE8YDJ9", store: "shopee" },
+        { label: "Mercado Livre", url: "https://meli.la/1Swikbe", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-13.jpg", title: "Pistão / Kit Pistão Original Wuyang (Padrão STD) — SHI 175ss EFI", desc: "Peça original Wuyang (padrão STD) para reposição na parte superior do motor da SHI 175ss EFI.", links: [
+        { label: "ML (Opção 1 — Pistão)", url: "https://meli.la/2SCP4uz", store: "ml" },
+        { label: "ML (Opção 2 — Kit Pistão)", url: "https://meli.la/11shHQB", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-14.jpg", title: "Kit Pistão + Anéis de Segmento (Medida 0,75) — SHI 175ss / EFI", desc: "Kit pistão com anéis na medida sobremedida 0,75 para retífica de cilindro na SHI 175ss / EFI (2023 a 2027).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/17qVTF5", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-15.jpg", title: "Eixo Primário do Câmbio (6 Marchas) — Shineray SHI 175ss / EFI", desc: "Eixo primário da caixa de câmbio (versão 6 marchas) para reparos internos de transmissão.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2bW2WR5", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-16.jpg", title: "Kit de Retentores do Motor Compatível (CBX 200 / XR 200)", desc: "Kit completo de retentores externos do motor (pinhão, câmbio e embreagem) compatível com a SHI 175ss / EFI.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1GSjyeE", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-17.jpg", title: "Bico Injetor de Combustível — Shineray SHI 175ss EFI (2023 a 2026)", desc: "Exclusivo para a versão EFI injetada: encaixe direto no corpo de injeção sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2bPTc37", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/4fyofeBieb", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-18.jpg", title: "Corrente de Comando (Original Shineray e DID 409SV-102L Twister)", desc: "Disponível na versão Original Shineray e paralela DID 409SV-102L (Honda CB 250F Twister), encaixe direto sem adaptação.", links: [
+        { label: "ML (Original Shineray)", url: "https://meli.la/2wxJLo4", store: "ml" },
+        { label: "Shopee (Original Shineray)", url: "https://s.shopee.com.br/9KkfzXnoHC", store: "shopee" },
+        { label: "ML (DID 102L Twister)", url: "https://meli.la/33X5gbn", store: "ml" },
+        { label: "Shopee (DID 102L Twister)", url: "https://s.shopee.com.br/60UE1flElQ", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-19.jpg", title: "Tensor / Acionador da Corrente de Comando (WGK + Junta — CBX 250)", desc: "Acionador automático da corrente de comando marca WGK com junta, compatível com a SHI 175ss / EFI sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2jdaxnw", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/AUwdNnpgTD", store: "shopee" }
+      ]},
+      { cat: "motor", img: "foto-motor-20.jpg", title: "Trava do Eixo do Balancim — SHI 175ss / EFI / SHI 250 / JEF 150s", desc: "Chapa de fixação dos eixos dos balancins no cabeçote, encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1zgG65A", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-21.jpg", title: "Trava do Pino do Pistão — Shineray SHI 175ss EFI", desc: "Anel trava de retenção do pino do pistão para montagem ou retífica, encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2DovD6Z", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-22.jpg", title: "Jogo de Travas de Válvulas — Shineray SHI 175ss EFI", desc: "Jogo de chavetas / travas das válvulas do cabeçote, encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1i6GS2X", store: "ml" }
+      ]},
+      { cat: "motor", img: "foto-motor-23.jpg", title: "Tampa Preta do Pinhão (Cobertura do Pinhão) — SHI 175ss (2025/2026)", desc: "Tampa protetora lateral do pinhão na cor preta para modelos 2025/2026, encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2yWtTCv", store: "ml" }
+      ]},
+
+      // ÓLEOS
+      { cat: "oleos", img: "foto-oleos-1.jpg", title: "Óleo Motul 7100 4T 20W50 (100% Sintético) — SHI 175ss EFI", desc: "Topo de linha 100% sintético (API SN / JASO MA2). Máxima proteção térmica e engates mais macios. Média prática de 2.500 a 3.000 km entre trocas (volume 1,2L).", links: [
+        { label: "Mercado Livre (1L a 12L)", url: "https://meli.la/1EJz3aa", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/6q3JKdecmA", store: "shopee" }
+      ]},
+      { cat: "oleos", img: "foto-oleos-2.jpg", title: "Óleo Motul 5000+ 4T 20W50 (Semissintético) — SHI 175ss EFI", desc: "Semissintético HC-TECH (API SL / JASO MA2). Excelente equilíbrio entre custo e resistência térmica (média prática de 2.000 a 2.500 km, volume 1,2L).", links: [
+        { label: "Mercado Livre (1 Litro)", url: "https://meli.la/192BHyR", store: "ml" },
+        { label: "Mercado Livre (Kits 1L a 12L)", url: "https://meli.la/1SY5NSV", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/3VmrO4RoNA", store: "shopee" }
+      ]},
+      { cat: "oleos", img: "foto-oleos-3.jpg", title: "Óleo Shell Advance AX5 4T 20W50 (Mineral Premium) — SHI 175ss EFI", desc: "Mineral premium (API SL / JASO MA) com tecnologia de limpeza interna e redução de ruídos (média prática de 1.500 a 2.000 km, volume 1,2L).", links: [
+        { label: "Mercado Livre (1 Litro)", url: "https://meli.la/1QeZW4o", store: "ml" },
+        { label: "Mercado Livre (Kit 2 Litros)", url: "https://meli.la/24ANj57", store: "ml" },
+        { label: "Shopee (1 Litro)", url: "https://s.shopee.com.br/8VBXUVS6DQ", store: "shopee" }
+      ]},
+      { cat: "oleos", img: "foto-oleos-4.jpg", title: "Óleo Motul 3000+ 4T 20W50 (Mineral) — SHI 175ss EFI", desc: "Mineral reforçado de alta confiabilidade (API SL / JASO MA2) para uso severo diário (média prática de 1.500 a 2.000 km, volume 1,2L).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1dCWbWK", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/70MjhwOUeQ", store: "shopee" }
+      ]},
+      { cat: "oleos", img: "foto-oleos-5.jpg", title: "Óleo Mobil Super Moto 4T 20W50 (Mineral — O Que Eu Uso)", desc: "Excelente custo-benefício para o dia a dia (é o óleo que eu mesmo uso na minha SHI 175ss EFI!). Baixíssima formação de borra (volume 1,2L por troca).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/33dKfW3", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/6VQT7Kn6ja", store: "shopee" }
+      ]},
+
+      // FAROL H4
+      { cat: "farol", img: "foto-farol-1.jpg", title: "Bloco Óptico Compatível (Honda NXR Bros 150 2015) — Encaixe H4", desc: "Peça principal da conversão: substitui o bloco original da SHI 175ss (até 24/25) permitindo usar lâmpadas padrão H4 baratas e fáceis de achar.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1bbXv7Q", store: "ml" }
+      ]},
+      { cat: "farol", img: "foto-farol-2.jpg", title: "Soquete Conector Padrão H4", desc: "Item obrigatório para a adaptação elétrica (substitui o conector original do chicote da moto).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/341bJeV", store: "ml" }
+      ]},
+      { cat: "farol", img: "foto-farol-3.jpg", title: "Capa de Borracha Protetora (Guarda-Pó) para Lâmpada H4", desc: "Essencial para vedar a traseira do bloco óptico da Bros 150 contra entrada de água, poeira e umidade.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1UDAJyk", store: "ml" }
+      ]},
+      { cat: "farol", img: "foto-farol-4.jpg", title: "Lâmpada de LED Philips H4 (Custo-Benefício / Qualidade)", desc: "Excelente iluminação, corte de luz limpo e confiabilidade da marca Philips para usar no bloco adaptado.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/27SGd9i", store: "ml" }
+      ]},
+      { cat: "farol", img: "foto-farol-5.jpg", title: "Canhão de LED H4 / Mini Projetor (Upgrade Premium)", desc: "Foco muito mais forte com linha de corte definida (não ofusca quem vem no sentido contrário) e visual moderno.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1GkmbMm", store: "ml" }
+      ]},
+
+      // SUSPENSÃO
+      { cat: "suspensao", img: "foto-suspensao-1.jpg", title: "Par de Retentores da Bengala — Shineray SHI 175ss / EFI", desc: "Retentores das bengalas dianteiras específicos para a SHI 175ss / EFI, encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/23S1Ahe", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/7pvh9cPzdM", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-2.jpg", title: "Sanfona da Bengala Esportiva Trail (Par) — SHI 175ss / EFI", desc: "Par de sanfonas protetoras das bengalas dianteiras estilo Trail, encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2AnTd1a", store: "ml" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-3.jpg", title: "Kit Manopla com Roldana + Sanfona da Bengala — SHI 175ss / EFI", desc: "Kit econômico com par de manoplas (com roldana do acelerador) + par de sanfonas da bengala dianteira.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2JHHJPp", store: "ml" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-4.jpg", title: "Caixa de Direção Cônica Compatível (Honda NXR Bros 150)", desc: "Modelo cônico rolamentado: muito mais durabilidade e direção firme em buracos comparada às caixas de esfera.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2bsx9ru", store: "ml" },
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/3B9lArsZGK", store: "shopee" },
+        { label: "Shopee (AuthoMix)", url: "https://s.shopee.com.br/LpZnikcYr", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-5.jpg", title: "Amortecedor Traseiro Reforçado Alongado Regulável (Far Rafaela — Bros)", desc: "Deixa a SHI mais alta, traz mais estabilidade e evita a corrente cair. Adaptação simples: passe a bucha da base do amortecedor original para o novo.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2kuCQwB", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/907XVjqZDS", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-6.jpg", title: "Mesa Superior Compatível (Honda NXR 150 Bros 2006 a 2008)", desc: "Ótimo custo-benefício (a original custa ~R$ 400). Adaptação simples: pequeno ajuste na chapinha dos piscas (painel fica levemente mais baixo).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1q7L1eL", store: "ml" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-7.jpg", title: "Mesa Superior do Guidão Original — Shineray SHI 175ss / EFI", desc: "Peça original de fábrica para reposição 100% plug & play sem ajustar suporte de pisca nem altura do painel.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/4LLnM9DGq3", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-8.jpg", title: "Mesa Inferior Compatível (NXR Bros 125/150 03-08 — Marca Fabreck)", desc: "Compatível com a SHI 175ss / EFI, excelente alternativa de reposição com ótimo custo-benefício.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1yqJPxq", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/AAJVVxzrTB", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-9.jpg", title: "Balança Traseira / Quadro Elástico Original — SHI 175ss (2023 a 2026)", desc: "Balança traseira original para reposição direta no chassi e eixo sem necessidade de adaptação.", links: [
+        { label: "Mercado Livre (Opção 1)", url: "https://meli.la/2rGyjz4", store: "ml" },
+        { label: "Mercado Livre (Opção 2)", url: "https://meli.la/1pCGhAY", store: "ml" },
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/3LTJMrBQE8", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/1gL5NqCdWb", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-10.jpg", title: "Bucha da Balança Traseira Reforçada — Shineray SHI 175ss / EFI", desc: "Bucha da balança modelo reforçado (mais resistente que a original) para eliminar folgas laterais na traseira.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/70MhH802we", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-11.jpg", title: "Amortecedor Traseiro Original — Shineray SHI 175ss / EFI", desc: "Amortecedor original de fábrica para reposição plug & play mantendo altura e conforto originais.", links: [
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/1gLAvSqNua", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/AUwZRl3ny3", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-12.jpg", title: "Caixa de Direção Padrão — Shineray SHI 175ss / EFI", desc: "Caixa de direção padrão específica para a SHI 175ss / EFI, encaixe direto sem adaptação.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/8AYefcUhsR", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-13.jpg", title: "Peso de Guidão (Unitário) — Shineray SHI 175ss / EFI (2023 a 2026)", desc: "Contrapeso de guidão original (1 unidade), encaixe direto na ponta do guidão para reduzir vibração.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1QMjeHH", store: "ml" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-14.jpg", title: "Guidão Original Padrão de Fábrica (Preto) — SHI 175ss / EFI", desc: "Guidão original de fábrica na cor preta com furação e medidas exatas, encaixe direto.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/W9MPJvjYd", store: "shopee" }
+      ]},
+      { cat: "suspensao", img: "foto-suspensao-15.jpg", title: "Guidão Compatível Modelo Original (Honda XRE 300 2010 a 2019)", desc: "Guidão modelo original da XRE 300 (22mm) compatível com a SHI 175ss / EFI, ergonomia trail muito confortável.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1cCZctT", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/8fV48S5fyg", store: "shopee" }
+      ]},
+
+      // RETROVISORES
+      { cat: "retrovisores", img: "foto-retrovisores-1.jpg", title: "Retrovisor Modelo Tiger Triumph 1200 (Rosca Honda M10 — Lente Azul)", desc: "Haste longa e lente azul antirreflexo com encaixe direto M10, elimina ponto cego dos ombros.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1oKKhDn", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/8fUxMCSwVL", store: "shopee" }
+      ]},
+      { cat: "retrovisores", img: "foto-retrovisores-2.jpg", title: "Retrovisor Modelo Kawasaki Z400 (Haste Longa, Curta, 360° ou Mini — M10)", desc: "Estilo esportivo Z400 com rosca Honda M10 direta. Disponível em Haste Longa 100° Rebaixado, Giro 360° Longa/Curta ou Mini.", links: [
+        { label: "Shopee (Haste Longa 100°)", url: "https://s.shopee.com.br/LppPYevSO", store: "shopee" },
+        { label: "ML (Giro 360° Haste Longa)", url: "https://meli.la/1oVyqV6", store: "ml" },
+        { label: "ML (Giro 360° Haste Curta)", url: "https://meli.la/233MZhA", store: "ml" },
+        { label: "Shopee (Mini Z400)", url: "https://s.shopee.com.br/9fNUXBtCre", store: "shopee" }
+      ]},
+      { cat: "retrovisores", img: "foto-retrovisores-3.jpg", title: "Retrovisor Modelo BMW GS 650 / F800 (Lente Convexa — Rosca M10)", desc: "Estilo trail com lente convexa que amplia o campo de visão. Selecione a opção Rosca Honda (M10) na compra.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1MmmuK2", store: "ml" }
+      ]},
+      { cat: "retrovisores", img: "foto-retrovisores-4.jpg", title: "Par de Retrovisores Originais — Shineray SHI 175ss / EFI (2023 a 2026)", desc: "Par de retrovisores originais de fábrica rosca Honda M10, encaixe direto sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1XNk1Lg", store: "ml" }
+      ]},
+
+      // PROTEÇÃO E ACESSÓRIOS
+      { cat: "protecao", img: "foto-protecao-1.jpg", title: "Protetor de Carenagem com Pedaleira Retrátil + Afastador de Alforge", desc: "Protege as abas do tanque contra quedas e já vem com pedaleiras de descanso e afastador de alforges. Encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1Qg8H5h", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/3qPRLjVtOv", store: "shopee" }
+      ]},
+      { cat: "protecao", img: "foto-protecao-2.jpg", title: "Extensor / Suporte de Baú — Shineray SHI 175ss", desc: "Deixa o baú mais recuado na SHI 175ss, dando muito mais espaço e conforto para o garupa.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2JXDfEY", store: "ml" },
+        { label: "Shopee (Sparta)", url: "https://s.shopee.com.br/7KzK99EZ78", store: "shopee" }
+      ]},
+      { cat: "protecao", img: "foto-protecao-3.jpg", title: "Protetor de Cárter Exclusivo (Cromado, Preto ou Cinza) — SHI 175ss", desc: "Feito sob medida para a SHI 175ss / EFI (encaixe direto), protege a parte inferior do motor contra pedras e buracos.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/1Li6NXMVnE", store: "shopee" },
+        { label: "Mercado Livre (Cromado)", url: "https://meli.la/21VEe3B", store: "ml" },
+        { label: "Mercado Livre (Preto)", url: "https://meli.la/1ScW6hP", store: "ml" },
+        { label: "Mercado Livre (Cinza)", url: "https://meli.la/14Tt1db", store: "ml" }
+      ]},
+      { cat: "protecao", img: "foto-protecao-4.jpg", title: "Capa de Banco Confort — Shineray SHI 175ss / EFI", desc: "Capa sob medida que melhora o conforto diário, reduz o aquecimento no sol e aumenta a aderência.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/2BHH9pDZlL", store: "shopee" }
+      ]},
+      { cat: "protecao", img: "foto-protecao-5.jpg", title: "Baú Bauleto 45 Litros Alumínio com Encosto e Base Universal", desc: "Estilo Big Trail em alumínio com forro interno, dupla trava, base de engate rápido e encosto duplo para o garupa.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1tPXHgd", store: "ml" }
+      ]},
+      { cat: "protecao", img: "foto-protecao-6.jpg", title: "Pedaleira Esportiva Universal (Somente Traseira / Garupa) — SHI 175ss", desc: "Par de pedaleiras esportivas em alumínio antiderrapante EXCLUSIVO para a traseira (garupa). Não serve na dianteira do piloto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2cA8ed5", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/6AnkCPvQVV", store: "shopee" }
+      ]},
+      { cat: "protecao", img: "foto-protecao-7.jpg", title: "Par de Pedaleira Esportiva Dianteira Compatível (Honda NXR 160 Bros)", desc: "Pedaleiras dianteiras (do piloto) padrão Bros 160. Dica: reaproveite o pino e a mola originais da SHI (use arruela de calço se houver folga).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1dKp78t", store: "ml" }
+      ]},
+
+      // CARENAGENS
+      { cat: "carenagens", img: "foto-carenagens-1.jpg", title: "Tanque de Combustível Original (Vermelho, Preto, Cinza e Azul)", desc: "Tanque original de fábrica para SHI 175ss / EFI (2023 a 2026) em 4 cores, encaixe direto sem adaptação.", links: [
+        { label: "Shopee (Vermelho)", url: "https://s.shopee.com.br/2qWzZ7d30d", store: "shopee" },
+        { label: "ML (Vermelho)", url: "https://meli.la/2uf3Kz2", store: "ml" },
+        { label: "ML (Preto)", url: "https://meli.la/1Ssc1tW", store: "ml" },
+        { label: "Shopee (Cinza)", url: "https://s.shopee.com.br/8poN6F9vy2", store: "shopee" },
+        { label: "ML (Azul)", url: "https://meli.la/2sfpBm3", store: "ml" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-2.jpg", title: "Paralama Dianteiro Inferior (XRE 190 com Adaptador Bros)", desc: "Protege o motor e escapamento contra lama e pedras lançadas pela roda dianteira, dando visual estilo Big Trail.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2AB4bWo", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/6AnfaWWekq", store: "shopee" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-3.jpg", title: "Paralama Traseiro Universal / Apara-Barro de Roda", desc: "Fixado próximo à roda traseira para reduzir respingos de água e lama nas costas e no amortecedor.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1A8SyUY", store: "ml" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-4.jpg", title: "Suporte do Pisca / Seta Dianteiro (Lado Direito e Esquerdo)", desc: "Coxim / suporte de fixação dos piscas dianteiros específico para SHI 175ss / EFI, encaixe direto.", links: [
+        { label: "ML (Lado Direito)", url: "https://meli.la/17Xis47", store: "ml" },
+        { label: "Shopee (Lado Direito)", url: "https://s.shopee.com.br/7VJ6CKgxJB", store: "shopee" },
+        { label: "ML (Lado Esquerdo)", url: "https://meli.la/2XWuZdE", store: "ml" },
+        { label: "Shopee (Lado Esquerdo)", url: "https://s.shopee.com.br/7pvwazRCti", store: "shopee" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-5.jpg", title: "Refletor Olho de Gato do Paralama Traseiro — SHI 175ss / EFI", desc: "Refletor traseiro de reposição para o paralama / suporte de placa, encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2o4UUmH", store: "ml" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-6.jpg", title: "Suporte da Carenagem Interna (Aranha) — SHI 175ss / EFI", desc: "Suporte interno de fixação das carenagens para manter o alinhamento firme sem folgas ou ruídos.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2M5gEaN", store: "ml" }
+      ]},
+
+      // ELÉTRICA E ILUMINAÇÃO
+      { cat: "eletrica", img: "foto-eletrica-1.jpg", title: "Chave de Luz / Interruptor de Seta Original Wuyang — SHI 175ss", desc: "Punho esquerdo original Wuyang (seta, buzina e farol), encaixe direto plug & play no chicote.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2oXEf5f", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/2VuCGADu0H", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-2.jpg", title: "Regulador Retificador de Voltagem Original — SHI 175ss / EFI", desc: "Mantém a carga correta da bateria e protege o sistema elétrico e de injeção. Encaixe direto.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1U3rYCc", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/30qPlEPf3k", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-3.jpg", title: "Estator Completo com Bobina de Pulso (Smart Fox / Original) — EFI", desc: "Estator completo de 12 bobinas (conector 5 fios) exclusivo para a versão EFI injetada. Plug & play.", links: [
+        { label: "Shopee (Smart Fox)", url: "https://s.shopee.com.br/1LiLPZStNd", store: "shopee" },
+        { label: "ML (Paralelo Opção 1)", url: "https://meli.la/2zeVKbW", store: "ml" },
+        { label: "ML (Original Shineray)", url: "https://meli.la/2nqYcGb", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-4.jpg", title: "Chicote Elétrico Principal Original — SHI 175ss EFI (Modelo 2023)", desc: "Chicote elétrico principal original de fábrica para a versão injetada EFI (2023), plug & play.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1TZtFG1", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/4VfMHwbdko", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-5.jpg", title: "Bateria Moura 6Ah 12V Compatível (Lead 110 / Lander / Tornado)", desc: "Bateria selada original Moura 12V 6Ah compatível com a caixa de bateria da SHI 175ss / EFI.", links: [
+        { label: "Shopee (Moura 6Ah)", url: "https://s.shopee.com.br/60U9QQSijE", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-6.jpg", title: "Bloco Óptico Completo Full LED (Modelo Novo) — Marca Smartfox", desc: "Economia gigante! Farol Full LED do modelo mais novo que serve 100% plug & play nas 2024 a 2026+ por menos da metade do preço original.", links: [
+        { label: "Shopee (~R$ 332,00)", url: "https://s.shopee.com.br/7Afx7Q5xY1", store: "shopee" },
+        { label: "Mercado Livre (~R$ 369,90)", url: "https://meli.la/1rVc8rA", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-7.jpg", title: "Bloco Óptico / Farol Completo Original — Shineray SHI 175ss / EFI", desc: "Farol completo original de fábrica para reposição 100% original plug & play.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/8AYVuQrP11", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-8.jpg", title: "Punho de Luz Compatível (Honda NC 750) com Pisca Alerta", desc: "Adiciona função de pisca-alerta e acabamento superior. Adaptação simples: requer ligação dos fios por autoelétrico.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/6L6n1Y4Wl4", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-9.jpg", title: "Painel Digital Completo (Marca Smartfox) — SHI 175ss (2025/2026)", desc: "Painel digital completo paralelo Smartfox feito sob medida para SHI 175ss / EFI (2025/2026), plug & play.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1bdVKhb", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/1CrVTI3G1", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-10.jpg", title: "Interruptor / Cebolinha de Freio Compatível (Titan 150 / CBX 200)", desc: "Sensor de acionamento da luz de freio compatível com a SHI 175ss / EFI.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1HHDteV", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/50bcuA7Psy", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-11.jpg", title: "Sensor de Velocidade (Sensor do Velocímetro) — SHI 175ss EFI", desc: "Leitor de velocidade específico para a versão injetada EFI, encaixe direto plug & play.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2SutKAP", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-12.jpg", title: "Lanterna Traseira com Luz de Placa Original — SHI 175ss (2024 a 2026)", desc: "Lanterna traseira completa com iluminação de placa, encaixe direto plug & play.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2bf1dB7", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-13.jpg", title: "Volante do Magneto / Rotor Original — Shineray SHI 175ss EFI", desc: "Volante magnético original de fábrica exclusivo para a versão EFI injetada.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1nUWSya", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-14.jpg", title: "Sensor Atuador de Marcha Lenta (IACV) — SHI 175ss EFI (2023+)", desc: "Corrige oscilação de rotação em ponto morto e moto morrendo no semáforo (exclusivo versão EFI).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2t6SJ94", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-15.jpg", title: "Sensor MAP (Pressão Absoluta do Coletor — Embus) — SHI 175ss EFI", desc: "Sensor MAP marca Embus para modelos 2025 a 2027 (exclusivo versão EFI injetada).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/1ck3AHc", store: "ml" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-16.jpg", title: "Refil da Bomba de Combustível Compatível (Titan 150 14-15 / XRE 190)", desc: "Refil interno (~3 bar) compatível com a SHI 175ss EFI. Dica: reaproveite o pré-filtro original se necessário.", links: [
+        { label: "Mercado Livre (Opção 1)", url: "https://meli.la/2SrMZEZ", store: "ml" },
+        { label: "Mercado Livre (Opção 2)", url: "https://meli.la/1NwUdjB", store: "ml" },
+        { label: "Shopee (Opção 1)", url: "https://s.shopee.com.br/7pvwf44LCb", store: "shopee" },
+        { label: "Shopee (Opção 2)", url: "https://s.shopee.com.br/LpvjJRY51", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-17.jpg", title: "Sonda Lambda / Sensor de Oxigênio Compatível (Fazer 250 16-21)", desc: "Sonda lambda compatível com a SHI 175ss EFI (mesma rosca, chicote e leitura da Fazer 250 Blueflex 2016–2021).", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2AEBVeK", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/80FMrZ7esG", store: "shopee" }
+      ]},
+      { cat: "eletrica", img: "foto-eletrica-18.jpg", title: "Motor de Partida / Arranque Compatível (CBX 200 / XR 200 / CRF 230)", desc: "Motor de partida completo com mesma flange de 2 parafusos e eixo da linha Honda CBX 200 / NX 200 / XR 200 / CRF 230.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2RzJgfg", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/9V4AeQuaE6", store: "shopee" }
+      ]}
+    ];
+
+    let activeDept = "all";
+    let activeFilter = "all";
+    let searchTerm = "";
+
+    const deptMap = Object.fromEntries(DEPARTMENTS.map(d => [d.id, d]));
+
+    function getTags(p) {
+      const text = (p.title + " " + p.desc).toLowerCase();
+      const isAdapt = text.includes("adaptação simples") || text.includes("desbastar") || text.includes("fio por fio") || text.includes("autoelétrico") || text.includes("bucha da base") || text.includes("chapinha") || text.includes("cubo da bros") || p.cat === "cubo" || p.cat === "farol";
+      const isStar = text.includes("upgrade") || text.includes("destaque") || text.includes("achado") || text.includes("economia gigante") || text.includes("que eu uso") || text.includes("solução definitiva") || text.includes("topo de linha");
+      return { isAdapt, isStar };
     }
 
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      searchQuery = '';
-      document.getElementById('clearSearchBtn').classList.remove('visible');
-      renderCatalog();
-    }
-
-    function resetAll() {
-      activeDept = 'all';
-      activeFilter = 'all';
-      clearSearch();
-      document.querySelectorAll('.filter-pill').forEach((b, idx) => {
-        b.classList.toggle('active', idx === 0);
-      });
-      renderDeptBar();
-      renderCatalog();
-    }
-
-    function renderCatalog() {
-      const container = document.getElementById('catalogContainer');
-      const emptyState = document.getElementById('emptyState');
-      const countEl = document.getElementById('resultsCount');
-      const q = normalizeText(searchQuery);
-
-      let totalShown = 0;
-      let html = '';
-
-      CATALOG_DATA.forEach(cat => {
-        if (activeDept !== 'all' && activeDept !== cat.id) return;
-
-        const filteredItems = cat.items.filter(item => {
-          if (activeFilter === 'highlight' && !item.highlight) return false;
-          if (activeFilter === 'plug' && !normalizeText(item.badge).includes('plug')) return false;
-          if (activeFilter === 'ml' && !item.links.some(l => l.store === 'ml')) return false;
-          if (activeFilter === 'shopee' && !item.links.some(l => l.store === 'shopee')) return false;
-
-          if (q) {
-            const hay = normalizeText(item.title + ' ' + item.subtitle + ' ' + item.desc + ' ' + cat.name);
-            if (!hay.includes(q)) return false;
-          }
-          return true;
+    function renderDepts() {
+      const wrap = document.getElementById("deptTabs");
+      wrap.innerHTML = DEPARTMENTS.map(d => `
+        <button class="dept-btn ${d.id === activeDept ? "active" : ""}" data-dept="${d.id}">${d.name}</button>
+      `).join("");
+      wrap.querySelectorAll(".dept-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDept = btn.dataset.dept;
+          renderDepts();
+          renderGuide();
+          renderProducts();
         });
+      });
+    }
 
-        if (filteredItems.length === 0) return;
-        totalShown += filteredItems.length;
+    function renderGuide() {
+      const box = document.getElementById("guideBox");
+      const g = GUIDES[activeDept];
+      if (g) {
+        document.getElementById("guideTitle").textContent = g.title;
+        document.getElementById("guideText").textContent = g.text;
+        box.classList.add("visible");
+      } else {
+        box.classList.remove("visible");
+      }
+    }
 
-        html += `<section class="category-section" id="sec-${cat.id}">`;
-        html += `
-          <div class="category-header">
-            <h2 class="category-title">${cat.icon} ${cat.name}</h2>
-            <span class="category-badge">${filteredItems.length} ${filteredItems.length === 1 ? 'item' : 'itens'}</span>
-          </div>
-        `;
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const q = searchTerm.trim().toLowerCase();
 
-        // Dicas técnicas exibidas SOMENTE quando o usuário entra na categoria específica ou busca algo dela
-        if (cat.tipTitle && cat.tipBody && (activeDept === cat.id || q.length > 0)) {
-          html += `
-            <div class="tech-guide">
-              <div class="tech-guide-title">📌 ${cat.tipTitle}</div>
-              <div>${cat.tipBody}</div>
-            </div>
-          `;
+      const filtered = PRODUCTS.filter(p => {
+        if (activeDept !== "all" && p.cat !== activeDept) return false;
+        const { isAdapt, isStar } = getTags(p);
+        if (activeFilter === "star" && !isStar) return false;
+        if (activeFilter === "plug" && isAdapt) return false;
+        if (activeFilter === "adapt" && !isAdapt) return false;
+        if (activeFilter === "ml" && !p.links.some(l => l.store === "ml")) return false;
+        if (activeFilter === "shopee" && !p.links.some(l => l.store === "shopee")) return false;
+        if (q) {
+          const hay = (p.title + " " + p.desc + " " + (deptMap[p.cat]?.name || "")).toLowerCase();
+          if (!hay.includes(q)) return false;
         }
-
-        html += `<div class="products-grid">`;
-        filteredItems.forEach(item => {
-          const badgeClass = getBadgeClass(item.badge);
-          const linksHtml = item.links.map(l => `
-            <a href="${l.url}" target="_blank" rel="noopener" class="buy-btn ${l.store}">
-              ${l.store === 'ml' ? '🛒' : '🛍️'} Comprar no ${l.label}
-            </a>
-          `).join('');
-
-          html += `
-            <article class="product-card ${item.highlight ? 'is-highlight' : ''}">
-              <div class="product-media">
-                <span class="card-badge ${badgeClass}">${item.badge}</span>
-                <img src="${item.img}?v=${ASSET_VERSION}" alt="${item.title}" loading="lazy"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="media-placeholder" style="display:none;">
-                  <span class="ph-icon">${cat.icon}</span>
-                  <span class="ph-text">${cat.shortName}</span>
-                </div>
-              </div>
-              <div class="product-body">
-                <h3 class="product-title">${item.title}</h3>
-                <div class="product-subtitle">${item.subtitle}</div>
-                <p class="product-desc">${item.desc}</p>
-                <div class="buy-buttons">${linksHtml}</div>
-              </div>
-            </article>
-          `;
-        });
-        html += `</div></section>`;
+        return true;
       });
 
-      container.innerHTML = html;
-      countEl.textContent = `${totalShown} ${totalShown === 1 ? 'peça encontrada' : 'peças encontradas'}`;
-      emptyState.style.display = totalShown === 0 ? 'block' : 'none';
+      document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "peça encontrada" : "peças encontradas"}`;
+      document.getElementById("totalPartsCount").textContent = PRODUCTS.length;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fff; padding:32px; border-radius:14px; text-align:center; border:1px solid var(--border); color:var(--text-muted);">
+          Nenhuma peça encontrada com esse filtro. Tente limpar a busca ou selecionar outro departamento.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const dept = deptMap[p.cat] || { name: "", icon: "🏍️" };
+        const { isAdapt, isStar } = getTags(p);
+        const imgSrc = `${p.img}?v=${ASSET_VER}`;
+        const linksHtml = p.links.map(l => `
+          <a class="buy-btn ${l.store}" href="${l.url}" target="_blank" rel="noopener">
+            ${l.store === "ml" ? "🟡 Comprar no " : "🟠 Comprar na "}${l.label}
+          </a>
+        `).join("");
+
+        return `
+          <article class="card">
+            <div class="card-img-box">
+              <img src="${imgSrc}" alt="${p.title}" loading="lazy"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="card-placeholder" style="display:none;">
+                <div class="icon">${dept.icon}</div>
+                <div class="cat-label">${dept.name.replace(/^[^\wÀ-ú]+\s*/, "")}</div>
+              </div>
+              <div class="badges-top">
+                ${isStar ? '<span class="badge star">⭐ Destaque</span>' : ''}
+                ${isAdapt ? '<span class="badge adapt">🔧 Adaptação Simples</span>' : '<span class="badge plug">✅ Plug & Play</span>'}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${dept.name}</div>
+              <h2 class="card-title">${p.title}</h2>
+              <p class="card-desc clamped" id="desc-${idx}">${p.desc}</p>
+              ${p.desc.length > 115 ? `<button class="read-more-btn" onclick="toggleDesc(${idx}, this)">Ler detalhes completos ▾</button>` : ""}
+              <div class="buy-group">${linksHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    renderDeptBar();
-    renderCatalog();
+    window.toggleDesc = function(idx, btn) {
+      const el = document.getElementById("desc-" + idx);
+      const clamped = el.classList.toggle("clamped");
+      btn.textContent = clamped ? "Ler detalhes completos ▾" : "Recolher detalhes ▴";
+    };
+
+    document.getElementById("quickFilters").querySelectorAll(".q-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".q-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearSearch");
+    searchInput.addEventListener("input", () => {
+      searchTerm = searchInput.value;
+      clearBtn.style.display = searchTerm ? "block" : "none";
+      renderProducts();
+    });
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchTerm = "";
+      clearBtn.style.display = "none";
+      renderProducts();
+    });
+
+    renderDepts();
+    renderGuide();
+    renderProducts();
   </script>
 </body>
 </html>
