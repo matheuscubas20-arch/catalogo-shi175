@@ -16,8 +16,8 @@
       --bg: #080c14;
       --bg-gradient: radial-gradient(circle at 15% 0%, rgba(239, 68, 68, 0.10) 0%, transparent 42%),
                      radial-gradient(circle at 85% 5%, rgba(249, 115, 22, 0.09) 0%, transparent 38%);
-      --topbar-bg: rgba(11, 16, 27, 0.86);
-      --deptbar-bg: rgba(14, 20, 34, 0.90);
+      --topbar-bg: rgba(11, 16, 27, 0.88);
+      --deptbar-bg: rgba(14, 20, 34, 0.92);
       --surface: #111827;
       --surface-elevated: #172033;
       --surface-alt: #0d1320;
@@ -133,7 +133,7 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
     }
     .topbar-inner {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 11px 16px;
       display: flex;
@@ -146,6 +146,7 @@
       display: flex;
       align-items: center;
       gap: 11px;
+      cursor: pointer;
     }
     .logo-badge {
       background: var(--brand-grad);
@@ -262,9 +263,7 @@
       color: #fff;
       box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25);
     }
-    .social-btn.wa:hover {
-      filter: brightness(1.08);
-    }
+    .social-btn.wa:hover { filter: brightness(1.08); }
     .theme-toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -286,7 +285,7 @@
 
     /* Hero Banner */
     .hero-section {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 20px auto 0;
       padding: 0 16px;
     }
@@ -330,9 +329,7 @@
       image-rendering: -webkit-optimize-contrast;
       transition: transform 0.5s ease;
     }
-    .hero-card:hover .hero-photo-wrap img {
-      transform: scale(1.02);
-    }
+    .hero-card:hover .hero-photo-wrap img { transform: scale(1.02); }
     .hero-photo-chip {
       position: absolute;
       bottom: 14px;
@@ -408,12 +405,17 @@
       color: var(--brand-accent);
       font-weight: 800;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
     .hero-calc-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 4px;
       background: var(--brand-grad);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -432,7 +434,7 @@
     }
     .hero-calc-cta:active { transform: scale(0.985); }
 
-    /* Department Nav (Sticky offset synced dynamically via JS) */
+    /* Department Nav */
     .dept-bar {
       background: var(--deptbar-bg);
       backdrop-filter: blur(14px);
@@ -445,7 +447,7 @@
       z-index: 90;
     }
     .dept-scroll {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -480,7 +482,7 @@
 
     /* Quick Filters */
     .container {
-      max-width: 1260px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
@@ -490,7 +492,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .quick-pills {
       display: flex;
@@ -518,6 +520,12 @@
       color: var(--bg);
       font-weight: 700;
     }
+    .result-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .result-count {
       font-size: 12.5px;
       color: var(--text-muted);
@@ -527,6 +535,473 @@
       padding: 6px 12px;
       border-radius: 999px;
     }
+    .view-mode-switch-btn {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-accent);
+      background: var(--brand-light);
+      border: 1px solid var(--brand-border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .view-mode-switch-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       DYNAMIC VERTICAL CATEGORY COLUMNS SHOWCASE
+       ============================================================ */
+    .showcase-intro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .showcase-intro-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-accent);
+      box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+      animation: pulseRing 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .showcase-intro-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .global-motion-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .global-motion-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .showcase-columns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 1120px) {
+      .showcase-columns-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 720px) {
+      .showcase-columns-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cat-column {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .cat-column:hover,
+    .cat-column.is-paused {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-col-header {
+      padding: 13px 14px;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cat-col-title-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cat-col-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-col-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .col-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+    .cat-column.is-paused .col-status-pill {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .cat-col-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .col-guide-btn {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: filter .15s;
+    }
+    .col-guide-btn:hover { filter: brightness(1.08); }
+
+    .col-see-all-btn {
+      background: var(--brand-grad);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.22);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .col-see-all-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .col-see-all-btn:active { transform: scale(0.97); }
+
+    /* Vertical Auto-Scroll Viewport */
+    .cat-col-viewport-wrap {
+      position: relative;
+      background: var(--surface-alt);
+    }
+    .cat-col-viewport-wrap::before,
+    .cat-col-viewport-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 16px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .cat-col-viewport-wrap::before {
+      top: 0;
+      background: linear-gradient(180deg, var(--surface-alt) 0%, transparent 100%);
+    }
+    .cat-col-viewport-wrap::after {
+      bottom: 0;
+      background: linear-gradient(0deg, var(--surface-alt) 0%, transparent 100%);
+    }
+
+    .cat-col-viewport {
+      height: 455px;
+      overflow-y: auto;
+      padding: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+      overscroll-behavior: contain;
+    }
+    .cat-col-viewport::-webkit-scrollbar { width: 5px; }
+    .cat-col-viewport::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    .cat-col-track {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Compact Vertical Column Card */
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color .16s ease, transform .16s ease;
+    }
+    .col-card:hover {
+      border-color: var(--brand-border);
+    }
+    .col-card-main {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+    .col-card-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .col-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      background: #ffffff;
+      transition: transform .2s ease;
+    }
+    .col-card:hover .col-card-thumb img { transform: scale(1.06); }
+    .col-card-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: default;
+    }
+    .col-card-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .col-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .col-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.1px;
+    }
+    .col-badge.plug { background: #dcfce7; color: #166534; }
+    .col-badge.adapt { background: #fef3c7; color: #92400e; }
+    .col-badge.star { background: linear-gradient(135deg, #dc2626, #f97316); color: #fff; }
+
+    .col-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .col-card-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .col-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .col-card-actions.single-col {
+      grid-template-columns: 1fr;
+    }
+    .col-buy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 8px;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: filter .15s, transform .12s;
+    }
+    .col-buy-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .col-buy-btn.ml {
+      background: var(--ml-bg);
+      color: var(--ml-text);
+    }
+    .col-buy-btn.shopee {
+      background: var(--shopee-bg);
+      color: var(--shopee-text);
+    }
+    .col-more-links-btn {
+      grid-column: 1 / -1;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .col-more-links-btn:hover {
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+      background: var(--brand-light);
+    }
+
+    .cat-col-footer {
+      padding: 9px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .cat-col-footer button {
+      background: none;
+      border: none;
+      color: var(--brand-accent);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cat-col-footer button:hover { text-decoration: underline; }
+
+    /* Bottom "Ver Todas as Peças" Banner */
+    .view-all-bottom-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .view-all-bottom-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 50%, rgba(239, 68, 68, 0.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .view-all-bottom-info h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .view-all-bottom-info p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .view-all-bottom-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--brand-grad);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 13px 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .view-all-bottom-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+    }
+    .view-all-bottom-btn:active { transform: scale(0.985); }
 
     /* Category Guide Box */
     .guide-box {
@@ -556,12 +1031,8 @@
     }
 
     /* Maintenance Calculator Section */
-    .revisao-section {
-      display: none;
-    }
-    .revisao-section.visible {
-      display: block;
-    }
+    .revisao-section { display: none; }
+    .revisao-section.visible { display: block; }
     .calc-header-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -610,9 +1081,7 @@
       flex-direction: column;
       gap: 3px;
     }
-    .calc-mode-btn:hover {
-      background: rgba(255, 255, 255, 0.04);
-    }
+    .calc-mode-btn:hover { background: rgba(255, 255, 255, 0.04); }
     .calc-mode-btn.active {
       background: var(--surface-elevated);
       border-color: var(--brand-accent);
@@ -626,9 +1095,7 @@
       align-items: center;
       gap: 6px;
     }
-    .calc-mode-btn.active .calc-mode-title {
-      color: var(--brand-accent);
-    }
+    .calc-mode-btn.active .calc-mode-title { color: var(--brand-accent); }
     .calc-mode-sub {
       font-size: 12px;
       color: var(--text-muted);
@@ -732,9 +1199,7 @@
       color: var(--manual-text);
       line-height: 1.55;
     }
-    .manual-banner.visible {
-      display: block;
-    }
+    .manual-banner.visible { display: block; }
     .manual-specs-pills {
       display: flex;
       flex-wrap: wrap;
@@ -916,10 +1381,7 @@
       cursor: pointer;
       transition: background .15s, transform .1s;
     }
-    .rev-ok-btn:hover {
-      background: #15803d;
-      border-color: #15803d;
-    }
+    .rev-ok-btn:hover { background: #15803d; border-color: #15803d; }
     .rev-ok-btn:active { transform: scale(0.99); }
     .rev-ok-btn.subtle {
       background: var(--green-bg);
@@ -927,9 +1389,7 @@
       border-color: var(--green-border);
       font-weight: 700;
     }
-    .rev-ok-btn.subtle:hover {
-      filter: brightness(1.08);
-    }
+    .rev-ok-btn.subtle:hover { filter: brightness(1.08); }
     .rev-mini-btn {
       display: inline-flex;
       align-items: center;
@@ -945,10 +1405,7 @@
       cursor: pointer;
       transition: all .15s;
     }
-    .rev-mini-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
+    .rev-mini-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .rev-mini-btn.danger:hover {
       border-color: var(--brand-border);
       color: var(--brand);
@@ -963,9 +1420,7 @@
       padding: 8px;
       border-radius: 10px;
     }
-    .rev-edit-box.open {
-      display: flex;
-    }
+    .rev-edit-box.open { display: flex; }
     .rev-edit-box input {
       flex: 1;
       min-width: 0;
@@ -1010,7 +1465,7 @@
       color: var(--brand-accent);
     }
 
-    /* Product Grid */
+    /* Full Product Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -1031,7 +1486,6 @@
       box-shadow: var(--shadow-md);
       border-color: var(--border-strong);
     }
-    /* Studio White Frame inside Dark/Light Card for clean white-bg product photos */
     .card-img-box {
       position: relative;
       margin: 10px 10px 0;
@@ -1053,9 +1507,7 @@
       background: #ffffff;
       transition: transform 0.25s ease;
     }
-    .card:hover .card-img-box img {
-      transform: scale(1.04);
-    }
+    .card:hover .card-img-box img { transform: scale(1.04); }
     .zoom-hint {
       position: absolute;
       bottom: 8px;
@@ -1070,9 +1522,7 @@
       transition: opacity 0.18s ease;
       pointer-events: none;
     }
-    .card-img-box:hover .zoom-hint {
-      opacity: 1;
-    }
+    .card-img-box:hover .zoom-hint { opacity: 1; }
     .card-placeholder {
       width: 100%;
       height: 100%;
@@ -1087,10 +1537,7 @@
       padding: 16px;
       cursor: default;
     }
-    .card-placeholder .icon {
-      font-size: 36px;
-      opacity: 0.9;
-    }
+    .card-placeholder .icon { font-size: 36px; opacity: 0.9; }
     .card-placeholder .cat-label {
       font-size: 11px;
       font-weight: 700;
@@ -1197,10 +1644,7 @@
       text-align: center;
       line-height: 1.25;
     }
-    .buy-btn:hover {
-      filter: brightness(1.05);
-      transform: translateY(-1px);
-    }
+    .buy-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
     .buy-btn:active { transform: scale(0.985); }
     .buy-btn.ml {
       background: var(--ml-bg);
@@ -1250,14 +1694,10 @@
       justify-content: center;
       transition: transform .18s ease, opacity .18s ease;
     }
-    .back-to-top.visible {
-      display: flex;
-    }
-    .back-to-top:hover {
-      transform: translateY(-2px);
-    }
+    .back-to-top.visible { display: flex; }
+    .back-to-top:hover { transform: translateY(-2px); }
 
-    /* Image Zoom Lightbox Modal */
+    /* Lightbox / Guide Modal */
     .img-modal {
       position: fixed;
       inset: 0;
@@ -1270,9 +1710,7 @@
       justify-content: center;
       padding: 20px;
     }
-    .img-modal.open {
-      display: flex;
-    }
+    .img-modal.open { display: flex; }
     .img-modal-box {
       background: #ffffff;
       border-radius: 18px;
@@ -1338,34 +1776,22 @@
     .footer-links a:hover { color: #f97316; }
 
     @media (max-width: 840px) {
-      .hero-card {
-        grid-template-columns: 1fr;
-      }
-      .hero-photo-wrap {
-        min-height: 230px;
-        max-height: 295px;
-      }
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-photo-wrap { min-height: 230px; max-height: 295px; }
       .hero-photo-wrap::after {
         background: linear-gradient(180deg, transparent 58%, rgba(17, 24, 39, 0.92) 100%);
       }
-      .hero-photo-wrap img {
-        object-position: center 65%;
-      }
-      .hero-info {
-        padding: 18px 18px 22px;
-      }
-      .hero-info h1 {
-        font-size: 20px;
-      }
-      .calc-mode-tabs {
-        grid-template-columns: 1fr;
-      }
+      .hero-photo-wrap img { object-position: center 65%; }
+      .hero-info { padding: 18px 18px 22px; }
+      .hero-info h1 { font-size: 20px; }
+      .calc-mode-tabs { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .grid { grid-template-columns: 1fr; }
       .calc-grid { grid-template-columns: 1fr; }
       .buy-links-list.two-cols { grid-template-columns: 1fr; }
       .social-btn span.btn-label-hide { display: none; }
+      .cat-col-viewport { height: 400px; }
     }
   </style>
 </head>
@@ -1374,7 +1800,7 @@
   <!-- TOPBAR -->
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <div class="logo-area">
+      <div class="logo-area" onclick="resetToShowcase()" title="Voltar para a vitrine por categorias">
         <div class="logo-badge">SHI 175</div>
         <div>
           <div class="logo-title">Catálogo Oficial de Peças</div>
@@ -1427,9 +1853,11 @@
           <div class="stat-pill"><span>11</span> departamentos</div>
           <div class="stat-pill">Links diretos <span>ML & Shopee</span></div>
         </div>
-        <button type="button" class="hero-calc-cta" onclick="openCalculator()">
-          🧮 Calculadora de Revisão (Uso Prático & Manual)
-        </button>
+        <div class="hero-actions">
+          <button type="button" class="hero-calc-cta" onclick="openCalculator()">
+            🧮 Calculadora de Revisão (Uso Prático & Manual)
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1450,7 +1878,12 @@
         <button class="q-pill" data-filter="ml">🟡 Mercado Livre</button>
         <button class="q-pill" data-filter="shopee">🟠 Shopee</button>
       </div>
-      <div class="result-count" id="resultCount">Carregando peças...</div>
+      <div class="result-controls">
+        <button type="button" class="view-mode-switch-btn" id="toggleLayoutBtn" onclick="toggleShowcaseOrAllGrid()">
+          📋 Ver todas em grade
+        </button>
+        <div class="result-count" id="resultCount">Carregando peças...</div>
+      </div>
     </div>
 
     <!-- TECHNICAL GUIDE BOX (ONLY SHOWN IN SPECIFIC DEPARTMENTS) -->
@@ -1539,7 +1972,35 @@
       <div class="calc-grid" id="calcResultsGrid"></div>
     </section>
 
-    <!-- PRODUCT GRID -->
+    <!-- DYNAMIC VERTICAL COLUMNS SHOWCASE (DEFAULT VIEW) -->
+    <section id="showcaseSection">
+      <div class="showcase-intro-bar">
+        <div class="showcase-intro-text">
+          <span class="live-pulse-dot"></span>
+          <span>Vitrine dinâmica por departamento — passe o mouse ou toque na coluna para pausar e navegar, ou clique em <strong>Ver todas ↗</strong> no topo de cada divisão.</span>
+        </div>
+        <div class="showcase-intro-actions">
+          <button type="button" class="global-motion-btn" id="globalMotionBtn" onclick="toggleGlobalAutoScroll()">
+            ⏸ Pausar rolagem
+          </button>
+        </div>
+      </div>
+
+      <div class="showcase-columns-grid" id="showcaseColumnsGrid"></div>
+
+      <!-- BOTTOM "VER TODAS AS PEÇAS" CALLOUT -->
+      <div class="view-all-bottom-card">
+        <div class="view-all-bottom-info">
+          <h3>Quer visualizar o catálogo completo de uma vez?</h3>
+          <p>Abra todas as <strong id="bottomAllCount">0</strong> peças catalogadas da SHI 175ss / EFI em grade completa sem rolagem automática.</p>
+        </div>
+        <button type="button" class="view-all-bottom-btn" onclick="openAllPartsGrid()">
+          📋 Ver todas as peças (<span id="bottomAllBtnCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <!-- FULL PRODUCT GRID (SINGLE CATEGORY, SEARCH, OR "VER TODAS") -->
     <div class="grid" id="productGrid"></div>
   </main>
 
@@ -1570,7 +2031,7 @@
 
   <script>
     // Versão automática para evitar cache antigo de imagens
-    const ASSET_VER = "202701011400";
+    const ASSET_VER = "202701011500";
     document.getElementById("heroBannerImg").src = "banner-shi175.jpg?v=" + ASSET_VER;
 
     // Tema Escuro / Claro com persistência
@@ -1638,7 +2099,7 @@
     });
 
     const DEPARTMENTS = [
-      { id: "all", name: "🏠 Todos", icon: "🏍️" },
+      { id: "all", name: "🏠 Vitrine", icon: "🏍️" },
       { id: "revisao", name: "🧮 Calculadora de Revisão", icon: "🧮" },
       { id: "tracao", name: "⚙️ Kit Tração", icon: "⚙️" },
       { id: "cubo", name: "🛞 Cubo Bros 160", icon: "🛞" },
@@ -2223,31 +2684,21 @@
     let activeFilter = "all";
     let searchTerm = "";
     let calcMode = "pratica"; // "pratica" | "manual"
+    let viewAllFlatMode = false; // false = colunas verticais dinâmicas | true = grade completa
+    let globalAutoScrollEnabled = true;
 
     const deptMap = Object.fromEntries(DEPARTMENTS.map(d => [d.id, d]));
+    const CATEGORY_DEPTS = DEPARTMENTS.filter(d => d.id !== "all" && d.id !== "revisao");
 
     function loadMaintenanceLogs() {
-      try {
-        return JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
     }
-
     function saveMaintenanceLogs(logs) {
-      try {
-        localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs));
-      } catch (e) {}
+      try { localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs)); } catch (e) {}
     }
-
     function loadCalcPrefs() {
-      try {
-        return JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
     }
-
     function saveCalcPrefs() {
       try {
         localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
@@ -2258,13 +2709,8 @@
         }));
       } catch (e) {}
     }
-
     function formatTodayBR() {
-      try {
-        return new Date().toLocaleDateString("pt-BR");
-      } catch (e) {
-        return "";
-      }
+      try { return new Date().toLocaleDateString("pt-BR"); } catch (e) { return ""; }
     }
 
     window.confirmMaintenanceItem = function(itemId, customKm) {
@@ -2273,34 +2719,25 @@
         ? customKm
         : (Number.isFinite(currentKm) && currentKm >= 0 ? currentKm : 0);
       const logs = loadMaintenanceLogs();
-      logs[itemId] = {
-        km: kmToSave,
-        date: formatTodayBR()
-      };
+      logs[itemId] = { km: kmToSave, date: formatTodayBR() };
       saveMaintenanceLogs(logs);
       renderCalculator();
     };
-
     window.undoMaintenanceItem = function(itemId) {
       const logs = loadMaintenanceLogs();
       delete logs[itemId];
       saveMaintenanceLogs(logs);
       renderCalculator();
     };
-
     window.toggleEditLogBox = function(itemId) {
       const box = document.getElementById("edit-box-" + itemId);
       if (!box) return;
       box.classList.toggle("open");
       if (box.classList.contains("open")) {
         const inp = document.getElementById("edit-inp-" + itemId);
-        if (inp) {
-          inp.focus();
-          inp.select();
-        }
+        if (inp) { inp.focus(); inp.select(); }
       }
     };
-
     window.saveEditedLog = function(itemId) {
       const inp = document.getElementById("edit-inp-" + itemId);
       if (!inp) return;
@@ -2308,7 +2745,6 @@
       if (!Number.isFinite(val) || val < 0) return;
       window.confirmMaintenanceItem(itemId, val);
     };
-
     window.resetAllMaintenanceLogs = function() {
       const logs = loadMaintenanceLogs();
       if (!Object.keys(logs).length) return;
@@ -2325,8 +2761,29 @@
       return { isAdapt, isStar };
     }
 
+    function matchesQuickFilterAndSearch(p, q) {
+      const { isAdapt, isStar } = getTags(p);
+      if (activeFilter === "star" && !isStar) return false;
+      if (activeFilter === "plug" && isAdapt) return false;
+      if (activeFilter === "adapt" && !isAdapt) return false;
+      if (activeFilter === "ml" && !p.links.some(l => l.store === "ml")) return false;
+      if (activeFilter === "shopee" && !p.links.some(l => l.store === "shopee")) return false;
+      if (q) {
+        const hay = (p.title + " " + p.desc + " " + (deptMap[p.cat]?.name || "")).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function isShowcaseActive() {
+      return activeDept === "all" && !viewAllFlatMode && searchTerm.trim().length === 0;
+    }
+
     function selectDept(deptId, scrollToMain = false) {
       activeDept = deptId;
+      if (deptId === "all") {
+        viewAllFlatMode = false;
+      }
       renderDepts();
       updateViewMode();
       if (scrollToMain) {
@@ -2334,6 +2791,34 @@
         if (navEl) navEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
+
+    window.resetToShowcase = function() {
+      searchInput.value = "";
+      searchTerm = "";
+      clearBtn.style.display = "none";
+      activeFilter = "all";
+      document.querySelectorAll(".q-pill").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      viewAllFlatMode = false;
+      selectDept("all", true);
+    };
+
+    window.openAllPartsGrid = function() {
+      activeDept = "all";
+      viewAllFlatMode = true;
+      renderDepts();
+      updateViewMode();
+      const navEl = document.getElementById("deptBar");
+      if (navEl) navEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.toggleShowcaseOrAllGrid = function() {
+      if (isShowcaseActive()) {
+        openAllPartsGrid();
+      } else {
+        viewAllFlatMode = false;
+        selectDept("all", false);
+      }
+    };
 
     window.openCalculator = function() {
       selectDept("revisao", true);
@@ -2346,18 +2831,56 @@
       selectDept(deptId, true);
     };
 
+    window.openGuideModal = function(deptId) {
+      const g = GUIDES[deptId];
+      if (!g) return;
+      selectDept(deptId, true);
+    };
+
+    window.toggleGlobalAutoScroll = function() {
+      globalAutoScrollEnabled = !globalAutoScrollEnabled;
+      const btn = document.getElementById("globalMotionBtn");
+      if (btn) {
+        btn.textContent = globalAutoScrollEnabled ? "⏸ Pausar rolagem" : "▶️ Retomar rolagem";
+      }
+      document.querySelectorAll(".cat-column").forEach(col => {
+        const isPaused = !globalAutoScrollEnabled || col.dataset.hoverPaused === "true" || col.dataset.touchPaused === "true";
+        col.classList.toggle("is-paused", isPaused);
+        const pill = col.querySelector(".col-status-pill");
+        if (pill) pill.textContent = isPaused ? "⏸ Pausado" : "● Ao vivo";
+      });
+    };
+
     function updateViewMode() {
       const isCalc = activeDept === "revisao";
+      const showcaseMode = isShowcaseActive();
+
       document.getElementById("catalogFilterRow").style.display = isCalc ? "none" : "flex";
-      document.getElementById("productGrid").style.display = isCalc ? "none" : "grid";
       const revSection = document.getElementById("revisaoSection");
+      const showcaseSection = document.getElementById("showcaseSection");
+      const productGrid = document.getElementById("productGrid");
+      const toggleBtn = document.getElementById("toggleLayoutBtn");
+
+      if (toggleBtn) {
+        toggleBtn.textContent = showcaseMode ? "📋 Ver todas em grade" : "🎞️ Voltar às colunas";
+      }
 
       if (isCalc) {
         document.getElementById("guideBox").classList.remove("visible");
         revSection.classList.add("visible");
+        showcaseSection.style.display = "none";
+        productGrid.style.display = "none";
         renderCalculator();
+      } else if (showcaseMode) {
+        revSection.classList.remove("visible");
+        document.getElementById("guideBox").classList.remove("visible");
+        showcaseSection.style.display = "block";
+        productGrid.style.display = "none";
+        renderShowcaseColumns();
       } else {
         revSection.classList.remove("visible");
+        showcaseSection.style.display = "none";
+        productGrid.style.display = "grid";
         renderGuide();
         renderProducts();
       }
@@ -2387,6 +2910,242 @@
       }
     }
 
+    /* ============================================================
+       VERTICAL AUTO-SCROLLING COLUMNS ENGINE
+       ============================================================ */
+    let autoScrollAnimId = null;
+    let columnScrollStates = [];
+
+    function buildColumnCardHtml(p, dept, uid) {
+      const { isAdapt, isStar } = getTags(p);
+      const imgSrc = `${p.img}?v=${ASSET_VER}`;
+      const primaryLinks = p.links.slice(0, 2);
+      const extraLinks = p.links.slice(2);
+      const singleClass = primaryLinks.length === 1 ? "single-col" : "";
+
+      const primaryHtml = primaryLinks.map(l => `
+        <a class="col-buy-btn ${l.store}" href="${l.url}" target="_blank" rel="noopener" title="${escapeAttr(l.label)}">
+          ${l.store === "ml" ? "🟡 " : "🟠 "}${l.label}
+        </a>
+      `).join("");
+
+      const extraHtml = extraLinks.length > 0 ? `
+        <button type="button" class="col-more-links-btn" onclick="toggleColExtraLinks('${uid}', this)">
+          + ${extraLinks.length} ${extraLinks.length === 1 ? "outra opção de compra" : "outras opções de compra"} ▾
+        </button>
+        <div id="extra-${uid}" style="display:none; grid-column:1/-1; flex-direction:column; gap:5px; margin-top:2px;">
+          ${extraLinks.map(l => `
+            <a class="col-buy-btn ${l.store}" href="${l.url}" target="_blank" rel="noopener">
+              ${l.store === "ml" ? "🟡 " : "🟠 "}${l.label}
+            </a>
+          `).join("")}
+        </div>
+      ` : "";
+
+      return `
+        <article class="col-card">
+          <div class="col-card-main">
+            <div class="col-card-thumb" onclick="openImgModal('${escapeAttr(imgSrc)}', '${escapeAttr(p.title)}')" title="Ampliar imagem">
+              <img src="${imgSrc}" alt="${escapeAttr(p.title)}" loading="lazy"
+                   onerror="this.style.display='none'; this.parentElement.onclick=null; this.parentElement.style.cursor='default'; this.nextElementSibling.style.display='flex';" />
+              <div class="col-card-thumb-fallback" style="display:none;">${dept.icon}</div>
+            </div>
+            <div class="col-card-info">
+              <div class="col-card-badges">
+                ${isStar ? '<span class="col-badge star">⭐ Destaque</span>' : ''}
+                ${isAdapt ? '<span class="col-badge adapt">🔧 Adaptação</span>' : '<span class="col-badge plug">✅ Plug & Play</span>'}
+              </div>
+              <h4 class="col-card-title" title="${escapeAttr(p.title)}">${p.title}</h4>
+              <p class="col-card-desc">${p.desc}</p>
+            </div>
+          </div>
+          <div class="col-card-actions ${singleClass}">
+            ${primaryHtml}
+            ${extraHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    window.toggleColExtraLinks = function(uid, btn) {
+      const box = document.getElementById("extra-" + uid);
+      if (!box) return;
+      const isOpen = box.style.display === "flex";
+      box.style.display = isOpen ? "none" : "flex";
+      btn.textContent = isOpen
+        ? btn.textContent.replace("▴", "▾")
+        : "Ocultar opções extras ▴";
+    };
+
+    function renderShowcaseColumns() {
+      const grid = document.getElementById("showcaseColumnsGrid");
+      const q = searchTerm.trim().toLowerCase();
+
+      const totalFiltered = PRODUCTS.filter(p => matchesQuickFilterAndSearch(p, q)).length;
+      document.getElementById("resultCount").textContent = `${totalFiltered} ${totalFiltered === 1 ? "peça na vitrine" : "peças na vitrine"}`;
+      document.getElementById("totalPartsCount").textContent = PRODUCTS.length;
+      document.getElementById("bottomAllCount").textContent = PRODUCTS.length;
+      document.getElementById("bottomAllBtnCount").textContent = PRODUCTS.length;
+
+      let html = "";
+      let visibleColsCount = 0;
+
+      CATEGORY_DEPTS.forEach((dept, dIdx) => {
+        const items = PRODUCTS.filter(p => p.cat === dept.id && matchesQuickFilterAndSearch(p, q));
+        if (!items.length) return;
+        visibleColsCount++;
+
+        const shouldLoop = items.length >= 2;
+        const primaryCards = items.map((p, i) => buildColumnCardHtml(p, dept, `${dept.id}-a-${i}`)).join("");
+        const clonedCards = shouldLoop
+          ? items.map((p, i) => buildColumnCardHtml(p, dept, `${dept.id}-b-${i}`)).join("")
+          : "";
+
+        const hasGuide = Boolean(GUIDES[dept.id]);
+
+        html += `
+          <section class="cat-column ${globalAutoScrollEnabled ? "" : "is-paused"}" data-col-idx="${dIdx}" data-loop="${shouldLoop ? "1" : "0"}">
+            <header class="cat-col-header">
+              <div class="cat-col-title-wrap">
+                <h3 class="cat-col-title">${dept.name}</h3>
+                <div class="cat-col-meta">
+                  <span>${items.length} ${items.length === 1 ? "item" : "itens"}</span>
+                  ${shouldLoop ? `<span class="col-status-pill">${globalAutoScrollEnabled ? "● Ao vivo" : "⏸ Pausado"}</span>` : ""}
+                </div>
+              </div>
+              <div class="cat-col-header-actions">
+                ${hasGuide ? `<button type="button" class="col-guide-btn" onclick="openGuideModal('${dept.id}')" title="Ver guia técnico desta categoria">📘 Guia</button>` : ""}
+                <button type="button" class="col-see-all-btn" onclick="selectDept('${dept.id}', true)">
+                  Ver todas (${items.length}) ↗
+                </button>
+              </div>
+            </header>
+
+            <div class="cat-col-viewport-wrap">
+              <div class="cat-col-viewport">
+                <div class="cat-col-track">
+                  ${primaryCards}
+                  ${clonedCards}
+                </div>
+              </div>
+            </div>
+
+            <footer class="cat-col-footer">
+              <span>${shouldLoop ? "Passe o dedo/mouse para pausar" : "Item único neste filtro"}</span>
+              <button type="button" onclick="selectDept('${dept.id}', true)">Abrir divisão →</button>
+            </footer>
+          </section>
+        `;
+      });
+
+      if (!visibleColsCount) {
+        grid.innerHTML = `<div style="grid-column:1/-1; background:var(--surface); padding:34px; border-radius:16px; text-align:center; border:1px solid var(--border); color:var(--text-muted);">
+          Nenhuma peça encontrada com esse filtro rápido. Clique em <strong>Todas as peças</strong> para voltar.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = html;
+      initColumnAutoScroll();
+    }
+
+    function initColumnAutoScroll() {
+      if (autoScrollAnimId) {
+        cancelAnimationFrame(autoScrollAnimId);
+        autoScrollAnimId = null;
+      }
+      columnScrollStates = [];
+
+      const cols = document.querySelectorAll(".cat-column");
+      cols.forEach((col, index) => {
+        const viewport = col.querySelector(".cat-col-viewport");
+        const isLoop = col.dataset.loop === "1";
+        if (!viewport || !isLoop) return;
+
+        // Leve escalonamento inicial para movimento natural entre colunas
+        const initialOffset = (index % 3) * 38;
+        viewport.scrollTop = initialOffset;
+
+        const state = {
+          col,
+          viewport,
+          floatPos: initialOffset,
+          speed: 0.42 + (index % 3) * 0.05, // pixels por frame (~25-30px/s suave)
+          touchTimer: null
+        };
+
+        const updateBadge = () => {
+          const paused = !globalAutoScrollEnabled || col.dataset.hoverPaused === "true" || col.dataset.touchPaused === "true";
+          col.classList.toggle("is-paused", paused);
+          const pill = col.querySelector(".col-status-pill");
+          if (pill) pill.textContent = paused ? "⏸ Pausado" : "● Ao vivo";
+        };
+
+        col.addEventListener("mouseenter", () => {
+          col.dataset.hoverPaused = "true";
+          updateBadge();
+        });
+        col.addEventListener("mouseleave", () => {
+          col.dataset.hoverPaused = "false";
+          state.floatPos = viewport.scrollTop;
+          updateBadge();
+        });
+
+        col.addEventListener("touchstart", () => {
+          if (state.touchTimer) clearTimeout(state.touchTimer);
+          col.dataset.touchPaused = "true";
+          updateBadge();
+        }, { passive: true });
+
+        col.addEventListener("touchend", () => {
+          if (state.touchTimer) clearTimeout(state.touchTimer);
+          state.touchTimer = setTimeout(() => {
+            col.dataset.touchPaused = "false";
+            state.floatPos = viewport.scrollTop;
+            updateBadge();
+          }, 2600);
+        }, { passive: true });
+
+        viewport.addEventListener("scroll", () => {
+          // Mantém loop infinito mesmo quando o usuário rola manualmente com o dedo ou roda do mouse
+          const half = viewport.scrollHeight / 2;
+          if (half > 0 && viewport.scrollTop >= half) {
+            viewport.scrollTop -= half;
+            state.floatPos = viewport.scrollTop;
+          } else if (col.dataset.hoverPaused === "true" || col.dataset.touchPaused === "true" || !globalAutoScrollEnabled) {
+            state.floatPos = viewport.scrollTop;
+          }
+        }, { passive: true });
+
+        columnScrollStates.push(state);
+      });
+
+      function step() {
+        if (isShowcaseActive() && globalAutoScrollEnabled) {
+          for (let i = 0; i < columnScrollStates.length; i++) {
+            const st = columnScrollStates[i];
+            if (st.col.dataset.hoverPaused === "true" || st.col.dataset.touchPaused === "true") {
+              continue;
+            }
+            const half = st.viewport.scrollHeight / 2;
+            if (half <= st.viewport.clientHeight * 0.5) continue;
+
+            st.floatPos += st.speed;
+            if (st.floatPos >= half) {
+              st.floatPos -= half;
+            }
+            st.viewport.scrollTop = st.floatPos;
+          }
+        }
+        autoScrollAnimId = requestAnimationFrame(step);
+      }
+
+      autoScrollAnimId = requestAnimationFrame(step);
+    }
+
+    /* ============================================================
+       MAINTENANCE CALCULATOR
+       ============================================================ */
     function fmtKm(num) {
       return Math.round(num).toLocaleString("pt-BR") + " km";
     }
@@ -2666,18 +3425,13 @@
       saveCalcPrefs();
 
       const resetBtn = document.getElementById("btnResetLogs");
-      if (resetBtn) {
-        resetBtn.style.display = totalSavedLogs > 0 ? "inline-flex" : "none";
-      }
+      if (resetBtn) resetBtn.style.display = totalSavedLogs > 0 ? "inline-flex" : "none";
 
       document.getElementById("fieldPerfilUso").style.display = isManual ? "none" : "flex";
       document.getElementById("fieldTipoOleo").style.display = isManual ? "none" : "flex";
       const manualBanner = document.getElementById("avisoManual");
-      if (isManual) {
-        manualBanner.classList.add("visible");
-      } else {
-        manualBanner.classList.remove("visible");
-      }
+      if (isManual) manualBanner.classList.add("visible");
+      else manualBanner.classList.remove("visible");
 
       const items = isManual
         ? getManualItems()
@@ -2787,23 +3541,16 @@
       return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
+    /* ============================================================
+       FULL GRID RENDERER (SINGLE CATEGORY, SEARCH, OR "VER TODAS")
+       ============================================================ */
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       const q = searchTerm.trim().toLowerCase();
 
       const filtered = PRODUCTS.filter(p => {
         if (activeDept !== "all" && activeDept !== "revisao" && p.cat !== activeDept) return false;
-        const { isAdapt, isStar } = getTags(p);
-        if (activeFilter === "star" && !isStar) return false;
-        if (activeFilter === "plug" && isAdapt) return false;
-        if (activeFilter === "adapt" && !isAdapt) return false;
-        if (activeFilter === "ml" && !p.links.some(l => l.store === "ml")) return false;
-        if (activeFilter === "shopee" && !p.links.some(l => l.store === "shopee")) return false;
-        if (q) {
-          const hay = (p.title + " " + p.desc + " " + (deptMap[p.cat]?.name || "")).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+        return matchesQuickFilterAndSearch(p, q);
       });
 
       document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "peça encontrada" : "peças encontradas"}`;
@@ -2917,7 +3664,7 @@
         document.querySelectorAll(".q-pill").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeFilter = btn.dataset.filter;
-        renderProducts();
+        updateViewMode();
       });
     });
 
@@ -2929,16 +3676,14 @@
       if (activeDept === "revisao" && searchTerm.trim().length > 0) {
         activeDept = "all";
         renderDepts();
-        updateViewMode();
-        return;
       }
-      renderProducts();
+      updateViewMode();
     });
     clearBtn.addEventListener("click", () => {
       searchInput.value = "";
       searchTerm = "";
       clearBtn.style.display = "none";
-      renderProducts();
+      updateViewMode();
     });
 
     renderDepts();
