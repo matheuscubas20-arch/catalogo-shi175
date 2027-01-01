@@ -28,6 +28,8 @@
       --green-text: #166534;
       --amber-bg: #fef3c7;
       --amber-text: #92400e;
+      --blue-bg: #dbeafe;
+      --blue-text: #1e40af;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
       --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
       --radius: 14px;
@@ -229,6 +231,28 @@
       color: var(--brand);
       font-weight: 800;
     }
+    .hero-calc-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid #111827;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+      transition: background .15s, transform .1s;
+    }
+    .hero-calc-cta:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+    .hero-calc-cta:active { transform: scale(0.99); }
 
     /* Department Nav */
     .dept-bar {
@@ -337,6 +361,319 @@
       font-size: 13.5px;
       color: #78350f;
       line-height: 1.55;
+    }
+
+    /* Maintenance Calculator Section */
+    .revisao-section {
+      display: none;
+    }
+    .revisao-section.visible {
+      display: block;
+    }
+    .calc-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .calc-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .calc-header-top h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .calc-header-top p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .calc-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--surface-alt);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .calc-mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 9px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .calc-mode-btn:hover {
+      background: rgba(255,255,255,0.7);
+    }
+    .calc-mode-btn.active {
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+    .calc-mode-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .calc-mode-btn.active .calc-mode-title {
+      color: var(--brand);
+    }
+    .calc-mode-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .calc-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calc-field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .calc-field input:focus,
+    .calc-field select:focus {
+      border-color: var(--brand);
+    }
+    .km-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .km-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .km-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-light);
+    }
+
+    .manual-banner {
+      display: none;
+      margin-top: 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #2563eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1e3a8a;
+      line-height: 1.55;
+    }
+    .manual-banner.visible {
+      display: block;
+    }
+    .manual-banner strong {
+      color: #172554;
+    }
+    .manual-specs-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .spec-tag {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .calc-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .summary-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .summary-val.brand { color: var(--brand); }
+    .summary-val.green { color: var(--green-text); }
+    .summary-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 4px solid #cbd5e1;
+    }
+    .rev-card.status-urgent { border-top-color: #dc2626; }
+    .rev-card.status-soon { border-top-color: #f59e0b; }
+    .rev-card.status-ok { border-top-color: #16a34a; }
+
+    .rev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rev-cycle {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+    .rev-status-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .rev-status-badge.urgent { background: #fee2e2; color: #991b1b; }
+    .rev-status-badge.soon { background: var(--amber-bg); color: var(--amber-text); }
+    .rev-status-badge.ok { background: var(--green-bg); color: var(--green-text); }
+
+    .rev-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .rev-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .rev-metrics {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rev-metrics-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+    .progress-fill.urgent { background: #dc2626; }
+    .progress-fill.soon { background: #f59e0b; }
+    .progress-fill.ok { background: #16a34a; }
+
+    .rev-part-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .rev-part-btn:hover {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand);
     }
 
     /* Product Grid */
@@ -553,10 +890,14 @@
       .dept-bar {
         top: 104px;
       }
+      .calc-mode-tabs {
+        grid-template-columns: 1fr;
+      }
     }
     @media (max-width: 520px) {
       .dept-bar { top: 106px; }
       .grid { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -604,18 +945,21 @@
           <div class="stat-pill"><span>11</span> departamentos</div>
           <div class="stat-pill">Links diretos <span>ML & Shopee</span></div>
         </div>
+        <button type="button" class="hero-calc-cta" onclick="openCalculator()">
+          🧮 Calculadora de Revisão (Uso Prático & Manual)
+        </button>
       </div>
     </div>
   </section>
 
   <!-- DEPARTMENT TABS -->
-  <nav class="dept-bar">
+  <nav class="dept-bar" id="deptBar">
     <div class="dept-scroll" id="deptTabs"></div>
   </nav>
 
   <!-- MAIN CATALOG -->
-  <main class="container">
-    <div class="filter-row">
+  <main class="container" id="mainContainer">
+    <div class="filter-row" id="catalogFilterRow">
       <div class="quick-pills" id="quickFilters">
         <button class="q-pill active" data-filter="all">Todas as peças</button>
         <button class="q-pill" data-filter="star">⭐ Destaques & Upgrades</button>
@@ -632,6 +976,81 @@
       <h3 id="guideTitle"></h3>
       <p id="guideText"></p>
     </div>
+
+    <!-- MAINTENANCE CALCULATOR (SHOWN WHEN 'revisao' TAB IS SELECTED) -->
+    <section class="revisao-section" id="revisaoSection">
+      <div class="calc-header-card">
+        <div class="calc-header-top">
+          <div>
+            <h2>🧮 Calculadora de Revisão & Manutenção — SHI 175ss / EFI</h2>
+            <p>Alterne entre a <strong>Recomendação Prática de Uso</strong> (oficina / dia a dia) e a <strong>Recomendação Oficial do Manual</strong> (garantia de fábrica) usando a quilometragem atual da sua moto.</p>
+          </div>
+        </div>
+
+        <div class="calc-mode-tabs" role="tablist">
+          <button type="button" class="calc-mode-btn active" data-calc-mode="pratica" role="tab" aria-selected="true">
+            <span class="calc-mode-title">🛠️ Recomendação Prática de Uso</span>
+            <span class="calc-mode-sub">Intervalos reais de oficina, tipo de óleo e desgaste estimado de peças (pós-garantia).</span>
+          </button>
+          <button type="button" class="calc-mode-btn" data-calc-mode="manual" role="tab" aria-selected="false">
+            <span class="calc-mode-title">📘 Recomendação do Manual (Garantia)</span>
+            <span class="calc-mode-sub">Ciclos oficiais da Seção 7.3 do Manual Shineray (1.000 km, 3.000 km, 6.000 km e 9.000 km).</span>
+          </button>
+        </div>
+
+        <div class="calc-inputs-grid">
+          <div class="calc-field">
+            <label for="kmAtual">Quilometragem atual no painel (km):</label>
+            <input type="number" id="kmAtual" value="12500" min="0" step="100" placeholder="Ex: 12500" />
+          </div>
+
+          <div class="calc-field" id="fieldPerfilUso">
+            <label for="perfilUso">Perfil de rodagem:</label>
+            <select id="perfilUso">
+              <option value="severo">🔥 Uso Severo (App / Entregas / Garupa / Terra)</option>
+              <option value="moderado">🏙️ Uso Moderado (Urbano / Passeio)</option>
+            </select>
+          </div>
+
+          <div class="calc-field" id="fieldTipoOleo">
+            <label for="tipoOleo">Tipo de óleo utilizado (20W50):</label>
+            <select id="tipoOleo">
+              <option value="mineral">🛢️ Óleo Mineral (1.500–1.800 km)</option>
+              <option value="semi">🛢️ Óleo Semissintético (2.000–2.300 km)</option>
+              <option value="sintetico">🛢️ Óleo 100% Sintético (2.500–2.800 km)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="km-presets">
+          <span style="font-size:11.5px; color:var(--text-muted); font-weight:700; align-self:center; margin-right:2px;">Testar km:</span>
+          <button type="button" class="km-chip" data-km="1000">1.000 km</button>
+          <button type="button" class="km-chip" data-km="3000">3.000 km</button>
+          <button type="button" class="km-chip" data-km="6000">6.000 km</button>
+          <button type="button" class="km-chip" data-km="9000">9.000 km</button>
+          <button type="button" class="km-chip" data-km="12500">12.500 km</button>
+          <button type="button" class="km-chip" data-km="25000">25.000 km</button>
+          <button type="button" class="km-chip" data-km="55000">55.000 km</button>
+        </div>
+
+        <div class="manual-banner" id="avisoManual">
+          <strong>📘 Padrão Oficial Shineray SHI 175 EFI (Manual do Proprietário — Seção 7.3):</strong><br/>
+          • <strong>1ª Revisão Obrigatória (Garantia):</strong> <strong>1.000 km (± 100 km) ou 90 dias (± 10 dias)</strong>, o que ocorrer primeiro.<br/>
+          • <strong>Óleo do Motor:</strong> <strong>SAE 20W50 API SL / JASO MA</strong> (Volume: <strong>1.200 ml / 1,2 L</strong>) — troca obrigatória a cada <strong>1.000 km</strong>, independente das revisões.<br/>
+          • <strong>Itens de desgaste (pastilhas, relação e pneus):</strong> O manual determina inspeção periódica e troca conforme limite de desgaste.
+          <div class="manual-specs-pills">
+            <span class="spec-tag">Válvulas: 0,06–0,08 mm</span>
+            <span class="spec-tag">Vela: NGK DR8EA (0,6–0,7 mm)</span>
+            <span class="spec-tag">Corrente: folga 20–30 mm</span>
+            <span class="spec-tag">Bengala: 171 ml Fork Oil/lado</span>
+            <span class="spec-tag">Pneus: 22/26 PSI (solo) • 26/30 PSI (garupa)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-summary-bar" id="calcSummaryBar"></div>
+      <div class="calc-grid" id="calcResultsGrid"></div>
+    </section>
 
     <!-- PRODUCT GRID -->
     <div class="grid" id="productGrid"></div>
@@ -657,6 +1076,7 @@
 
     const DEPARTMENTS = [
       { id: "all", name: "🏠 Todos", icon: "🏍️" },
+      { id: "revisao", name: "🧮 Calculadora de Revisão", icon: "🧮" },
       { id: "tracao", name: "⚙️ Kit Tração", icon: "⚙️" },
       { id: "cubo", name: "🛞 Cubo Bros 160", icon: "🛞" },
       { id: "freios", name: "🛑 Freios & Pneus", icon: "🛑" },
@@ -1236,6 +1656,7 @@
     let activeDept = "all";
     let activeFilter = "all";
     let searchTerm = "";
+    let calcMode = "pratica"; // "pratica" | "manual"
 
     const deptMap = Object.fromEntries(DEPARTMENTS.map(d => [d.id, d]));
 
@@ -1246,6 +1667,44 @@
       return { isAdapt, isStar };
     }
 
+    function selectDept(deptId, scrollToMain = false) {
+      activeDept = deptId;
+      renderDepts();
+      updateViewMode();
+      if (scrollToMain) {
+        const navEl = document.getElementById("deptBar");
+        if (navEl) navEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    window.openCalculator = function() {
+      selectDept("revisao", true);
+    };
+
+    window.goToDeptFromCalc = function(deptId) {
+      searchInput.value = "";
+      searchTerm = "";
+      clearBtn.style.display = "none";
+      selectDept(deptId, true);
+    };
+
+    function updateViewMode() {
+      const isCalc = activeDept === "revisao";
+      document.getElementById("catalogFilterRow").style.display = isCalc ? "none" : "flex";
+      document.getElementById("productGrid").style.display = isCalc ? "none" : "grid";
+      const revSection = document.getElementById("revisaoSection");
+
+      if (isCalc) {
+        document.getElementById("guideBox").classList.remove("visible");
+        revSection.classList.add("visible");
+        renderCalculator();
+      } else {
+        revSection.classList.remove("visible");
+        renderGuide();
+        renderProducts();
+      }
+    }
+
     function renderDepts() {
       const wrap = document.getElementById("deptTabs");
       wrap.innerHTML = DEPARTMENTS.map(d => `
@@ -1253,10 +1712,7 @@
       `).join("");
       wrap.querySelectorAll(".dept-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          activeDept = btn.dataset.dept;
-          renderDepts();
-          renderGuide();
-          renderProducts();
+          selectDept(btn.dataset.dept, false);
         });
       });
     }
@@ -1273,12 +1729,284 @@
       }
     }
 
+    function fmtKm(num) {
+      return Math.round(num).toLocaleString("pt-BR") + " km";
+    }
+
+    function calcCycleMetrics(km, interval) {
+      if (km <= 0) {
+        return {
+          nextKm: interval,
+          remaining: interval,
+          pct: 0,
+          status: "ok",
+          statusLabel: "🟢 Em dia"
+        };
+      }
+      const remMod = km % interval;
+      if (remMod === 0) {
+        return {
+          nextKm: km,
+          remaining: 0,
+          pct: 100,
+          status: "urgent",
+          statusLabel: "🔴 Na janela agora"
+        };
+      }
+      const remaining = interval - remMod;
+      const pct = Math.min(100, Math.round((remMod / interval) * 100));
+      const urgentThreshold = Math.max(120, Math.round(interval * 0.15));
+      const soonThreshold = Math.max(250, Math.round(interval * 0.30));
+
+      let status = "ok";
+      let statusLabel = "🟢 Em dia";
+      if (remaining <= urgentThreshold) {
+        status = "urgent";
+        statusLabel = "🔴 Atenção / Troca próxima";
+      } else if (remaining <= soonThreshold) {
+        status = "soon";
+        statusLabel = "🟡 Programar em breve";
+      }
+
+      return {
+        nextKm: km + remaining,
+        remaining,
+        pct,
+        status,
+        statusLabel
+      };
+    }
+
+    function getPraticaItems(perfil, oleoTipo) {
+      const isSevero = perfil === "severo";
+      const oleoMap = {
+        mineral: { km: isSevero ? 1500 : 1800, label: "Óleo Mineral 20W50 (1.200 ml)" },
+        semi: { km: isSevero ? 2000 : 2300, label: "Óleo Semissintético 20W50 (1.200 ml)" },
+        sintetico: { km: isSevero ? 2500 : 2800, label: "Óleo 100% Sintético 20W50 (1.200 ml)" }
+      };
+      const oleoCfg = oleoMap[oleoTipo] || oleoMap.mineral;
+
+      return [
+        {
+          cycleTag: `Troca a cada ${fmtKm(oleoCfg.km)}`,
+          title: `🛢️ ${oleoCfg.label}`,
+          desc: "Volume de 1,2 L (SAE 20W50 API SL / JASO MA). Confira o nível na vareta a cada 1.000 km e complete se necessário.",
+          interval: oleoCfg.km,
+          dept: "oleos",
+          deptLabel: "Ver Óleos 20W50 no catálogo"
+        },
+        {
+          cycleTag: `A cada ${isSevero ? "400 km" : "500 km"}`,
+          title: "⛓️ Lubrificação & Ajuste da Corrente",
+          desc: "Limpar, lubrificar e ajustar a folga da corrente para 20–30 mm (evita desgaste prematuro do pinhão e da coroa).",
+          interval: isSevero ? 400 : 500,
+          dept: "tracao",
+          deptLabel: "Ver Kit Tração & Guias"
+        },
+        {
+          cycleTag: `Troca a cada ${isSevero ? "6.000 km" : "8.000 km"}`,
+          title: "🌬️ Elemento do Filtro de Ar",
+          desc: "Limpeza preventiva a cada 3.000 km e substituição completa conforme poeira e uso urbano/terra.",
+          interval: isSevero ? 6000 : 8000,
+          dept: "motor",
+          deptLabel: "Ver Filtro de Ar Original"
+        },
+        {
+          cycleTag: `Estimativa: ${isSevero ? "7.500 km" : "11.000 km"}`,
+          title: "🛑 Pastilhas de Freio (Dianteira & Traseira)",
+          desc: "Inspeção visual a cada 3.000 km (limite mínimo de 1,7 mm). Na traseira também serve a pastilha da CB 300R sem ABS.",
+          interval: isSevero ? 7500 : 11000,
+          dept: "freios",
+          deptLabel: "Ver Pastilhas & Discos"
+        },
+        {
+          cycleTag: `A cada ${isSevero ? "8.000 km" : "10.000 km"}`,
+          title: "⚡ Vela NGK DR8EA & Regulagem de Válvulas",
+          desc: "Troca preventiva da vela (folga 0,6–0,7 mm) e conferência da folga de válvulas (0,06–0,08 mm admissão e escape).",
+          interval: isSevero ? 8000 : 10000,
+          dept: "motor",
+          deptLabel: "Ver Vela NGK & Peças Motor"
+        },
+        {
+          cycleTag: `Estimativa: ${isSevero ? "13.000 km" : "17.000 km"}`,
+          title: "⚙️ Kit Relação Completo (16/50 — Passo 428H)",
+          desc: "Avaliar desgaste dos dentes e esticamento da corrente. Corrente com retentor (O-ring) dura bem mais no uso diário.",
+          interval: isSevero ? 13000 : 17000,
+          dept: "tracao",
+          deptLabel: "Ver Kits Relação & Pinhão 17Z"
+        },
+        {
+          cycleTag: `Estimativa: ${isSevero ? "15.000 km" : "20.000 km"}`,
+          title: "🛞 Pneus (90/90-19 Diant. / 110/90-17 Tras.)",
+          desc: "Calibragem semanal: 22/26 PSI (só piloto) ou 26/30 PSI (com garupa). Trocar ao atingir a marca TWI do sulco.",
+          interval: isSevero ? 15000 : 20000,
+          dept: "freios",
+          deptLabel: "Ver Pneus & Vacina Antifuro"
+        },
+        {
+          cycleTag: `A cada ${isSevero ? "16.000 km" : "20.000 km"}`,
+          title: "🔩 Fluido da Bengala & Retentores",
+          desc: "Troca do óleo da suspensão dianteira (171 ml de Fork Oil por bengala) e inspeção dos retentores e sanfonas.",
+          interval: isSevero ? 16000 : 20000,
+          dept: "suspensao",
+          deptLabel: "Ver Retentores & Suspensão"
+        },
+        {
+          cycleTag: `A cada ${isSevero ? "18.000 km" : "24.000 km"}`,
+          title: "🧭 Caixa de Direção, Balança & Rolamentos",
+          desc: "Lubrificação/troca da caixa de direção (upgrade cônico Bros 150), buchas da balança e rolamentos de roda (6301 / 6302).",
+          interval: isSevero ? 18000 : 24000,
+          dept: "suspensao",
+          deptLabel: "Ver Caixa Direção & Buchas"
+        },
+        {
+          cycleTag: `A cada ${isSevero ? "25.000 km" : "32.000 km"}`,
+          title: "💉 Limpeza TBI, Bico Injetor & Atuador IACV (EFI)",
+          desc: "Limpeza preventiva do corpo de borboleta (TBI), bico injetor e atuador de marcha lenta para manter partida e consumo ideais.",
+          interval: isSevero ? 25000 : 32000,
+          dept: "eletrica",
+          deptLabel: "Ver Sensores EFI & Bico"
+        }
+      ];
+    }
+
+    function getManualItems() {
+      return [
+        {
+          cycleTag: "Ciclo Manual: 500 km (ou semanal)",
+          title: "⛓️ Corrente de Transmissão (Verificar, Ajustar e Lubrificar)",
+          desc: "Inspecionar tensão e lubrificação a cada 500 km ou semanalmente. Manter folga livre entre 20 e 30 mm.",
+          interval: 500,
+          dept: "tracao",
+          deptLabel: "Ver Kit Tração & Guias"
+        },
+        {
+          cycleTag: "Ciclo Manual: 1.000 km (Obrigatório)",
+          title: "🛢️ Troca de Óleo do Motor (1.200 ml — SAE 20W50)",
+          desc: "Manual Shineray (Seção 7.3): substituir o óleo SAE 20W50 API SL / JASO MA a cada 1.000 km rodados, independente das revisões.",
+          interval: 1000,
+          dept: "oleos",
+          deptLabel: "Ver Óleos 20W50 no catálogo"
+        },
+        {
+          cycleTag: "Ciclo Manual: 1.000 km (Inspeção / Ajuste)",
+          title: "🔧 Folga de Válvulas, Direção & Calibragem de Pneus",
+          desc: "Verificar e ajustar folga das válvulas (0,06–0,08 mm admissão/escape), checar caixa de direção e calibrar pneus (22/26 ou 26/30 PSI).",
+          interval: 1000,
+          dept: "motor",
+          deptLabel: "Ver Peças de Motor & Cabeçote"
+        },
+        {
+          cycleTag: "Ciclo Manual: 3.000 km (Revisão 3k)",
+          title: "🧹 Filtro Centrífugo, Filtro de Ar (Limpeza), Vela & Freios",
+          desc: "Verificar/limpar filtro centrífugo, limpar elemento do filtro de ar, verificar vela (NGK DR8EA), pastilhas (mín. 1,7 mm) e nível do fluido DOT3/DOT4.",
+          interval: 3000,
+          dept: "freios",
+          deptLabel: "Ver Freios & Filtro de Ar"
+        },
+        {
+          cycleTag: "Ciclo Manual: 6.000 km (Revisão 6k)",
+          title: "🌬️ Troca do Filtro de Ar, Rolamentos de Roda & Reapertos",
+          desc: "Substituir o elemento do filtro de ar, verificar rolamentos/cubos/alinhamento das rodas e conferir torque de porcas, parafusos e fixações.",
+          interval: 6000,
+          dept: "motor",
+          deptLabel: "Ver Filtro de Ar & Rolamentos"
+        },
+        {
+          cycleTag: "Ciclo Manual: 9.000 km (Revisão 9k)",
+          title: "⚡ Troca de Vela, Fluido da Bengala, TBI & Lubrificação Geral",
+          desc: "Substituir vela de ignição (NGK DR8EA), trocar fluido da suspensão dianteira (171 ml/lado), ajustar TBI/EFI e lubrificar caixa de direção e balança.",
+          interval: 9000,
+          dept: "suspensao",
+          deptLabel: "Ver Suspensão, Vela & TBI"
+        }
+      ];
+    }
+
+    function renderCalculator() {
+      const rawKm = parseInt(document.getElementById("kmAtual").value, 10);
+      const km = Number.isFinite(rawKm) && rawKm >= 0 ? rawKm : 0;
+      const isManual = calcMode === "manual";
+
+      document.getElementById("fieldPerfilUso").style.display = isManual ? "none" : "flex";
+      document.getElementById("fieldTipoOleo").style.display = isManual ? "none" : "flex";
+      const manualBanner = document.getElementById("avisoManual");
+      if (isManual) {
+        manualBanner.classList.add("visible");
+      } else {
+        manualBanner.classList.remove("visible");
+      }
+
+      const items = isManual
+        ? getManualItems()
+        : getPraticaItems(
+            document.getElementById("perfilUso").value,
+            document.getElementById("tipoOleo").value
+          );
+
+      const enriched = items.map(item => ({
+        ...item,
+        metrics: calcCycleMetrics(km, item.interval)
+      }));
+
+      const urgentCount = enriched.filter(i => i.metrics.status === "urgent").length;
+      const soonCount = enriched.filter(i => i.metrics.status === "soon").length;
+      const nearest = [...enriched].sort((a, b) => a.metrics.remaining - b.metrics.remaining)[0];
+
+      document.getElementById("calcSummaryBar").innerHTML = `
+        <div class="summary-card">
+          <div class="summary-label">Odômetro Informado</div>
+          <div class="summary-val">${fmtKm(km)}</div>
+          <div class="summary-sub">${isManual ? "Plano Oficial Shineray (Seção 7.3)" : "Estimativa Prática de Uso"}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Próximo Alerta Mais Perto</div>
+          <div class="summary-val brand">${nearest ? (nearest.metrics.remaining === 0 ? "Agora!" : "Faltam " + fmtKm(nearest.metrics.remaining)) : "-"}</div>
+          <div class="summary-sub">${nearest ? nearest.title.replace(/^[^\wÀ-ú]+\s*/, "") : ""}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Status dos Itens</div>
+          <div class="summary-val ${urgentCount > 0 ? "brand" : "green"}">${urgentCount} urgente(s) • ${soonCount} em breve</div>
+          <div class="summary-sub">De ${enriched.length} verificações monitoradas</div>
+        </div>
+      `;
+
+      document.getElementById("calcResultsGrid").innerHTML = enriched.map(item => {
+        const m = item.metrics;
+        const remainingText = m.remaining === 0
+          ? "⚡ Na janela agora!"
+          : `Faltam ${fmtKm(m.remaining)}`;
+        return `
+          <article class="rev-card status-${m.status}">
+            <div class="rev-top">
+              <span class="rev-cycle">${item.cycleTag}</span>
+              <span class="rev-status-badge ${m.status}">${m.statusLabel}</span>
+            </div>
+            <h3 class="rev-title">${item.title}</h3>
+            <p class="rev-desc">${item.desc}</p>
+            <div class="rev-metrics">
+              <div class="rev-metrics-row">
+                <span>Próxima: ${fmtKm(m.nextKm)}</span>
+                <span style="color:${m.status === "urgent" ? "var(--brand)" : "var(--text)"};">${remainingText}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${m.status}" style="width: ${m.pct}%;"></div>
+              </div>
+            </div>
+            <button type="button" class="rev-part-btn" onclick="goToDeptFromCalc('${item.dept}')">
+              🛒 ${item.deptLabel} →
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       const q = searchTerm.trim().toLowerCase();
 
       const filtered = PRODUCTS.filter(p => {
-        if (activeDept !== "all" && p.cat !== activeDept) return false;
+        if (activeDept !== "all" && activeDept !== "revisao" && p.cat !== activeDept) return false;
         const { isAdapt, isStar } = getTags(p);
         if (activeFilter === "star" && !isStar) return false;
         if (activeFilter === "plug" && isAdapt) return false;
@@ -1346,6 +2074,31 @@
       btn.textContent = clamped ? "Ler detalhes completos ▾" : "Recolher detalhes ▴";
     };
 
+    // Calculator tab listeners
+    document.querySelectorAll(".calc-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".calc-mode-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        calcMode = btn.dataset.calcMode;
+        renderCalculator();
+      });
+    });
+
+    document.getElementById("kmAtual").addEventListener("input", renderCalculator);
+    document.getElementById("perfilUso").addEventListener("change", renderCalculator);
+    document.getElementById("tipoOleo").addEventListener("change", renderCalculator);
+
+    document.querySelectorAll(".km-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("kmAtual").value = chip.dataset.km;
+        renderCalculator();
+      });
+    });
+
     document.getElementById("quickFilters").querySelectorAll(".q-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".q-pill").forEach(b => b.classList.remove("active"));
@@ -1360,6 +2113,12 @@
     searchInput.addEventListener("input", () => {
       searchTerm = searchInput.value;
       clearBtn.style.display = searchTerm ? "block" : "none";
+      if (activeDept === "revisao" && searchTerm.trim().length > 0) {
+        activeDept = "all";
+        renderDepts();
+        updateViewMode();
+        return;
+      }
       renderProducts();
     });
     clearBtn.addEventListener("click", () => {
@@ -1370,8 +2129,7 @@
     });
 
     renderDepts();
-    renderGuide();
-    renderProducts();
+    updateViewMode();
   </script>
 </body>
 </html>
