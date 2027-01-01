@@ -498,6 +498,34 @@
       color: var(--brand);
       background: var(--brand-light);
     }
+    .calc-toolbar-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .btn-reset-logs {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn-reset-logs:hover {
+      border-color: #fca5a5;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
 
     .manual-banner {
       display: none;
@@ -623,6 +651,24 @@
       line-height: 1.45;
       flex: 1;
     }
+    .rev-last-done {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .rev-last-done.future-warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
     .rev-metrics {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -653,6 +699,102 @@
     .progress-fill.urgent { background: #dc2626; }
     .progress-fill.soon { background: #f59e0b; }
     .progress-fill.ok { background: #16a34a; }
+
+    .rev-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .rev-ok-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid #16a34a;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+    }
+    .rev-ok-btn:hover {
+      background: #15803d;
+      border-color: #15803d;
+    }
+    .rev-ok-btn:active { transform: scale(0.99); }
+    .rev-ok-btn.subtle {
+      background: #f0fdf4;
+      color: #166534;
+      border-color: #86efac;
+      font-weight: 700;
+    }
+    .rev-ok-btn.subtle:hover {
+      background: #dcfce7;
+    }
+    .rev-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .rev-mini-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+    .rev-mini-btn.danger:hover {
+      border-color: #fca5a5;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+    .rev-edit-box {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 9px;
+    }
+    .rev-edit-box.open {
+      display: flex;
+    }
+    .rev-edit-box input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .rev-edit-save {
+      padding: 7px 11px;
+      border-radius: 7px;
+      border: none;
+      background: #111827;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rev-edit-save:hover {
+      background: var(--brand);
+    }
 
     .rev-part-btn {
       display: inline-flex;
@@ -983,7 +1125,7 @@
         <div class="calc-header-top">
           <div>
             <h2>🧮 Calculadora de Revisão & Manutenção — SHI 175ss / EFI</h2>
-            <p>Alterne entre a <strong>Recomendação Prática de Uso</strong> (oficina / dia a dia) e a <strong>Recomendação Oficial do Manual</strong> (garantia de fábrica) usando a quilometragem atual da sua moto.</p>
+            <p>Alterne entre a <strong>Recomendação Prática de Uso</strong> (oficina / dia a dia) e a <strong>Recomendação Oficial do Manual</strong> (garantia de fábrica) e dê <strong>OK</strong> nos itens que você já trocou para recalcular automaticamente.</p>
           </div>
         </div>
 
@@ -1033,6 +1175,11 @@
           <button type="button" class="km-chip" data-km="55000">55.000 km</button>
         </div>
 
+        <div class="calc-toolbar-footer">
+          <span>💾 Seus <strong>OKs de troca</strong> e o <strong>km atual</strong> ficam salvos automaticamente neste navegador.</span>
+          <button type="button" class="btn-reset-logs" id="btnResetLogs" onclick="resetAllMaintenanceLogs()" style="display:none;">🗑️ Limpar OKs salvos</button>
+        </div>
+
         <div class="manual-banner" id="avisoManual">
           <strong>📘 Padrão Oficial Shineray SHI 175 EFI (Manual do Proprietário — Seção 7.3):</strong><br/>
           • <strong>1ª Revisão Obrigatória (Garantia):</strong> <strong>1.000 km (± 100 km) ou 90 dias (± 10 dias)</strong>, o que ocorrer primeiro.<br/>
@@ -1071,7 +1218,7 @@
 
   <script>
     // Versão automática para evitar cache antigo de imagens
-    const ASSET_VER = "202612311443";
+    const ASSET_VER = "202701011245";
     document.getElementById("heroBannerImg").src = "banner-shi175.jpg?v=" + ASSET_VER;
 
     const DEPARTMENTS = [
@@ -1653,12 +1800,107 @@
       ]}
     ];
 
+    const LOGS_STORAGE_KEY = "shi175_manutencao_logs_v1";
+    const PREFS_STORAGE_KEY = "shi175_calc_prefs_v1";
+
     let activeDept = "all";
     let activeFilter = "all";
     let searchTerm = "";
     let calcMode = "pratica"; // "pratica" | "manual"
 
     const deptMap = Object.fromEntries(DEPARTMENTS.map(d => [d.id, d]));
+
+    function loadMaintenanceLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveMaintenanceLogs(logs) {
+      try {
+        localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs));
+      } catch (e) {}
+    }
+
+    function loadCalcPrefs() {
+      try {
+        return JSON.parse(localStorage.getItem(PREFS_STORAGE_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCalcPrefs() {
+      try {
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({
+          km: parseInt(document.getElementById("kmAtual").value, 10) || 0,
+          perfil: document.getElementById("perfilUso").value,
+          oleo: document.getElementById("tipoOleo").value,
+          mode: calcMode
+        }));
+      } catch (e) {}
+    }
+
+    function formatTodayBR() {
+      try {
+        return new Date().toLocaleDateString("pt-BR");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    window.confirmMaintenanceItem = function(itemId, customKm) {
+      const currentKm = parseInt(document.getElementById("kmAtual").value, 10);
+      const kmToSave = Number.isFinite(customKm) && customKm >= 0
+        ? customKm
+        : (Number.isFinite(currentKm) && currentKm >= 0 ? currentKm : 0);
+      const logs = loadMaintenanceLogs();
+      logs[itemId] = {
+        km: kmToSave,
+        date: formatTodayBR()
+      };
+      saveMaintenanceLogs(logs);
+      renderCalculator();
+    };
+
+    window.undoMaintenanceItem = function(itemId) {
+      const logs = loadMaintenanceLogs();
+      delete logs[itemId];
+      saveMaintenanceLogs(logs);
+      renderCalculator();
+    };
+
+    window.toggleEditLogBox = function(itemId) {
+      const box = document.getElementById("edit-box-" + itemId);
+      if (!box) return;
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) {
+        const inp = document.getElementById("edit-inp-" + itemId);
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+      }
+    };
+
+    window.saveEditedLog = function(itemId) {
+      const inp = document.getElementById("edit-inp-" + itemId);
+      if (!inp) return;
+      const val = parseInt(inp.value, 10);
+      if (!Number.isFinite(val) || val < 0) return;
+      window.confirmMaintenanceItem(itemId, val);
+    };
+
+    window.resetAllMaintenanceLogs = function() {
+      const logs = loadMaintenanceLogs();
+      if (!Object.keys(logs).length) return;
+      if (confirm("Deseja limpar todos os registros de trocas/OKs salvos neste aparelho?")) {
+        saveMaintenanceLogs({});
+        renderCalculator();
+      }
+    };
 
     function getTags(p) {
       const text = (p.title + " " + p.desc).toLowerCase();
@@ -1733,26 +1975,80 @@
       return Math.round(num).toLocaleString("pt-BR") + " km";
     }
 
-    function calcCycleMetrics(km, interval) {
+    function calcCycleMetrics(km, interval, logEntry) {
+      const hasValidLog = logEntry && Number.isFinite(logEntry.km) && km >= logEntry.km;
+      const futureLogWarning = logEntry && Number.isFinite(logEntry.km) && km < logEntry.km;
+
+      if (hasValidLog) {
+        const lastKm = logEntry.km;
+        const kmRodadosDesde = km - lastKm;
+        const nextKm = lastKm + interval;
+        const remaining = nextKm - km;
+        const pct = Math.min(100, Math.max(0, Math.round((kmRodadosDesde / interval) * 100)));
+        const urgentThreshold = Math.max(120, Math.round(interval * 0.15));
+        const soonThreshold = Math.max(250, Math.round(interval * 0.30));
+
+        let status = "ok";
+        let statusLabel = "🟢 Em dia (OK dado)";
+        let overdueKm = 0;
+
+        if (remaining <= 0) {
+          status = "urgent";
+          overdueKm = Math.abs(remaining);
+          statusLabel = overdueKm === 0 ? "🔴 Na janela agora" : `🔴 Venceu há ${fmtKm(overdueKm)}`;
+        } else if (remaining <= urgentThreshold) {
+          status = "urgent";
+          statusLabel = "🔴 Atenção / Troca próxima";
+        } else if (remaining <= soonThreshold) {
+          status = "soon";
+          statusLabel = "🟡 Programar em breve";
+        }
+
+        return {
+          nextKm,
+          remaining: Math.max(0, remaining),
+          overdueKm,
+          pct,
+          status,
+          statusLabel,
+          hasValidLog: true,
+          futureLogWarning: false,
+          lastKm,
+          lastDate: logEntry.date || ""
+        };
+      }
+
       if (km <= 0) {
         return {
           nextKm: interval,
           remaining: interval,
+          overdueKm: 0,
           pct: 0,
           status: "ok",
-          statusLabel: "🟢 Em dia"
+          statusLabel: "🟢 Em dia",
+          hasValidLog: false,
+          futureLogWarning,
+          lastKm: futureLogWarning ? logEntry.km : null,
+          lastDate: futureLogWarning ? (logEntry.date || "") : ""
         };
       }
+
       const remMod = km % interval;
       if (remMod === 0) {
         return {
           nextKm: km,
           remaining: 0,
+          overdueKm: 0,
           pct: 100,
           status: "urgent",
-          statusLabel: "🔴 Na janela agora"
+          statusLabel: "🔴 Na janela agora",
+          hasValidLog: false,
+          futureLogWarning,
+          lastKm: futureLogWarning ? logEntry.km : null,
+          lastDate: futureLogWarning ? (logEntry.date || "") : ""
         };
       }
+
       const remaining = interval - remMod;
       const pct = Math.min(100, Math.round((remMod / interval) * 100));
       const urgentThreshold = Math.max(120, Math.round(interval * 0.15));
@@ -1771,9 +2067,14 @@
       return {
         nextKm: km + remaining,
         remaining,
+        overdueKm: 0,
         pct,
         status,
-        statusLabel
+        statusLabel,
+        hasValidLog: false,
+        futureLogWarning,
+        lastKm: futureLogWarning ? logEntry.km : null,
+        lastDate: futureLogWarning ? (logEntry.date || "") : ""
       };
     }
 
@@ -1788,6 +2089,7 @@
 
       return [
         {
+          id: "oleo",
           cycleTag: `Troca a cada ${fmtKm(oleoCfg.km)}`,
           title: `🛢️ ${oleoCfg.label}`,
           desc: "Volume de 1,2 L (SAE 20W50 API SL / JASO MA). Confira o nível na vareta a cada 1.000 km e complete se necessário.",
@@ -1796,6 +2098,7 @@
           deptLabel: "Ver Óleos 20W50 no catálogo"
         },
         {
+          id: "corrente",
           cycleTag: `A cada ${isSevero ? "400 km" : "500 km"}`,
           title: "⛓️ Lubrificação & Ajuste da Corrente",
           desc: "Limpar, lubrificar e ajustar a folga da corrente para 20–30 mm (evita desgaste prematuro do pinhão e da coroa).",
@@ -1804,6 +2107,7 @@
           deptLabel: "Ver Kit Tração & Guias"
         },
         {
+          id: "filtro_ar",
           cycleTag: `Troca a cada ${isSevero ? "6.000 km" : "8.000 km"}`,
           title: "🌬️ Elemento do Filtro de Ar",
           desc: "Limpeza preventiva a cada 3.000 km e substituição completa conforme poeira e uso urbano/terra.",
@@ -1812,6 +2116,7 @@
           deptLabel: "Ver Filtro de Ar Original"
         },
         {
+          id: "pastilhas",
           cycleTag: `Estimativa: ${isSevero ? "7.500 km" : "11.000 km"}`,
           title: "🛑 Pastilhas de Freio (Dianteira & Traseira)",
           desc: "Inspeção visual a cada 3.000 km (limite mínimo de 1,7 mm). Na traseira também serve a pastilha da CB 300R sem ABS.",
@@ -1820,6 +2125,7 @@
           deptLabel: "Ver Pastilhas & Discos"
         },
         {
+          id: "vela_valvulas",
           cycleTag: `A cada ${isSevero ? "8.000 km" : "10.000 km"}`,
           title: "⚡ Vela NGK DR8EA & Regulagem de Válvulas",
           desc: "Troca preventiva da vela (folga 0,6–0,7 mm) e conferência da folga de válvulas (0,06–0,08 mm admissão e escape).",
@@ -1828,6 +2134,7 @@
           deptLabel: "Ver Vela NGK & Peças Motor"
         },
         {
+          id: "relacao",
           cycleTag: `Estimativa: ${isSevero ? "13.000 km" : "17.000 km"}`,
           title: "⚙️ Kit Relação Completo (16/50 — Passo 428H)",
           desc: "Avaliar desgaste dos dentes e esticamento da corrente. Corrente com retentor (O-ring) dura bem mais no uso diário.",
@@ -1836,6 +2143,7 @@
           deptLabel: "Ver Kits Relação & Pinhão 17Z"
         },
         {
+          id: "pneus",
           cycleTag: `Estimativa: ${isSevero ? "15.000 km" : "20.000 km"}`,
           title: "🛞 Pneus (90/90-19 Diant. / 110/90-17 Tras.)",
           desc: "Calibragem semanal: 22/26 PSI (só piloto) ou 26/30 PSI (com garupa). Trocar ao atingir a marca TWI do sulco.",
@@ -1844,6 +2152,7 @@
           deptLabel: "Ver Pneus & Vacina Antifuro"
         },
         {
+          id: "bengala",
           cycleTag: `A cada ${isSevero ? "16.000 km" : "20.000 km"}`,
           title: "🔩 Fluido da Bengala & Retentores",
           desc: "Troca do óleo da suspensão dianteira (171 ml de Fork Oil por bengala) e inspeção dos retentores e sanfonas.",
@@ -1852,6 +2161,7 @@
           deptLabel: "Ver Retentores & Suspensão"
         },
         {
+          id: "direcao_rolamentos",
           cycleTag: `A cada ${isSevero ? "18.000 km" : "24.000 km"}`,
           title: "🧭 Caixa de Direção, Balança & Rolamentos",
           desc: "Lubrificação/troca da caixa de direção (upgrade cônico Bros 150), buchas da balança e rolamentos de roda (6301 / 6302).",
@@ -1860,6 +2170,7 @@
           deptLabel: "Ver Caixa Direção & Buchas"
         },
         {
+          id: "injecao_tbi",
           cycleTag: `A cada ${isSevero ? "25.000 km" : "32.000 km"}`,
           title: "💉 Limpeza TBI, Bico Injetor & Atuador IACV (EFI)",
           desc: "Limpeza preventiva do corpo de borboleta (TBI), bico injetor e atuador de marcha lenta para manter partida e consumo ideais.",
@@ -1873,6 +2184,7 @@
     function getManualItems() {
       return [
         {
+          id: "corrente",
           cycleTag: "Ciclo Manual: 500 km (ou semanal)",
           title: "⛓️ Corrente de Transmissão (Verificar, Ajustar e Lubrificar)",
           desc: "Inspecionar tensão e lubrificação a cada 500 km ou semanalmente. Manter folga livre entre 20 e 30 mm.",
@@ -1881,6 +2193,7 @@
           deptLabel: "Ver Kit Tração & Guias"
         },
         {
+          id: "oleo",
           cycleTag: "Ciclo Manual: 1.000 km (Obrigatório)",
           title: "🛢️ Troca de Óleo do Motor (1.200 ml — SAE 20W50)",
           desc: "Manual Shineray (Seção 7.3): substituir o óleo SAE 20W50 API SL / JASO MA a cada 1.000 km rodados, independente das revisões.",
@@ -1889,6 +2202,7 @@
           deptLabel: "Ver Óleos 20W50 no catálogo"
         },
         {
+          id: "manual_valvulas_geral",
           cycleTag: "Ciclo Manual: 1.000 km (Inspeção / Ajuste)",
           title: "🔧 Folga de Válvulas, Direção & Calibragem de Pneus",
           desc: "Verificar e ajustar folga das válvulas (0,06–0,08 mm admissão/escape), checar caixa de direção e calibrar pneus (22/26 ou 26/30 PSI).",
@@ -1897,6 +2211,7 @@
           deptLabel: "Ver Peças de Motor & Cabeçote"
         },
         {
+          id: "manual_rev_3k",
           cycleTag: "Ciclo Manual: 3.000 km (Revisão 3k)",
           title: "🧹 Filtro Centrífugo, Filtro de Ar (Limpeza), Vela & Freios",
           desc: "Verificar/limpar filtro centrífugo, limpar elemento do filtro de ar, verificar vela (NGK DR8EA), pastilhas (mín. 1,7 mm) e nível do fluido DOT3/DOT4.",
@@ -1905,6 +2220,7 @@
           deptLabel: "Ver Freios & Filtro de Ar"
         },
         {
+          id: "manual_rev_6k",
           cycleTag: "Ciclo Manual: 6.000 km (Revisão 6k)",
           title: "🌬️ Troca do Filtro de Ar, Rolamentos de Roda & Reapertos",
           desc: "Substituir o elemento do filtro de ar, verificar rolamentos/cubos/alinhamento das rodas e conferir torque de porcas, parafusos e fixações.",
@@ -1913,6 +2229,7 @@
           deptLabel: "Ver Filtro de Ar & Rolamentos"
         },
         {
+          id: "manual_rev_9k",
           cycleTag: "Ciclo Manual: 9.000 km (Revisão 9k)",
           title: "⚡ Troca de Vela, Fluido da Bengala, TBI & Lubrificação Geral",
           desc: "Substituir vela de ignição (NGK DR8EA), trocar fluido da suspensão dianteira (171 ml/lado), ajustar TBI/EFI e lubrificar caixa de direção e balança.",
@@ -1927,6 +2244,15 @@
       const rawKm = parseInt(document.getElementById("kmAtual").value, 10);
       const km = Number.isFinite(rawKm) && rawKm >= 0 ? rawKm : 0;
       const isManual = calcMode === "manual";
+      const logs = loadMaintenanceLogs();
+      const totalSavedLogs = Object.keys(logs).length;
+
+      saveCalcPrefs();
+
+      const resetBtn = document.getElementById("btnResetLogs");
+      if (resetBtn) {
+        resetBtn.style.display = totalSavedLogs > 0 ? "inline-flex" : "none";
+      }
 
       document.getElementById("fieldPerfilUso").style.display = isManual ? "none" : "flex";
       document.getElementById("fieldTipoOleo").style.display = isManual ? "none" : "flex";
@@ -1946,11 +2272,12 @@
 
       const enriched = items.map(item => ({
         ...item,
-        metrics: calcCycleMetrics(km, item.interval)
+        metrics: calcCycleMetrics(km, item.interval, logs[item.id])
       }));
 
       const urgentCount = enriched.filter(i => i.metrics.status === "urgent").length;
       const soonCount = enriched.filter(i => i.metrics.status === "soon").length;
+      const confirmedCount = enriched.filter(i => i.metrics.hasValidLog).length;
       const nearest = [...enriched].sort((a, b) => a.metrics.remaining - b.metrics.remaining)[0];
 
       document.getElementById("calcSummaryBar").innerHTML = `
@@ -1967,15 +2294,36 @@
         <div class="summary-card">
           <div class="summary-label">Status dos Itens</div>
           <div class="summary-val ${urgentCount > 0 ? "brand" : "green"}">${urgentCount} urgente(s) • ${soonCount} em breve</div>
-          <div class="summary-sub">De ${enriched.length} verificações monitoradas</div>
+          <div class="summary-sub">${confirmedCount} item(ns) com OK registrado</div>
         </div>
       `;
 
       document.getElementById("calcResultsGrid").innerHTML = enriched.map(item => {
         const m = item.metrics;
-        const remainingText = m.remaining === 0
-          ? "⚡ Na janela agora!"
-          : `Faltam ${fmtKm(m.remaining)}`;
+        const remainingText = m.overdueKm > 0
+          ? `⚠️ Passou ${fmtKm(m.overdueKm)}`
+          : (m.remaining === 0 ? "⚡ Na janela agora!" : `Faltam ${fmtKm(m.remaining)}`);
+
+        const lastDoneHtml = m.hasValidLog
+          ? `<div class="rev-last-done">
+               <span>✅ Último OK: <strong>${fmtKm(m.lastKm)}</strong>${m.lastDate ? ` (${m.lastDate})` : ""}</span>
+               <span>Rodou ${fmtKm(km - m.lastKm)}</span>
+             </div>`
+          : (m.futureLogWarning
+              ? `<div class="rev-last-done future-warn">
+                   <span>ℹ️ OK salvo em ${fmtKm(m.lastKm)} (acima do km atual)</span>
+                 </div>`
+              : "");
+
+        const isDue = m.status === "urgent" || m.status === "soon";
+        const okBtnLabel = isDue
+          ? `✅ Já troquei / Dar OK (${fmtKm(km)})`
+          : (m.hasValidLog
+              ? `✅ Registrar nova troca (${fmtKm(km)})`
+              : `✅ Marcar feito agora (${fmtKm(km)})`);
+
+        const defaultEditKm = m.lastKm !== null ? m.lastKm : km;
+
         return `
           <article class="rev-card status-${m.status}">
             <div class="rev-top">
@@ -1984,6 +2332,7 @@
             </div>
             <h3 class="rev-title">${item.title}</h3>
             <p class="rev-desc">${item.desc}</p>
+            ${lastDoneHtml}
             <div class="rev-metrics">
               <div class="rev-metrics-row">
                 <span>Próxima: ${fmtKm(m.nextKm)}</span>
@@ -1992,6 +2341,23 @@
               <div class="progress-track">
                 <div class="progress-fill ${m.status}" style="width: ${m.pct}%;"></div>
               </div>
+            </div>
+            <div class="rev-actions-row">
+              <button type="button" class="rev-ok-btn ${isDue ? "" : "subtle"}" onclick="confirmMaintenanceItem('${item.id}')">
+                ${okBtnLabel}
+              </button>
+              <button type="button" class="rev-mini-btn" title="Informar outra quilometragem de troca" onclick="toggleEditLogBox('${item.id}')">
+                ✏️ Km
+              </button>
+              ${(m.hasValidLog || m.futureLogWarning) ? `
+                <button type="button" class="rev-mini-btn danger" title="Desfazer confirmação" onclick="undoMaintenanceItem('${item.id}')">
+                  ↩️ Desfazer
+                </button>
+              ` : ""}
+            </div>
+            <div class="rev-edit-box" id="edit-box-${item.id}">
+              <input type="number" id="edit-inp-${item.id}" value="${defaultEditKm}" min="0" step="100" placeholder="Km da troca" />
+              <button type="button" class="rev-edit-save" onclick="saveEditedLog('${item.id}')">Salvar OK</button>
             </div>
             <button type="button" class="rev-part-btn" onclick="goToDeptFromCalc('${item.dept}')">
               🛒 ${item.deptLabel} →
@@ -2073,6 +2439,28 @@
       const clamped = el.classList.toggle("clamped");
       btn.textContent = clamped ? "Ler detalhes completos ▾" : "Recolher detalhes ▴";
     };
+
+    // Restore saved calculator preferences (if any)
+    (function initCalcPrefs() {
+      const prefs = loadCalcPrefs();
+      if (Number.isFinite(prefs.km) && prefs.km >= 0) {
+        document.getElementById("kmAtual").value = prefs.km;
+      }
+      if (prefs.perfil === "severo" || prefs.perfil === "moderado") {
+        document.getElementById("perfilUso").value = prefs.perfil;
+      }
+      if (prefs.oleo === "mineral" || prefs.oleo === "semi" || prefs.oleo === "sintetico") {
+        document.getElementById("tipoOleo").value = prefs.oleo;
+      }
+      if (prefs.mode === "pratica" || prefs.mode === "manual") {
+        calcMode = prefs.mode;
+        document.querySelectorAll(".calc-mode-btn").forEach(b => {
+          const isMatch = b.dataset.calcMode === calcMode;
+          b.classList.toggle("active", isMatch);
+          b.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+      }
+    })();
 
     // Calculator tab listeners
     document.querySelectorAll(".calc-mode-btn").forEach(btn => {
