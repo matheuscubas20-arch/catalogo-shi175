@@ -182,9 +182,10 @@
     }
 
     .search-box {
-      flex: 1 1 320px;
-      max-width: 540px;
+      flex: 1 1 340px;
+      max-width: 560px;
       position: relative;
+      z-index: 120;
     }
     .search-icon {
       position: absolute;
@@ -195,12 +196,16 @@
       pointer-events: none;
       display: flex;
       align-items: center;
+      transition: color .2s;
+    }
+    .search-box:focus-within .search-icon {
+      color: var(--brand-accent);
     }
     .search-box input {
       width: 100%;
-      padding: 10px 38px 10px 38px;
+      padding: 10px 76px 10px 38px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--input-bg);
       color: #fff;
       font-size: 13.5px;
@@ -213,25 +218,269 @@
       background: #0f172a;
       box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
     }
+    .search-kbd {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+      font-family: inherit;
+    }
+    .search-box:focus-within .search-kbd {
+      display: none;
+    }
     .search-clear {
       position: absolute;
       right: 9px;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border: none;
-      color: #e2e8f0;
-      width: 22px;
-      height: 22px;
+      color: #f8fafc;
+      width: 23px;
+      height: 23px;
       border-radius: 50%;
       font-size: 12px;
       cursor: pointer;
       display: none;
       align-items: center;
       justify-content: center;
-      transition: background .15s;
+      transition: background .15s, transform .15s;
     }
-    .search-clear:hover { background: rgba(255, 255, 255, 0.22); }
+    .search-clear:hover {
+      background: rgba(239, 68, 68, 0.75);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    /* Autocomplete / Sugestões Inteligentes */
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      max-height: 430px;
+      z-index: 150;
+      color: var(--text);
+    }
+    .search-dropdown.open {
+      display: flex;
+    }
+    .search-dd-section {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-dd-section:last-child {
+      border-bottom: none;
+    }
+    .search-dd-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-dd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .search-dd-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .search-dd-chip:hover,
+    .search-dd-chip.active {
+      background: var(--brand-light);
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
+    }
+    .search-dd-list {
+      overflow-y: auto;
+      max-height: 310px;
+      display: flex;
+      flex-direction: column;
+    }
+    .search-dd-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      color: var(--text);
+      width: 100%;
+      transition: background .12s;
+    }
+    .search-dd-item:last-child {
+      border-bottom: none;
+    }
+    .search-dd-item:hover,
+    .search-dd-item.is-active {
+      background: var(--brand-light);
+    }
+    .search-dd-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 18px;
+    }
+    .search-dd-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+    }
+    .search-dd-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .search-dd-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-dd-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-dd-footer {
+      padding: 9px 13px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-accent);
+      cursor: pointer;
+    }
+    .search-dd-footer:hover {
+      background: var(--brand-light);
+    }
+
+    /* Barra de Status da Busca Ativa no Catálogo */
+    .active-search-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--brand-border);
+      border-left: 4px solid var(--brand-accent);
+      border-radius: 13px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .active-search-bar.visible {
+      display: flex;
+    }
+    .active-search-text {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .active-search-term {
+      background: var(--brand-light);
+      color: var(--brand-accent);
+      border: 1px solid var(--brand-border);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+    .active-search-reset {
+      background: var(--brand-grad);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: filter .15s;
+    }
+    .active-search-reset:hover {
+      filter: brightness(1.08);
+    }
+    mark.search-hl {
+      background: rgba(249, 115, 22, 0.26);
+      color: inherit;
+      font-weight: 800;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+    .empty-search-card {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      padding: 32px 20px;
+      border-radius: 18px;
+      text-align: center;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty-search-card h3 {
+      font-size: 17px;
+      color: var(--text);
+    }
+    .empty-search-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 4px;
+    }
 
     .social-links {
       display: flex;
@@ -1808,12 +2057,14 @@
         </div>
       </div>
 
-      <div class="search-box">
+      <div class="search-box" id="searchBox">
         <span class="search-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </span>
-        <input type="text" id="searchInput" placeholder="Buscar peça ou moto compatível (ex: Bros 160, PCX, óleo, farol)..." />
-        <button class="search-clear" id="clearSearch" title="Limpar busca">✕</button>
+        <input type="text" id="searchInput" autocomplete="off" spellcheck="false" aria-label="Buscar peça ou moto compatível" placeholder="Buscar peça ou moto (ex: Bros 160, PCX, óleo, farol, relacao)..." />
+        <kbd class="search-kbd" id="searchKbd">/</kbd>
+        <button type="button" class="search-clear" id="clearSearch" title="Limpar busca (Esc)">✕</button>
+        <div class="search-dropdown" id="searchDropdown" role="listbox"></div>
       </div>
 
       <div class="social-links">
@@ -1884,6 +2135,12 @@
         </button>
         <div class="result-count" id="resultCount">Carregando peças...</div>
       </div>
+    </div>
+
+    <!-- ACTIVE SEARCH FEEDBACK BAR -->
+    <div class="active-search-bar" id="activeSearchBar">
+      <div class="active-search-text" id="activeSearchText"></div>
+      <button type="button" class="active-search-reset" onclick="clearSearchAndReset()">✕ Limpar busca</button>
     </div>
 
     <!-- TECHNICAL GUIDE BOX (ONLY SHOWN IN SPECIFIC DEPARTMENTS) -->
@@ -2754,6 +3011,136 @@
       }
     };
 
+    /* ============================================================
+       MOTOR DE BUSCA INTELIGENTE (SEM ACENTOS, SINÔNIMOS & RELEVÂNCIA)
+       ============================================================ */
+    const SEARCH_SYNONYMS = {
+      "relacao": ["tracao", "coroa", "pinhao", "corrente"],
+      "tracao": ["relacao", "coroa", "pinhao", "corrente"],
+      "oleo": ["lubrificante", "20w50", "motul", "mobil", "shell"],
+      "20w50": ["oleo", "motul", "mobil", "shell"],
+      "luz": ["farol", "led", "lampada", "lanterna", "pisca", "seta"],
+      "farol": ["bloco optico", "h4", "led", "lampada"],
+      "pisca": ["seta", "interruptor", "chave de luz"],
+      "seta": ["pisca", "interruptor"],
+      "arranque": ["motor de partida", "rele de partida"],
+      "partida": ["motor de partida", "rele de partida", "arranque"],
+      "injeção": ["efi", "bico injetor", "sonda", "map", "iacv"],
+      "injecao": ["efi", "bico injetor", "sonda", "map", "iacv"],
+      "bengala": ["retentor", "sanfona", "suspensao"],
+      "bau": ["bauleto", "top case", "suporte", "extensor"],
+      "bauleto": ["bau", "top case"],
+      "bros": ["bros 160", "bros 150", "nxr"],
+      "hornet": ["cb 300r"],
+      "twister": ["cb 250f", "cbx 250"],
+      "strada": ["cbx 200"],
+      "bucha": ["buchas", "coroa", "cubo", "balanca"],
+      "cubo": ["bros 160", "6 prisioneiros", "rolamento", "b15-86d"],
+      "disco": ["freio", "pastilha", "pcx"],
+      "pastilha": ["freio", "cb 300r", "diafrag"]
+    };
+
+    const POPULAR_SEARCHES = [
+      "Bros 160",
+      "Óleo 20W50",
+      "Kit Relação",
+      "Pastilha Freio",
+      "Farol H4",
+      "PCX 150",
+      "Pinhão 17",
+      "Embreagem",
+      "Retrovisor",
+      "Protetor Carenagem"
+    ];
+
+    function normalizeSearchText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function expandQueryTokens(rawQuery) {
+      const norm = normalizeSearchText(rawQuery);
+      if (!norm) return [];
+      const baseTokens = norm.split(" ").filter(Boolean);
+      return baseTokens.map(tok => {
+        const syns = SEARCH_SYNONYMS[tok] || [];
+        return [tok, ...syns.map(normalizeSearchText)];
+      });
+    }
+
+    function scoreProductMatch(p, rawQuery) {
+      const normQuery = normalizeSearchText(rawQuery);
+      if (!normQuery) return 1;
+
+      const normTitle = normalizeSearchText(p.title);
+      const normDesc = normalizeSearchText(p.desc);
+      const normDept = normalizeSearchText(deptMap[p.cat]?.name || "");
+      const normLinks = normalizeSearchText(p.links.map(l => l.label).join(" "));
+      const fullHay = `${normTitle} ${normDesc} ${normDept} ${normLinks}`;
+
+      const tokenGroups = expandQueryTokens(rawQuery);
+      if (!tokenGroups.length) return 1;
+
+      // Todos os termos (ou seus sinônimos) precisam bater
+      for (let i = 0; i < tokenGroups.length; i++) {
+        const group = tokenGroups[i];
+        const matched = group.some(variant => fullHay.includes(variant));
+        if (!matched) return 0;
+      }
+
+      // Cálculo de relevância para ordenar os melhores resultados no topo
+      let score = 10;
+      if (normTitle.includes(normQuery)) score += 60;
+      if (normTitle.startsWith(normQuery)) score += 25;
+
+      tokenGroups.forEach(group => {
+        const primary = group[0];
+        if (normTitle.includes(primary)) score += 22;
+        else if (group.slice(1).some(s => normTitle.includes(s))) score += 12;
+
+        if (normDept.includes(primary)) score += 14;
+        if (normDesc.includes(primary)) score += 8;
+        if (normLinks.includes(primary)) score += 5;
+      });
+
+      const { isStar } = getTags(p);
+      if (isStar) score += 4;
+      return score;
+    }
+
+    function highlightSearchMatches(text, rawQuery) {
+      const safeText = escapeAttr(text);
+      const cleanQ = rawQuery.trim();
+      if (!cleanQ) return safeText;
+
+      const words = cleanQ
+        .split(/\s+/)
+        .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .filter(w => w.length >= 2);
+      if (!words.length) return safeText;
+
+      // Constrói regex tolerante a acentos comuns em português
+      const accentMap = {
+        a: "[aàáâãä]", e: "[eèéêë]", i: "[iìíîï]",
+        o: "[oòóôõö]", u: "[uùúûü]", c: "[cç]", n: "[nñ]"
+      };
+      const pattern = words
+        .map(w => w.toLowerCase().split("").map(ch => accentMap[ch] || ch).join(""))
+        .join("|");
+
+      try {
+        const rx = new RegExp(`(${pattern})`, "gi");
+        return safeText.replace(rx, '<mark class="search-hl">$1</mark>');
+      } catch (e) {
+        return safeText;
+      }
+    }
+
     function getTags(p) {
       const text = (p.title + " " + p.desc).toLowerCase();
       const isAdapt = text.includes("adaptação simples") || text.includes("desbastar") || text.includes("fio por fio") || text.includes("autoelétrico") || text.includes("bucha da base") || text.includes("chapinha") || text.includes("cubo da bros") || p.cat === "cubo" || p.cat === "farol";
@@ -2769,8 +3156,7 @@
       if (activeFilter === "ml" && !p.links.some(l => l.store === "ml")) return false;
       if (activeFilter === "shopee" && !p.links.some(l => l.store === "shopee")) return false;
       if (q) {
-        const hay = (p.title + " " + p.desc + " " + (deptMap[p.cat]?.name || "")).toLowerCase();
-        if (!hay.includes(q)) return false;
+        return scoreProductMatch(p, q) > 0;
       }
       return true;
     }
@@ -2874,6 +3260,7 @@
       } else if (showcaseMode) {
         revSection.classList.remove("visible");
         document.getElementById("guideBox").classList.remove("visible");
+        updateActiveSearchBanner(0);
         showcaseSection.style.display = "block";
         productGrid.style.display = "none";
         renderShowcaseColumns();
@@ -3544,26 +3931,102 @@
     /* ============================================================
        FULL GRID RENDERER (SINGLE CATEGORY, SEARCH, OR "VER TODAS")
        ============================================================ */
+    function updateActiveSearchBanner(filteredCount) {
+      const bar = document.getElementById("activeSearchBar");
+      const textEl = document.getElementById("activeSearchText");
+      if (!bar || !textEl) return;
+
+      const rawQ = searchTerm.trim();
+      if (!rawQ) {
+        bar.classList.remove("visible");
+        return;
+      }
+
+      const deptScope = activeDept !== "all" && activeDept !== "revisao"
+        ? ` na divisão <strong>${deptMap[activeDept]?.name || ""}</strong>`
+        : " em <strong>todas as 11 divisões</strong>";
+
+      const showAllScopeBtn = activeDept !== "all" && activeDept !== "revisao"
+        ? ` <button type="button" class="search-dd-chip" style="margin-left:4px;" onclick="searchAcrossAllDepts()">Buscar em todo o catálogo</button>`
+        : "";
+
+      textEl.innerHTML = `🔍 Mostrando <strong>${filteredCount}</strong> ${filteredCount === 1 ? "resultado" : "resultados"} para <span class="active-search-term">"${escapeAttr(rawQ)}"</span>${deptScope}${showAllScopeBtn}`;
+      bar.classList.add("visible");
+    }
+
+    window.searchAcrossAllDepts = function() {
+      activeDept = "all";
+      renderDepts();
+      updateViewMode();
+    };
+
+    window.applySuggestedSearch = function(term) {
+      searchInput.value = term;
+      searchTerm = term;
+      clearBtn.style.display = term ? "flex" : "none";
+      closeSearchDropdown();
+      if (activeDept === "revisao") {
+        activeDept = "all";
+        renderDepts();
+      }
+      updateViewMode();
+      const navEl = document.getElementById("deptBar");
+      if (navEl) navEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.clearSearchAndReset = function() {
+      searchInput.value = "";
+      searchTerm = "";
+      clearBtn.style.display = "none";
+      closeSearchDropdown();
+      updateActiveSearchBanner(0);
+      updateViewMode();
+    };
+
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      const q = searchTerm.trim().toLowerCase();
+      const rawQ = searchTerm.trim();
 
-      const filtered = PRODUCTS.filter(p => {
+      let matched = PRODUCTS.filter(p => {
         if (activeDept !== "all" && activeDept !== "revisao" && p.cat !== activeDept) return false;
-        return matchesQuickFilterAndSearch(p, q);
+        return matchesQuickFilterAndSearch(p, rawQ);
       });
 
-      document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "peça encontrada" : "peças encontradas"}`;
-      document.getElementById("totalPartsCount").textContent = PRODUCTS.length;
+      if (rawQ) {
+        matched = matched
+          .map(p => ({ p, score: scoreProductMatch(p, rawQ) }))
+          .sort((a, b) => b.score - a.score)
+          .map(item => item.p);
+      }
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; background:var(--surface); padding:34px; border-radius:16px; text-align:center; border:1px solid var(--border); color:var(--text-muted);">
-          Nenhuma peça encontrada com esse filtro. Tente limpar a busca ou selecionar outro departamento.
+      document.getElementById("resultCount").textContent = `${matched.length} ${matched.length === 1 ? "peça encontrada" : "peças encontradas"}`;
+      document.getElementById("totalPartsCount").textContent = PRODUCTS.length;
+      updateActiveSearchBanner(matched.length);
+
+      if (!matched.length) {
+        const hasDeptRestriction = activeDept !== "all" && activeDept !== "revisao";
+        const suggHtml = POPULAR_SEARCHES.slice(0, 6).map(s => `
+          <button type="button" class="search-dd-chip" onclick="applySuggestedSearch('${escapeAttr(s)}')">${escapeAttr(s)}</button>
+        `).join("");
+
+        grid.innerHTML = `<div class="empty-search-card">
+          <h3>😕 Nenhuma peça encontrada${rawQ ? ` para "${escapeAttr(rawQ)}"` : ""}</h3>
+          <p>${hasDeptRestriction
+            ? `Você está filtrando apenas dentro de <strong>${deptMap[activeDept]?.name || ""}</strong>. Tente buscar em todo o catálogo ou limpe os filtros.`
+            : "Tente buscar pelo nome da peça, código ou moto compatível (ex: Bros 160, PCX 150, CB 300R, Fazer 250)."}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            ${hasDeptRestriction ? `<button type="button" class="active-search-reset" onclick="searchAcrossAllDepts()">🔎 Buscar em todas as categorias</button>` : ""}
+            <button type="button" class="search-dd-chip" onclick="resetToShowcase()">🏠 Limpar busca e filtros</button>
+          </div>
+          <div class="empty-search-suggestions">
+            <span style="font-size:12px; font-weight:700; align-self:center;">Buscas populares:</span>
+            ${suggHtml}
+          </div>
         </div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((p, idx) => {
+      grid.innerHTML = matched.map((p, idx) => {
         const dept = deptMap[p.cat] || { name: "", icon: "🏍️" };
         const { isAdapt, isStar } = getTags(p);
         const imgSrc = `${p.img}?v=${ASSET_VER}`;
@@ -3575,6 +4038,9 @@
         `).join("");
         const waMsg = encodeURIComponent(`Fala Matheus! O link da peça "${p.title}" no catálogo da SHI 175 está sem estoque.`);
         const waReportUrl = `https://wa.me/5562992296822?text=${waMsg}`;
+
+        const highlightedTitle = rawQ ? highlightSearchMatches(p.title, rawQ) : escapeAttr(p.title);
+        const highlightedDesc = rawQ ? highlightSearchMatches(p.desc, rawQ) : escapeAttr(p.desc);
 
         return `
           <article class="card">
@@ -3593,8 +4059,8 @@
             </div>
             <div class="card-body">
               <div class="card-cat">${dept.name}</div>
-              <h2 class="card-title">${p.title}</h2>
-              <p class="card-desc clamped" id="desc-${idx}">${p.desc}</p>
+              <h2 class="card-title">${highlightedTitle}</h2>
+              <p class="card-desc clamped" id="desc-${idx}">${highlightedDesc}</p>
               ${p.desc.length > 115 ? `<button class="read-more-btn" onclick="toggleDesc(${idx}, this)">Ler detalhes completos ▾</button>` : ""}
               <div class="buy-group">
                 <div class="buy-links-list ${twoColsClass}">${linksHtml}</div>
@@ -3670,6 +4136,103 @@
 
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearSearch");
+    const searchDropdown = document.getElementById("searchDropdown");
+    const searchBox = document.getElementById("searchBox");
+    let dropdownActiveIndex = -1;
+
+    function closeSearchDropdown() {
+      if (!searchDropdown) return;
+      searchDropdown.classList.remove("open");
+      dropdownActiveIndex = -1;
+    }
+
+    function renderSearchDropdown() {
+      if (!searchDropdown) return;
+      const rawQ = searchInput.value.trim();
+      dropdownActiveIndex = -1;
+
+      if (!rawQ) {
+        const chipsHtml = POPULAR_SEARCHES.map(term => `
+          <button type="button" class="search-dd-chip" onclick="applySuggestedSearch('${escapeAttr(term)}')">${escapeAttr(term)}</button>
+        `).join("");
+
+        const deptsHtml = CATEGORY_DEPTS.slice(0, 6).map(d => `
+          <button type="button" class="search-dd-chip" onclick="closeSearchDropdown(); selectDept('${d.id}', true);">${d.name}</button>
+        `).join("");
+
+        searchDropdown.innerHTML = `
+          <div class="search-dd-section">
+            <div class="search-dd-label"><span>🔥 Buscas mais procuradas</span><span>Atalho: /</span></div>
+            <div class="search-dd-chips">${chipsHtml}</div>
+          </div>
+          <div class="search-dd-section">
+            <div class="search-dd-label"><span>📂 Acesso rápido por divisão</span></div>
+            <div class="search-dd-chips">${deptsHtml}</div>
+          </div>
+        `;
+        searchDropdown.classList.add("open");
+        return;
+      }
+
+      const scored = PRODUCTS
+        .map(p => ({ p, score: scoreProductMatch(p, rawQ) }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score);
+
+      if (!scored.length) {
+        const fallbackChips = POPULAR_SEARCHES.slice(0, 5).map(term => `
+          <button type="button" class="search-dd-chip" onclick="applySuggestedSearch('${escapeAttr(term)}')">${escapeAttr(term)}</button>
+        `).join("");
+        searchDropdown.innerHTML = `
+          <div class="search-dd-section">
+            <div class="search-dd-label"><span>Nenhuma correspondência direta para "${escapeAttr(rawQ)}"</span></div>
+            <div class="search-dd-chips">${fallbackChips}</div>
+          </div>
+        `;
+        searchDropdown.classList.add("open");
+        return;
+      }
+
+      const topMatches = scored.slice(0, 6);
+      const listHtml = topMatches.map(({ p }) => {
+        const dept = deptMap[p.cat] || { name: "", icon: "🏍️" };
+        const imgSrc = `${p.img}?v=${ASSET_VER}`;
+        return `
+          <button type="button" class="search-dd-item" data-title="${escapeAttr(p.title)}" onclick="applySuggestedSearch('${escapeAttr(p.title)}')">
+            <div class="search-dd-thumb">
+              <img src="${imgSrc}" alt="" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${dept.icon}';" />
+            </div>
+            <div class="search-dd-info">
+              <div class="search-dd-title">${highlightSearchMatches(p.title, rawQ)}</div>
+              <div class="search-dd-sub">${dept.name} • ${p.links.length} ${p.links.length === 1 ? "link" : "links"}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      searchDropdown.innerHTML = `
+        <div class="search-dd-list">${listHtml}</div>
+        <div class="search-dd-footer" onclick="closeSearchDropdown(); document.getElementById('deptBar').scrollIntoView({ behavior: 'smooth', block: 'start' });">
+          <span>Ver todos os ${scored.length} ${scored.length === 1 ? "resultado" : "resultados"} no catálogo</span>
+          <span>Enter ↵</span>
+        </div>
+      `;
+      searchDropdown.classList.add("open");
+    }
+
+    function updateDropdownHighlight() {
+      const items = searchDropdown.querySelectorAll(".search-dd-item");
+      items.forEach((el, idx) => {
+        const isAct = idx === dropdownActiveIndex;
+        el.classList.toggle("is-active", isAct);
+        if (isAct) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    searchInput.addEventListener("focus", () => {
+      renderSearchDropdown();
+    });
+
     searchInput.addEventListener("input", () => {
       searchTerm = searchInput.value;
       clearBtn.style.display = searchTerm ? "flex" : "none";
@@ -3677,14 +4240,73 @@
         activeDept = "all";
         renderDepts();
       }
+      renderSearchDropdown();
       updateViewMode();
     });
+
+    searchInput.addEventListener("keydown", (e) => {
+      const items = searchDropdown.querySelectorAll(".search-dd-item");
+      if (e.key === "ArrowDown" && items.length) {
+        e.preventDefault();
+        dropdownActiveIndex = (dropdownActiveIndex + 1) % items.length;
+        updateDropdownHighlight();
+      } else if (e.key === "ArrowUp" && items.length) {
+        e.preventDefault();
+        dropdownActiveIndex = (dropdownActiveIndex - 1 + items.length) % items.length;
+        updateDropdownHighlight();
+      } else if (e.key === "Enter") {
+        if (dropdownActiveIndex >= 0 && items[dropdownActiveIndex]) {
+          e.preventDefault();
+          const chosen = items[dropdownActiveIndex].dataset.title;
+          if (chosen) applySuggestedSearch(chosen);
+        } else {
+          closeSearchDropdown();
+          const navEl = document.getElementById("deptBar");
+          if (navEl && searchInput.value.trim()) {
+            navEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      } else if (e.key === "Escape") {
+        if (searchDropdown.classList.contains("open")) {
+          closeSearchDropdown();
+        } else if (searchInput.value) {
+          clearSearchAndReset();
+        }
+      }
+    });
+
     clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchTerm = "";
-      clearBtn.style.display = "none";
-      updateViewMode();
+      clearSearchAndReset();
+      searchInput.focus();
     });
+
+    document.addEventListener("click", (e) => {
+      if (searchBox && !searchBox.contains(e.target)) {
+        closeSearchDropdown();
+      }
+    });
+
+    // Atalho de teclado "/" para focar rapidamente na busca
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
+    // Suporte a parâmetro ?q= na URL para links diretos já filtrados
+    (function initSearchFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get("q");
+        if (initialQ && initialQ.trim()) {
+          searchInput.value = initialQ.trim();
+          searchTerm = initialQ.trim();
+          clearBtn.style.display = "flex";
+        }
+      } catch (e) {}
+    })();
 
     renderDepts();
     updateViewMode();
