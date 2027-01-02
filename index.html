@@ -804,7 +804,7 @@
     }
 
     /* ============================================================
-       DYNAMIC VERTICAL CATEGORY COLUMNS SHOWCASE
+       DYNAMIC HORIZONTAL CATEGORY CAROUSELS SHOWCASE
        ============================================================ */
     .showcase-intro-bar {
       display: flex;
@@ -862,19 +862,9 @@
     }
 
     .showcase-columns-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    @media (max-width: 1120px) {
-      .showcase-columns-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 720px) {
-      .showcase-columns-grid {
-        grid-template-columns: 1fr;
-      }
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
     .cat-column {
@@ -894,27 +884,26 @@
     }
 
     .cat-col-header {
-      padding: 13px 14px;
+      padding: 13px 16px;
       background: var(--surface-elevated);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .cat-col-title-wrap {
       min-width: 0;
       display: flex;
-      flex-direction: column;
-      gap: 3px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
     .cat-col-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -923,7 +912,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -933,7 +922,7 @@
       gap: 4px;
       font-size: 10.5px;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--green-bg);
       color: var(--green-text);
@@ -947,16 +936,41 @@
     .cat-col-header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
+    }
+    .col-nav-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .col-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+    .col-arrow-btn:hover {
+      background: var(--brand-light);
+      border-color: var(--brand-accent);
+      color: var(--brand-accent);
     }
     .col-guide-btn {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
       color: var(--amber-text);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 6px 8px;
+      padding: 6px 10px;
       border-radius: 9px;
       cursor: pointer;
       transition: filter .15s;
@@ -969,7 +983,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 12px;
       font-weight: 800;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
@@ -982,7 +996,7 @@
     }
     .col-see-all-btn:active { transform: scale(0.97); }
 
-    /* Vertical Auto-Scroll Viewport */
+    /* Horizontal Auto-Scroll Viewport */
     .cat-col-viewport-wrap {
       position: relative;
       background: var(--surface-alt);
@@ -991,63 +1005,74 @@
     .cat-col-viewport-wrap::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      height: 16px;
+      top: 0;
+      bottom: 0;
+      width: 24px;
       pointer-events: none;
       z-index: 4;
     }
     .cat-col-viewport-wrap::before {
-      top: 0;
-      background: linear-gradient(180deg, var(--surface-alt) 0%, transparent 100%);
+      left: 0;
+      background: linear-gradient(90deg, var(--surface-alt) 0%, transparent 100%);
     }
     .cat-col-viewport-wrap::after {
-      bottom: 0;
-      background: linear-gradient(0deg, var(--surface-alt) 0%, transparent 100%);
+      right: 0;
+      background: linear-gradient(270deg, var(--surface-alt) 0%, transparent 100%);
     }
 
     .cat-col-viewport {
-      height: 455px;
-      overflow-y: auto;
-      padding: 12px;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 14px 16px;
       scrollbar-width: thin;
       scrollbar-color: var(--border-strong) transparent;
-      overscroll-behavior: contain;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
     }
-    .cat-col-viewport::-webkit-scrollbar { width: 5px; }
+    .cat-col-viewport::-webkit-scrollbar { height: 6px; }
     .cat-col-viewport::-webkit-scrollbar-thumb {
       background: var(--border-strong);
       border-radius: 999px;
     }
     .cat-col-track {
       display: flex;
-      flex-direction: column;
-      gap: 11px;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 14px;
+      width: max-content;
     }
 
-    /* Compact Vertical Column Card */
+    /* Horizontal Carousel Card */
     .col-card {
+      width: 310px;
+      min-width: 310px;
+      max-width: 310px;
+      flex-shrink: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px;
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      justify-content: space-between;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
-      transition: border-color .16s ease, transform .16s ease;
+      transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
     }
     .col-card:hover {
       border-color: var(--brand-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
     }
     .col-card-main {
       display: flex;
-      gap: 11px;
+      gap: 12px;
       align-items: flex-start;
     }
     .col-card-thumb {
-      width: 78px;
-      height: 78px;
+      width: 84px;
+      height: 84px;
       border-radius: 10px;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -1075,7 +1100,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 28px;
       cursor: default;
     }
     .col-card-info {
@@ -1083,7 +1108,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
     .col-card-badges {
       display: flex;
@@ -1102,7 +1127,7 @@
     .col-badge.star { background: linear-gradient(135deg, #dc2626, #f97316); color: #fff; }
 
     .col-card-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.32;
@@ -1124,6 +1149,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
+      margin-top: auto;
     }
     .col-card-actions.single-col {
       grid-template-columns: 1fr;
@@ -1136,7 +1162,7 @@
       text-decoration: none;
       font-size: 11.5px;
       font-weight: 800;
-      padding: 7px 8px;
+      padding: 8px 8px;
       border-radius: 8px;
       text-align: center;
       line-height: 1.2;
@@ -1176,7 +1202,7 @@
     }
 
     .cat-col-footer {
-      padding: 9px 14px;
+      padding: 9px 16px;
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: flex;
@@ -2040,7 +2066,7 @@
       .calc-grid { grid-template-columns: 1fr; }
       .buy-links-list.two-cols { grid-template-columns: 1fr; }
       .social-btn span.btn-label-hide { display: none; }
-      .cat-col-viewport { height: 400px; }
+      .col-card { width: 278px; min-width: 278px; max-width: 278px; }
     }
   </style>
 </head>
@@ -2234,7 +2260,7 @@
       <div class="showcase-intro-bar">
         <div class="showcase-intro-text">
           <span class="live-pulse-dot"></span>
-          <span>Vitrine dinâmica por departamento — passe o mouse ou toque na coluna para pausar e navegar, ou clique em <strong>Ver todas ↗</strong> no topo de cada divisão.</span>
+          <span>Vitrine horizontal dinâmica por departamento — passe o mouse ou deslize para o lado para navegar, ou clique em <strong>Ver todas ↗</strong> em cada divisão.</span>
         </div>
         <div class="showcase-intro-actions">
           <button type="button" class="global-motion-btn" id="globalMotionBtn" onclick="toggleGlobalAutoScroll()">
@@ -2288,7 +2314,7 @@
 
   <script>
     // Versão automática para evitar cache antigo de imagens
-    const ASSET_VER = "202701011500";
+    const ASSET_VER = "202701020100";
     document.getElementById("heroBannerImg").src = "banner-shi175.jpg?v=" + ASSET_VER;
 
     // Tema Escuro / Claro com persistência
@@ -2862,6 +2888,17 @@
       { cat: "carenagens", img: "foto-carenagens-6.jpg", title: "Suporte da Carenagem Interna (Aranha) — SHI 175ss / EFI", desc: "Suporte interno de fixação das carenagens para manter o alinhamento firme sem folgas ou ruídos.", links: [
         { label: "Mercado Livre", url: "https://meli.la/2M5gEaN", store: "ml" }
       ]},
+      { cat: "carenagens", img: "foto-carenagens-7.jpg", title: "Paralama Traseiro / Suporte de Placa Original — SHI 175ss / EFI", desc: "Paralama traseiro / suporte de placa original de fábrica (motor Wuyang) para reposição na SHI 175ss / EFI, encaixe direto na rabeta sem adaptação.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2sY3TvG", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/9fNhXhXOL6", store: "shopee" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-8.jpg", title: "Paralama Traseiro Interno (Para-Barro) — SHI 175ss / EFI (2023 a 2026)", desc: "Paralama traseiro interno (para-barro) específico para SHI 175ss / EFI (2023 a 2026), encaixe direto sem adaptação. Protege a rabeta, amortecedor e chicote contra barro e pedras.", links: [
+        { label: "Shopee", url: "https://s.shopee.com.br/AUwoXGtsVC", store: "shopee" }
+      ]},
+      { cat: "carenagens", img: "foto-carenagens-9.jpg", title: "Paralama Traseiro / Suporte de Placa Compatível (Pro Tork — Bros 160 15-17)", desc: "Paralama traseiro / suporte de placa paralelo marca Pro Tork (padrão Honda NXR Bros 160 2015 a 2017), alternativa compatível. Adaptação simples: pode exigir pequenos ajustes na furação/alinhamento.", links: [
+        { label: "Mercado Livre", url: "https://meli.la/2LjMtrr", store: "ml" },
+        { label: "Shopee", url: "https://s.shopee.com.br/gSspK5bMd", store: "shopee" }
+      ]},
 
       // ELÉTRICA E ILUMINAÇÃO
       { cat: "eletrica", img: "foto-eletrica-1.jpg", title: "Chave de Luz / Interruptor de Seta Original Wuyang — SHI 175ss", desc: "Punho esquerdo original Wuyang (seta, buzina e farol), encaixe direto plug & play no chicote.", links: [
@@ -3248,7 +3285,7 @@
       const toggleBtn = document.getElementById("toggleLayoutBtn");
 
       if (toggleBtn) {
-        toggleBtn.textContent = showcaseMode ? "📋 Ver todas em grade" : "🎞️ Voltar às colunas";
+        toggleBtn.textContent = showcaseMode ? "📋 Ver todas em grade" : "🎞️ Voltar aos carrosséis";
       }
 
       if (isCalc) {
@@ -3298,7 +3335,7 @@
     }
 
     /* ============================================================
-       VERTICAL AUTO-SCROLLING COLUMNS ENGINE
+       HORIZONTAL AUTO-SCROLLING CAROUSELS ENGINE
        ============================================================ */
     let autoScrollAnimId = null;
     let columnScrollStates = [];
@@ -3364,6 +3401,37 @@
         : "Ocultar opções extras ▴";
     };
 
+    window.nudgeHorizontalCarousel = function(deptId, direction) {
+      const col = document.querySelector(`.cat-column[data-dept-id="${deptId}"]`);
+      if (!col) return;
+      const viewport = col.querySelector(".cat-col-viewport");
+      if (!viewport) return;
+
+      col.dataset.touchPaused = "true";
+      col.classList.add("is-paused");
+      const pill = col.querySelector(".col-status-pill");
+      if (pill) pill.textContent = "⏸ Pausado";
+
+      const stepPx = 324 * direction;
+      const half = viewport.scrollWidth / 2;
+      let target = viewport.scrollLeft + stepPx;
+      if (half > 0) {
+        if (target < 0) target += half;
+        if (target >= half) target -= half;
+      }
+      viewport.scrollTo({ left: target, behavior: "smooth" });
+
+      clearTimeout(col._nudgeTimer);
+      col._nudgeTimer = setTimeout(() => {
+        col.dataset.touchPaused = "false";
+        const paused = !globalAutoScrollEnabled || col.dataset.hoverPaused === "true";
+        col.classList.toggle("is-paused", paused);
+        if (pill) pill.textContent = paused ? "⏸ Pausado" : "● Ao vivo";
+        const st = columnScrollStates.find(s => s.col === col);
+        if (st) st.floatPos = viewport.scrollLeft;
+      }, 2800);
+    };
+
     function renderShowcaseColumns() {
       const grid = document.getElementById("showcaseColumnsGrid");
       const q = searchTerm.trim().toLowerCase();
@@ -3391,7 +3459,7 @@
         const hasGuide = Boolean(GUIDES[dept.id]);
 
         html += `
-          <section class="cat-column ${globalAutoScrollEnabled ? "" : "is-paused"}" data-col-idx="${dIdx}" data-loop="${shouldLoop ? "1" : "0"}">
+          <section class="cat-column ${globalAutoScrollEnabled ? "" : "is-paused"}" data-col-idx="${dIdx}" data-dept-id="${dept.id}" data-loop="${shouldLoop ? "1" : "0"}">
             <header class="cat-col-header">
               <div class="cat-col-title-wrap">
                 <h3 class="cat-col-title">${dept.name}</h3>
@@ -3401,6 +3469,12 @@
                 </div>
               </div>
               <div class="cat-col-header-actions">
+                ${shouldLoop ? `
+                  <div class="col-nav-arrows">
+                    <button type="button" class="col-arrow-btn" onclick="nudgeHorizontalCarousel('${dept.id}', -1)" title="Rolar para esquerda" aria-label="Anterior">‹</button>
+                    <button type="button" class="col-arrow-btn" onclick="nudgeHorizontalCarousel('${dept.id}', 1)" title="Rolar para direita" aria-label="Próximo">›</button>
+                  </div>
+                ` : ""}
                 ${hasGuide ? `<button type="button" class="col-guide-btn" onclick="openGuideModal('${dept.id}')" title="Ver guia técnico desta categoria">📘 Guia</button>` : ""}
                 <button type="button" class="col-see-all-btn" onclick="selectDept('${dept.id}', true)">
                   Ver todas (${items.length}) ↗
@@ -3418,7 +3492,7 @@
             </div>
 
             <footer class="cat-col-footer">
-              <span>${shouldLoop ? "Passe o dedo/mouse para pausar" : "Item único neste filtro"}</span>
+              <span>${shouldLoop ? "Passe o mouse ou deslize horizontalmente para pausar" : "Item único neste filtro"}</span>
               <button type="button" onclick="selectDept('${dept.id}', true)">Abrir divisão →</button>
             </footer>
           </section>
@@ -3449,15 +3523,15 @@
         const isLoop = col.dataset.loop === "1";
         if (!viewport || !isLoop) return;
 
-        // Leve escalonamento inicial para movimento natural entre colunas
-        const initialOffset = (index % 3) * 38;
-        viewport.scrollTop = initialOffset;
+        // Leve escalonamento inicial horizontal para movimento natural entre faixas
+        const initialOffset = (index % 3) * 55;
+        viewport.scrollLeft = initialOffset;
 
         const state = {
           col,
           viewport,
           floatPos: initialOffset,
-          speed: 0.42 + (index % 3) * 0.05, // pixels por frame (~25-30px/s suave)
+          speed: 0.55 + (index % 3) * 0.06, // pixels por frame (~33-38px/s suave na horizontal)
           touchTimer: null
         };
 
@@ -3474,7 +3548,7 @@
         });
         col.addEventListener("mouseleave", () => {
           col.dataset.hoverPaused = "false";
-          state.floatPos = viewport.scrollTop;
+          state.floatPos = viewport.scrollLeft;
           updateBadge();
         });
 
@@ -3488,19 +3562,19 @@
           if (state.touchTimer) clearTimeout(state.touchTimer);
           state.touchTimer = setTimeout(() => {
             col.dataset.touchPaused = "false";
-            state.floatPos = viewport.scrollTop;
+            state.floatPos = viewport.scrollLeft;
             updateBadge();
           }, 2600);
         }, { passive: true });
 
         viewport.addEventListener("scroll", () => {
-          // Mantém loop infinito mesmo quando o usuário rola manualmente com o dedo ou roda do mouse
-          const half = viewport.scrollHeight / 2;
-          if (half > 0 && viewport.scrollTop >= half) {
-            viewport.scrollTop -= half;
-            state.floatPos = viewport.scrollTop;
+          // Mantém loop infinito horizontal mesmo quando o usuário desliza manualmente
+          const half = viewport.scrollWidth / 2;
+          if (half > 0 && viewport.scrollLeft >= half) {
+            viewport.scrollLeft -= half;
+            state.floatPos = viewport.scrollLeft;
           } else if (col.dataset.hoverPaused === "true" || col.dataset.touchPaused === "true" || !globalAutoScrollEnabled) {
-            state.floatPos = viewport.scrollTop;
+            state.floatPos = viewport.scrollLeft;
           }
         }, { passive: true });
 
@@ -3514,14 +3588,14 @@
             if (st.col.dataset.hoverPaused === "true" || st.col.dataset.touchPaused === "true") {
               continue;
             }
-            const half = st.viewport.scrollHeight / 2;
-            if (half <= st.viewport.clientHeight * 0.5) continue;
+            const half = st.viewport.scrollWidth / 2;
+            if (half <= st.viewport.clientWidth * 0.5) continue;
 
             st.floatPos += st.speed;
             if (st.floatPos >= half) {
               st.floatPos -= half;
             }
-            st.viewport.scrollTop = st.floatPos;
+            st.viewport.scrollLeft = st.floatPos;
           }
         }
         autoScrollAnimId = requestAnimationFrame(step);
